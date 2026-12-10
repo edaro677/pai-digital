@@ -1,0 +1,7 @@
+{
+  "01_backup.sql": "63aebd848d732b5386573f964abb1a092e3397070d89bff0e58346e25bacc9d5",
+  "02_verify_backup.sql": "25eb713fc0db629e7dfb93f7e0c907e8161b8d04578da674c704d289baae289f",
+  "03_restore_test.sql": "9e08d2b469b47a1d76a25ddbfb3820118091336391aee5613e45321225cb4a84",
+  "04_check_restored.sql": "41456fb46287ca6012020be3cbce92d4ecf3b6e1ccd8fe53189b68a6a2374954",
+  "05_cleanup_restore_test.sql": "ace87b5670a6775dec4fe90f87add80a9a57b763ead844bf6ea50eeb942da16c"
+}

@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import type { HttpRequest, HttpResponseInit } from '@azure/functions';
 import type { AssignmentValidityPolicy } from '../application/authorization/service.js';
@@ -55,19 +55,44 @@ export function assertTrialEnvironment(env: NodeJS.ProcessEnv = process.env): vo
     || env.FUNCTIONS_WORKER_RUNTIME !== 'node' || env.PAI_API_PERSISTENCE !== 'sql-local'
     || !['localhost:7071', '127.0.0.1:7071'].includes(env.WEBSITE_HOSTNAME ?? '')) throw new AccessDeniedError();
 }
+const hostExecutable='C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe';
+const hostArguments=()=>['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',
+  fileURLToPath(new URL('../../scripts/check-l8e4-host.ps1', import.meta.url)), '-WriterPid', String(process.pid)];
+const hostOptions={encoding:'utf8' as const,windowsHide:true,shell:false,timeout:10000,maxBuffer:4096,
+  env:{SystemRoot:'C:\\Windows',WINDIR:'C:\\Windows',PATH:'C:\\Windows\\System32',
+    PSModulePath:'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\Modules'}};
+function verifyHostOutput(output:string):void {
+  if(JSON.stringify(JSON.parse(output.replace(/^\uFEFF/,'')))!=='{"trusted":true}')throw new AccessDeniedError();
+}
 export function assertLocalTrialHost(): void {
   try {
     assertTrialEnvironment();
     // Actual OS identity, verified Core Tools ancestry/hash and owning loopback listener.
     // Neither HTTP input nor a set of environment variables can fabricate this check.
-    const output = execFileSync('C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe',
-      ['-NoLogo','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',
-        fileURLToPath(new URL('../../scripts/check-l8e4-host.ps1', import.meta.url)), '-WriterPid', String(process.pid)],
-      { encoding: 'utf8', windowsHide: true, shell: false, timeout: 10000, maxBuffer: 4096,
-        stdio: ['ignore','pipe','pipe'], env: { SystemRoot: 'C:\\Windows', WINDIR: 'C:\\Windows',
-          PATH: 'C:\\Windows\\System32', PSModulePath: 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\Modules' } });
-    if (JSON.stringify(JSON.parse(output.replace(/^\uFEFF/, ''))) !== '{"trusted":true}') throw new Error();
+    const output = execFileSync(hostExecutable,hostArguments(),{...hostOptions,stdio:['ignore','pipe','pipe']});
+    verifyHostOutput(output);
   } catch { throw new AccessDeniedError(); }
+}
+
+let hostCheckTail:Promise<void>=Promise.resolve();
+let pendingHostChecks=0;
+/** B9 checks every request without blocking native SQL callbacks or spawning
+ * several PowerShell verifiers simultaneously. No cache or shared trust result. */
+export async function assertLocalTrialHostAsync():Promise<void> {
+  if(pendingHostChecks>=8)throw new AccessDeniedError();
+  pendingHostChecks++;
+  const previous=hostCheckTail;let release!:()=>void;
+  hostCheckTail=new Promise<void>(resolve=>{release=resolve;});
+  try{
+    await previous;assertTrialEnvironment();
+    const output=await new Promise<string>((resolve,reject)=>{
+      execFile(hostExecutable,hostArguments(),hostOptions,(failure,stdout)=>{
+        if(failure)reject(new AccessDeniedError());else resolve(stdout);
+      });
+    });
+    verifyHostOutput(output);
+  }catch{throw new AccessDeniedError();}
+  finally{pendingHostChecks--;release();}
 }
 type Handler = (request: HttpRequest) => Promise<HttpResponseInit> | HttpResponseInit;
 const response = (status: number, jsonBody: unknown): HttpResponseInit => ({ status, jsonBody, headers: {

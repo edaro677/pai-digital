@@ -6,9 +6,12 @@ import EvidenciasPage from '../features/evidencias/EvidenciasPage';
 import DashboardPage from '../features/dashboard/DashboardPage';
 import ModulePlaceholder from '../components/shared/ModulePlaceholder';
 import type { ModulePlaceholderProps } from '../components/shared/ModulePlaceholder';
+import WorkspaceEntry from '../features/planning-workspace/WorkspaceEntry';
 
 export default function ModuleContent(props: ModulePlaceholderProps) {
   switch (props.active) {
+    case 'Espacio funcional':
+      return <WorkspaceEntry />;
     case 'Inicio':
       return <InicioPage sections={props.sections} navigate={props.navigate} />;
     case 'Gestionar PAI':

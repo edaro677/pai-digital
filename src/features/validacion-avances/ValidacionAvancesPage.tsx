@@ -1,6 +1,6 @@
-import ModulePlaceholder from '../../components/shared/ModulePlaceholder';
+import WorkspaceEntry from '../planning-workspace/WorkspaceEntry';
 import type { ModulePlaceholderProps } from '../../components/shared/ModulePlaceholder';
 
-export default function ValidacionAvancesPage(props: ModulePlaceholderProps) {
-  return <ModulePlaceholder {...props} />;
+export default function ValidacionAvancesPage(_props: ModulePlaceholderProps) {
+  return <WorkspaceEntry initialPage="Seguimiento" />;
 }

@@ -18,6 +18,8 @@ import { ReportProgressService } from '../application/reports/progress.js';
 import type { ProgressDependencies } from '../application/ports/progress.js';
 import { createLocalSqlUnitOfWork } from './sql.js';
 import { createDurableTrial, trialScope } from './localDurableTrial.js';
+import { createReadTrial, readScope } from './localReadTrial.js';
+import { prepareDraftTrial, draftScope } from './localDraftTrial.js';
 
 export type PersistenceMode = 'memory' | 'sql-local';
 export interface PersistenceFactories {
@@ -62,7 +64,9 @@ export function createApplicationHandlers(identity: IdentityValidator, work: Uni
  */
 export function createLocalQueryHandlers(rawConfiguration: string | undefined,
   rawPersistence?: string, factories: PersistenceFactories = persistenceFactories,
-  rawTrial: string | undefined = process.env.PAI_L8E4_TRIAL) {
+  rawTrial: string | undefined = process.env.PAI_L8E4_TRIAL,
+  rawReadTrial: string | undefined = process.env.PAI_B6_READ_TRIAL,
+  rawDraftTrial: string | undefined = process.env.PAI_B9_DRAFT_TRIAL) {
   let stage = 'IDENTITY_CONFIGURATION';
   try {
     if (!rawConfiguration || rawConfiguration.length > 16384) throw new Error();
@@ -70,17 +74,49 @@ export function createLocalQueryHandlers(rawConfiguration: string | undefined,
     const clock = { now: () => utcInstant(new Date().toISOString()) };
     const identity = createEntraIdentityValidator(config, { clock });
     stage = 'TRIAL_CONFIGURATION';
+    if ([rawTrial,rawReadTrial,rawDraftTrial].filter(value=>value!==undefined).length>1) throw new Error();
+    const draftTrial=rawDraftTrial===undefined?undefined:prepareDraftTrial(rawDraftTrial,clock,{executionAuthorized:()=>true});
+    if(draftTrial&&(rawPersistence!=='sql-local'||config.tenantId!==draftScope.tenantId||config.audience!==draftScope.audience||config.requiredScope!=='access_as_user'))throw new Error();
+    const readTrial = rawReadTrial === undefined ? undefined : createReadTrial(rawReadTrial, clock);
+    if (readTrial && (rawPersistence !== 'sql-local' || config.tenantId !== readScope.tenantId
+      || config.audience !== readScope.audience || config.requiredScope !== 'access_as_user')) throw new Error();
     const trial = rawTrial === undefined ? undefined : createDurableTrial(rawTrial, clock);
     if (trial && (rawPersistence !== 'sql-local' || config.tenantId !== trialScope.tenantId
       || config.audience !== trialScope.audience || config.requiredScope !== 'access_as_user')) throw new Error();
     stage = 'PERSISTENCE_FACTORY';
-    const work = createPersistence(rawPersistence, factories);
+    // Diagnostic sink only for the validated B9 composition; no request data or
+    // original driver errors. Supplied test factories and default modes stay intact.
+    const selectedFactories = draftTrial && factories === persistenceFactories ? {
+      memory: factories.memory,
+      sqlLocal: () => createLocalSqlUnitOfWork(undefined, record => {
+        try { console.log(JSON.stringify({ probe: 'B9_DRAFT_SQL', stage: 'TRANSPORT',
+          operation: record.stage, result: record.result, durationMs: record.durationMs,
+          category: record.category ?? null, technicalCode: record.technicalCode ?? null,
+          connected: record.connected, transactionActive: record.transactionActive })); } catch { /* diagnostics only */ }
+      }, failure => {
+        try { console.log(JSON.stringify({probe:'B9_DRAFT_SQL',stage:'NATIVE_ERROR',...failure})); } catch { /* diagnostics only */ }
+      }),
+    } : factories;
+    const work = createPersistence(rawPersistence, selectedFactories);
     stage = 'AUTHORIZATION_COMPOSITION';
-    const authorization = trial
+    const authorization = draftTrial
+      ? new FichaAuthorizationService(entityId('tenant',config.tenantId),clock,draftTrial.validity) : readTrial
+      ? new FichaAuthorizationService(entityId('tenant', config.tenantId), clock, readTrial.validity) : trial
       ? new FichaAuthorizationService(entityId('tenant', config.tenantId), clock, trial.validity)
       : createLocalAuthorization(entityId('tenant', config.tenantId), clock);
-    const selectedIdentity = trial ? trial.restrictIdentity(identity) : identity;
-    const handlers = createApplicationHandlers(selectedIdentity, work, authorization, clock, reportTools);
+    const selectedIdentity = draftTrial?draftTrial.restrictIdentity(identity):readTrial ? readTrial.restrictIdentity(identity) : trial ? trial.restrictIdentity(identity) : identity;
+    const handlers = createApplicationHandlers(selectedIdentity, draftTrial?draftTrial.observe(work):readTrial ? readTrial.observe(work) : work, authorization, clock, reportTools);
+    if(draftTrial){
+      const operations:Record<string,Parameters<typeof draftTrial.wrap>[2]>={createReport:'create',updateReport:'update',getReport:'get',fichas:'fichas',ficha:'ficha',actividades:'activities',reportes:'reports'};
+      return Object.freeze(Object.fromEntries(Object.entries(handlers).map(([name,handler])=>[name,
+        draftTrial.wrap(handler,selectedIdentity,operations[name]??'deny')
+      ]))) as typeof handlers;
+    }
+    if (readTrial) return Object.freeze({
+      ...Object.fromEntries(Object.entries(handlers).map(([name, handler]) => [name,
+        readTrial.wrap(handler, selectedIdentity, ['fichas','ficha','actividades','reportes'].includes(name)
+          ? name as 'fichas' | 'ficha' | 'actividades' | 'reportes' : 'deny')]))
+    }) as typeof handlers;
     if (!trial) return handlers;
     return Object.freeze({
       associateEvidence: trial.wrap(handlers.associateEvidence, selectedIdentity, 'deny'),

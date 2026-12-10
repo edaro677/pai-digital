@@ -66,7 +66,9 @@ try {
     $safeStage=if($sql.stage -in @('CONNECT','QUERY','IDENTITY_AND_PRIVILEGES')){$sql.stage}else{$null}
     $safeCode=if($sql.technicalCode -in @('ETIMEOUT','ETIMEDOUT','ELOGIN','ESOCKET','EREQUEST','ECONNCLOSED','ENOTOPEN','HYT00','HYT01','08001','28000')){$sql.technicalCode}else{$null}
     $safeChecks=@($sql.failedChecks | Where-Object {$_ -in @('expectedIdentity','expectedDatabase','sharedMemory','sysadmin','dbOwner','controlServer','controlDatabase','transactions')})
-    [pscustomobject]@{stage='SQL_PREFLIGHT_DETAIL';sqlStage=$safeStage;technicalCode=$safeCode;failedChecks=$safeChecks;closed=($sql.closed -eq $true);writes=0}|ConvertTo-Json -Compress
+    $safeNumber=if(($sql.sqlNumber -is [int] -or $sql.sqlNumber -is [long]) -and $sql.sqlNumber -ge -2 -and $sql.sqlNumber -le [int]::MaxValue){$sql.sqlNumber}else{$null}
+    $safeState=if($sql.sqlState -is [string] -and $sql.sqlState -cmatch '^[A-Z0-9]{5}$'){$sql.sqlState}else{$null}
+    [pscustomobject]@{stage='SQL_PREFLIGHT_DETAIL';sqlStage=$safeStage;technicalCode=$safeCode;sqlNumber=$safeNumber;sqlState=$safeState;failedChecks=$safeChecks;closed=($sql.closed -eq $true);writes=0}|ConvertTo-Json -Compress
     throw 'REJECTED'
   }
   [pscustomobject]@{status='OK';stage='HOST_PREFLIGHT';expectedWindowsIdentity=$true;administrativeWindowsToken=$false;

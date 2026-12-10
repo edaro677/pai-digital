@@ -13,7 +13,7 @@ const allowedSources = new Set([
   'application/ports/identity.ts',
   'application/ports/progress.ts', 'application/reports/progress.ts', 'http/progress.ts',
   'application/authorization/service.ts',
-  'application/queries/readFicha.ts', 'http/fichas.ts', 'composition/queries.ts', 'composition/sql.ts', 'composition/localDurableTrial.ts',
+  'application/queries/readFicha.ts', 'http/fichas.ts', 'composition/queries.ts', 'composition/sql.ts', 'composition/localDurableTrial.ts', 'composition/localReadTrial.ts', 'composition/localDraftTrial.ts',
   'functions/fichas.ts', 'functions/index.ts',
   'application/reports/service.ts', 'http/reportes.ts', 'infrastructure/reportTools.ts',
   'infrastructure/identity/config.ts', 'infrastructure/identity/errors.ts',
@@ -75,7 +75,9 @@ export async function checkBoundaries(root = apiRoot) {
             const memory = relative.startsWith('infrastructure/memory/');
             const identity = relative.startsWith('infrastructure/identity/');
             const sql = relative.startsWith('infrastructure/sql/');
-            const trialComposition = relative === 'composition/localDurableTrial.ts';
+            const readTrialComposition = relative === 'composition/localReadTrial.ts';
+            const draftTrialComposition = relative === 'composition/localDraftTrial.ts';
+            const trialComposition = relative === 'composition/localDurableTrial.ts' || readTrialComposition || draftTrialComposition;
             const composition = relative === 'composition/queries.ts' || trialComposition;
             if (trialComposition && name === '@azure/functions'
               && (!ts.isImportDeclaration(node) || !node.importClause?.isTypeOnly)) {
@@ -88,7 +90,7 @@ export async function checkBoundaries(root = apiRoot) {
               if (!(relative === 'infrastructure/memory/unitOfWork.ts' && ['node:crypto', 'node:async_hooks'].includes(name))
                   && !(relative === 'infrastructure/reportTools.ts' && name === 'node:crypto')
                   && !(relative === 'composition/sql.ts' && name === 'node:module')
-                  && !(trialComposition && ['node:child_process', 'node:url'].includes(name))
+                  && !(relative === 'composition/localDurableTrial.ts' && ['node:child_process', 'node:url'].includes(name))
                   && !(relative === 'infrastructure/sql/session.ts' && name === 'node:async_hooks')) {
                 throw new Error(`Módulo Node fuera del alcance: ${name}`);
               }
@@ -101,7 +103,8 @@ export async function checkBoundaries(root = apiRoot) {
               }
               if (trialComposition && !['application/authorization/service.ts', 'application/ports/identity.ts',
                 'application/ports/clock.ts', 'domain/errors.ts', 'infrastructure/identity/errors.ts',
-                'infrastructure/localOnly.ts'].includes(target)) {
+                'infrastructure/localOnly.ts', ...(readTrialComposition ? ['composition/localDurableTrial.ts','application/ports/unitOfWork.ts'] : []),
+                ...(draftTrialComposition ? ['composition/localReadTrial.ts','http/reportes.ts','domain/types.ts','application/ports/unitOfWork.ts'] : [])].includes(target)) {
                 throw new Error('El ensayo local solo admite su politica, puertos y barreras de seguridad.');
               }
               if (relative === 'composition/sql.ts' && !['application/ports/unitOfWork.ts',
@@ -139,7 +142,9 @@ export async function checkBoundaries(root = apiRoot) {
                 throw new Error('Las herramientas concretas de reportes solo se activan desde composición.');
               }
               const factoryReference = relative === 'composition/queries.ts' && target === 'composition/sql.ts';
-              const trialReference = relative === 'composition/queries.ts' && target === 'composition/localDurableTrial.ts';
+              const trialReference = (relative === 'composition/queries.ts' && ['composition/localDurableTrial.ts','composition/localReadTrial.ts','composition/localDraftTrial.ts'].includes(target))
+                || (readTrialComposition && target === 'composition/localDurableTrial.ts')
+                || (draftTrialComposition && target === 'composition/localReadTrial.ts');
               const entryReference = relative === 'functions/fichas.ts' && target === 'composition/queries.ts';
               if (target.startsWith('composition/') && !entryReference && !factoryReference && !trialReference) {
                 throw new Error('La composición L5 solo se activa desde su registro Functions.');

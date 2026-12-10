@@ -15,6 +15,7 @@
     "pretest": "npm run build",
     "test": "node --test tests/*.test.mjs",
     "demo:backend": "npm run build && node scripts/demo-backend.mjs",
+    "demo:http": "npm run build && node scripts/demo-http.mjs",
     "prestart": "npm run build",
     "start": "node scripts/start-local.mjs",
     "storage:start": "node scripts/start-storage.mjs",

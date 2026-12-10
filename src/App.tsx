@@ -12,6 +12,8 @@ import Topbar from './components/layout/Topbar';
 import ModuleSearch from './components/layout/ModuleSearch';
 import AppLayout from './components/layout/AppLayout';
 import { sections } from './app/navigation';
+import {shouldBlockAuthenticatedView} from './app/authDisplay';
+import InstitutionalWorkspace,{institutionalPage} from './features/institutional/InstitutionalWorkspace';
 
 function App({ initialAuthError = null }: { initialAuthError?: string | null }){
   const { instance, accounts, inProgress } = useMsal();
@@ -67,7 +69,7 @@ function App({ initialAuthError = null }: { initialAuthError?: string | null }){
   const current=sections.find(s=>s.name===active)!;
   const navigate=(name:string)=>{setActive(name);setMobileOpen(false);setShowSearch(false);window.scrollTo({top:0,behavior:'smooth'});};
   const matches=sections.filter(s=>s.name.toLowerCase().includes(search.toLowerCase()));
-  if (isAuthenticating) {
+  if (shouldBlockAuthenticatedView(inProgress,isAuthenticated,isRedirecting)) {
     return <AuthLoading />;
   }
   if (!isAuthenticated) {
@@ -141,7 +143,8 @@ function App({ initialAuthError = null }: { initialAuthError?: string | null }){
     >
       {authError && <p className="auth-error" role="alert">{authError}</p>}
       <PageIntro active={active} current={current} />
-      <ModuleContent active={active} current={current} sections={sections} navigate={navigate} />
+      {institutionalPage(active)===null&&<ModuleContent active={active} current={current} sections={sections} navigate={navigate} />}
+      <InstitutionalWorkspace key={account.homeAccountId} section={active} account={account} navigate={navigate} />
       <PageFooter />
     </AppLayout>
   );
