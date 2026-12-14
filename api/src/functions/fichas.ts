@@ -31,3 +31,5 @@ app.http('pocEvidenceDeclare', { methods: ['POST'], authLevel: 'anonymous', rout
 app.http('pocEvidenceList', { methods: ['GET'], authLevel: 'anonymous', route: 'poc/reportes/{reportId}/evidencias', handler: handlers.listEvidence });
 app.http('pocReportSubmit', { methods: ['POST'], authLevel: 'anonymous', route: 'poc/reportes/{reportId}/enviar', handler: handlers.submitReport });
 app.http('pocReportSubmission', { methods: ['GET'], authLevel: 'anonymous', route: 'poc/reportes/{reportId}/envio', handler: handlers.getSubmission });
+app.http('pocActivityGoals', {methods:['GET'],authLevel:'anonymous',route:'poc/actividades/{activityId}/metas',handler:handlers.metas});
+app.http('pocReportHistory', {methods:['GET'],authLevel:'anonymous',route:'poc/reportes/{reportId}/historial',handler:handlers.historial});

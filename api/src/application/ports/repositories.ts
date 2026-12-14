@@ -31,6 +31,8 @@ export interface FichaRepository {
 }
 
 export interface ActivityRepository {
+  create(input:Omit<Activity,'version'>):Promise<Activity>;
+  update(id:ActivityId,expectedVersion:Version,description:string):Promise<Activity>;
   findById(id: ActivityId): Promise<Activity | null>;
   listByFicha(fichaId: FichaId): Promise<readonly Activity[]>;
 }
@@ -51,6 +53,7 @@ export interface AuditRepository {
   /** Append-only: rechazar ID existente, sin update/delete ni commit independiente. */
   append(event: AuditEvent): Promise<void>;
   findById(id: AuditEventId): Promise<AuditEvent | null>;
+  listByReport(id: ReportId): Promise<readonly AuditEvent[]>;
 }
 
 export interface NewReservation {

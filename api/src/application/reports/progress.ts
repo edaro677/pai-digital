@@ -8,6 +8,7 @@ import type { FichaAuthorizationService } from '../authorization/service.js';
 import type { Clock } from '../ports/clock.js';
 import type { AuthenticatedIdentity } from '../ports/identity.js';
 import type { ProgressDependencies } from '../ports/progress.js';
+import {assertPlannedWrite} from '../planning/service.js';
 import type { TransactionContext, UnitOfWork } from '../ports/unitOfWork.js';
 import type { ReportTools } from './service.js';
 
@@ -92,10 +93,12 @@ export class ReportProgressService {
         [input.id,targetKey(input.target),input.storageReference,input.name,input.mediaType,input.sizeBytes]);
       if(attempt.previous) return attempt.previous;
       this.checkOpen(before,command);
+      await assertPlannedWrite(context,before.activityId,before.period,this.clock.now(),before.id);
       if(await progress.findSubmission(id) || input.target.activityId!==before.activityId) throw new IncompatibleStateError();
       if(input.target.kind==='goal'){
-        const plan=await this.plan(before,access.userId);
-        if(!plan.targets.some(entry=>targetKey(entry.target)===targetKey(input.target))) throw new IncompatibleStateError();
+        const formulated=await context.formulation?.forActivity(before.activityId,before.period);
+        if(formulated){if(!formulated.activities.some(a=>a.activityId===before.activityId&&a.goalId===(input.target.kind==='goal'?input.target.goalId:null)))throw new IncompatibleStateError();}
+        else{const plan=await this.plan(before,access.userId);if(!plan.targets.some(entry=>targetKey(entry.target)===targetKey(input.target)))throw new IncompatibleStateError();}
       }
       const at=this.clock.now();
       const reservation=await context.idempotency.reserve({id:this.tools.id('idempotency-record'),scope:attempt.scope,requestFingerprint:attempt.fingerprint,createdAt:at});
@@ -158,6 +161,17 @@ export class ReportProgressService {
       const after=await context.reports.update(id,command.expectedVersion,{quantity:before.quantity,narrative:before.narrative,state:before.state,updatedBy:access.userId,updatedAt:at});
       const submission:SubmittedReport={from:'Abierto',state:'Enviado',report:after,submittedBy:access.userId,submittedAt:at,policyVersion:plan.policyVersion,evidence:accepted};
       await progress.submit(submission);
+      // A real submitted snapshot, produced by the existing verified-evidence flow,
+      // is the only institutional origin of a review. Same transaction as audit and idempotency.
+      if(context.formulation){
+        const formulation=await context.formulation.forActivity(after.activityId,after.period);
+        const planned=formulation?.activities.find(a=>a.activityId===after.activityId);
+        if(planned){
+          if(await context.formulation.getReview(id))throw new IncompatibleStateError();
+          const activity=await context.activities.findById(after.activityId);if(!activity)throw new IncompatibleStateError();
+          await context.formulation.saveReview({reportId:id,fichaId:activity.fichaId,goalId:planned.goalId,state:'Enviado',origin:'verified-submission',validations:[],returnedVersion:null,history:[{id:this.tools.id('audit-event'),actor:access.userId,duty:'gestor',action:'envio-verificado',target:after.activityId,note:'Snapshot de envío y archivos verificados conservados en la misma transacción.',at}]},null);
+        }
+      }
       const outcome:ProgressOutcome={kind:'submission',submission};const auditId=this.tools.id('audit-event');
       await context.audit.append({id:auditId,actorId:access.userId,occurredAt:at,correlationId:this.tools.correlation(),
         change:{action:'poc:report-submitted',before,after,progress:outcome}});

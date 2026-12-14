@@ -1,5 +1,9 @@
 # PAI-003 — Reglas de negocio y cálculo: base para validación
 
+Actualización vinculante11/12, incorporada14/12/2026: [PAI-010](PAI-010_Respuestas_20261211.md) confirma la fórmula general ponderada, plantilla2027, metas compartidas y semáforos provisionales. El análisis histórico siguiente conserva procedencia/variantes del Excel; no convierte el tope de Excel ni un promedio genérico en la nueva regla general. Se implementaron ambos cálculos distinguiendo su significado.
+
+Actualización 11/12/2026: las respuestas complementarias conciliadas en [PAI-009](PAI-009_Decisiones_Complementarias.md) precisan estados, roles, validación, devoluciones, cierres y horizonte. Las fórmulas de este análisis del Excel siguen siendo observadas y requieren conciliación; no justifican inventar umbrales ni porcentajes institucionales.
+
 Versión 0.1 para revisión, 16 de octubre de 2026. Rama `feature/analisis-funcional-pai`.
 
 ## 1. Evidencia y estados

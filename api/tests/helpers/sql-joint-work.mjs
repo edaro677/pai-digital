@@ -170,7 +170,7 @@ export async function exerciseRepositories(tx,f,ledger) {
   const audit={id:f.audit,actorId:f.user,occurredAt:f.now,correlationId:'corr:'+f.audit,change:{action:'poc:report-created',before:null,after:created}};
   await call('audit.append',()=>tx.audit.append(audit));
   assert.deepEqual(await call('audit.findById',()=>tx.audit.findById(audit.id)),audit);
-  assert.deepEqual(Object.keys(tx.audit).sort(),['append','findById']);
+  assert.deepEqual(Object.keys(tx.audit).sort(),['append','findById','listByReport']);
   const completed=await call('idempotency.complete',()=>tx.idempotency.complete(reserved.id,reserved.version,{report:created,auditEventId:audit.id},f.later));
   assert.equal(completed.state,'poc:completed'); assert.equal(completed.completedAt,f.later); assert.notEqual(completed.version,reserved.version);
   const updated=await call('reports.update',()=>tx.reports.update(created.id,created.version,{quantity:f.quantity2,narrative:f.text+' actualizado',state:'poc-draft',updatedBy:f.user,updatedAt:f.later}));

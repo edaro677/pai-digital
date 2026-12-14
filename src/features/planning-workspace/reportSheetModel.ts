@@ -1,7 +1,7 @@
 import {ApiError,resource} from '../../api/errors';
 import type {Activity,Audit,Evidence,Ficha,Report} from '../../api/contracts';
 import {validatePeriod} from './viewModel';
-import {readReportEvidence} from './workspaceData';
+import {readReportEvidence,readReportHistory} from './workspaceData';
 export type SheetRoute={kind:'new';activityId?:string;period?:string}|{kind:'existing';id:string}|{kind:'invalid'};
 const validId=(id:string)=>/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(id);
 export function parseSheetRoute(hash:string):SheetRoute|null{
@@ -23,7 +23,7 @@ export function sheetHash(route:Exclude<SheetRoute,{kind:'invalid'}>):string{
   const params=new URLSearchParams();if(route.activityId)params.set('activity',route.activityId);if(route.period)params.set('period',route.period);
   return '#reporte/nuevo'+(params.size?'?'+params.toString():'');
 }
-export interface SheetContext {ficha:Ficha;activities:Activity[];activityId:string;period:string;report:Report|null;reports:Report[];evidence:Evidence[];evidenceAvailable:boolean;audit:Audit[]}
+export interface SheetContext {ficha:Ficha;activities:Activity[];activityId:string;period:string;report:Report|null;reports:Report[];evidence:Evidence[];evidenceAvailable:boolean;audit:Audit[];auditAvailable:boolean}
 type Read=<T>(path:string)=>Promise<T>;
 /** Read-only view composition. All resource authorization remains in existing handlers. */
 export async function loadSheetContext(route:SheetRoute,fichas:readonly Ficha[],defaultPeriod:string,read:Read,allowUnavailableEvidence=false):Promise<SheetContext>{
@@ -46,7 +46,8 @@ export async function loadSheetContext(route:SheetRoute,fichas:readonly Ficha[],
     const existing=!current?reports.find(row=>row.activityId===activity.id):undefined;
     if(existing){current=await read<Report>('/api/poc/reportes/'+resource(existing.id));if(current.id!==existing.id||current.activityId!==activity.id||current.period!==period)throw new ApiError(404,'NOT_FOUND');refs=await readReportEvidence(current.id,read,allowUnavailableEvidence);}
     if(refs?.some(ref=>ref.reportId!==current?.id||ref.target.activityId!==activity.id))throw new ApiError(404,'NOT_FOUND');
-    return {ficha,activities,activityId:activity.id,period,report:current,reports,evidence:refs??[],evidenceAvailable:refs!==null,audit};
+    const history=current&&allowUnavailableEvidence?await readReportHistory(current.id,read):audit;
+    return {ficha,activities,activityId:activity.id,period,report:current,reports,evidence:refs??[],evidenceAvailable:refs!==null,audit:history??[],auditAvailable:history!==null};
   }
   throw new ApiError(404,'NOT_FOUND');
 }

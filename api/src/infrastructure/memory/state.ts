@@ -3,6 +3,8 @@ import { DuplicateError, InvalidValueError, NotFoundError } from '../../domain/e
 import { correlationId, decimalText, entityId, periodKey, utcInstant, version } from '../../domain/types.js';
 import type { NewReport } from '../../application/ports/repositories.js';
 import type { DeclaredEvidence, SubmittedReport } from '../../domain/evidence.js';
+import type { ActivityGoalLink } from '../../application/ports/progress.js';
+import type {Formulation,ReviewCase,PlanningResult} from '../../domain/formulation.js';
 import { validateDeclaredEvidence, validateVerifiedFile } from '../../domain/evidence.js';
 
 // Frontera de persistencia: también valida entradas JS sin confiar en marcas TypeScript.
@@ -63,6 +65,7 @@ export function validateSubmission(value: SubmittedReport): void {
 
 /** Solo inicialización explícita; sin fixtures, archivos ni carga implícita. */
 export interface MemorySeed {
+  readonly activityGoals?: readonly ActivityGoalLink[];
   readonly users?: readonly InstitutionalUser[];
   readonly dependencies?: readonly Dependency[];
   readonly fichas?: readonly Ficha[];
@@ -72,6 +75,12 @@ export interface MemorySeed {
 }
 
 export interface MemoryState {
+  portfolios:Map<number,import('../../domain/portfolio.js').Portfolio>;
+  reportDetails:Map<string,import('../../domain/portfolio.js').ReportDetail>;
+  formulations:Map<string,Formulation>;
+  reviews:Map<string,ReviewCase>;
+  planningCommands:Map<string,{fingerprint:string;result:PlanningResult}>;
+  activityGoals: readonly ActivityGoalLink[];
   users: Map<string, InstitutionalUser>;
   dependencies: Map<string, Dependency>;
   fichas: Map<string, Ficha>;
@@ -114,6 +123,8 @@ export function createState(seed: MemorySeed): MemoryState {
   for (const row of seed.assignments ?? []) validateAssignment(row);
   for (const row of seed.reports ?? []) { validateReport(row); version(row.version); }
   const state: MemoryState = {
+    portfolios:new Map(),reportDetails:new Map(),formulations:new Map(),reviews:new Map(),planningCommands:new Map(),
+    activityGoals: copy(seed.activityGoals ?? []),
     users: table(seed.users), dependencies: table(seed.dependencies), fichas: table(seed.fichas),
     assignments: table(seed.assignments), activities: table(seed.activities), reports: table(seed.reports),
     audit: new Map(), idempotency: new Map(), evidence: new Map(), submissions: new Map(),
@@ -126,6 +137,11 @@ export function createState(seed: MemorySeed): MemoryState {
   }
   for (const ficha of state.fichas.values()) requireRow(state.dependencies, ficha.dependencyId);
   for (const activity of state.activities.values()) requireRow(state.fichas, activity.fichaId);
+  const goalKeys = new Set<string>();
+  for (const link of state.activityGoals) {
+    entityId('activity',link.activityId); entityId('goal',link.goalId); requireRow(state.activities,link.activityId);
+    const key=tuple(link.activityId,link.goalId); if(goalKeys.has(key)) throw new DuplicateError(); goalKeys.add(key);
+  }
   for (const assignment of state.assignments.values()) {
     requireRow(state.users, assignment.userId);
     requireRow(state.fichas, assignment.fichaId);

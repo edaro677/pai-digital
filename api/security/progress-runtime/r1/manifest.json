@@ -1,0 +1,12 @@
+{
+  "revision": "B11_PROGRESS_RUNTIME_R1",
+  "historicalVerifier": "api/migrations/0002_report_progress/verify.sql",
+  "historicalVerifierSha256": "6fe324a48df836b11a47a577d75ff5cdfde0fd146a014f90251484bb09c358b4",
+  "historicalCatalogSha256": "7095e48df8901255e71c2a2704359b3e049f55d3a48a7707b99b2a670f138ac9",
+  "verifySha256": "54613b1a703c7455abdd944662ad925d398f576b332d43ce073412b3b1e5a683",
+  "grantee": "pai_api_runtime",
+  "requiredMembers": 1,
+  "grants": 8,
+  "observedBaselineAuthorizationSha256": "7a15da5f97e76f389b8862eafb4cb9a7e18c44cad5e690c1ef9653b81f9591a3",
+  "activationStatus": "BLOCKED_GRANTEE_BINDING"
+}

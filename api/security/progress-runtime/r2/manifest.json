@@ -1,0 +1,15 @@
+{
+  "revision": "B11_PROGRESS_RUNTIME_R2",
+  "historicalVerifier": "api/migrations/0002_report_progress/verify.sql",
+  "historicalVerifierSha256": "6fe324a48df836b11a47a577d75ff5cdfde0fd146a014f90251484bb09c358b4",
+  "historicalCatalogSha256": "7095e48df8901255e71c2a2704359b3e049f55d3a48a7707b99b2a670f138ac9",
+  "verifySha256": "d52dc2002c2d18d5e6c50c5234fc5dc47d47a5d4865e9ae8b5a780128d179c2d",
+  "grantee": "PAIPOC_Test",
+  "requiredMembers": 0,
+  "grants": 8,
+  "observedBaselineAuthorizationSha256": "7a15da5f97e76f389b8862eafb4cb9a7e18c44cad5e690c1ef9653b81f9591a3",
+  "activationStatus": "AUTHORIZED_DIRECT_GRANTS_VERIFIED",
+  "observedAuthorizedSha256": "69b40e79371bbbd089a02cef620c01f677fd64ffc72898499ec283d675b19ccf",
+  "granteeKind": "restricted-windows-user",
+  "grantSha256": "f36f7e0555fe0650f54df5065e8fb9d15b8d867d4ff613e90748cd86f914b4a5"
+}

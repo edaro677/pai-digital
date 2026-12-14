@@ -1,0 +1,109 @@
+{
+  "status": "PROPOSAL_NOT_GRANTED",
+  "grantee": "PAIPOC_Test",
+  "core": [
+    {
+      "object": "pai.PlanningCatalogs",
+      "permission": "SELECT"
+    },
+    {
+      "object": "pai.PlanningCatalogs",
+      "permission": "INSERT"
+    },
+    {
+      "object": "pai.PlanningCatalogs",
+      "permission": "UPDATE",
+      "column": "DocumentJson"
+    },
+    {
+      "object": "pai.PlanningReviews",
+      "permission": "SELECT"
+    },
+    {
+      "object": "pai.PlanningReviews",
+      "permission": "INSERT"
+    },
+    {
+      "object": "pai.PlanningReviews",
+      "permission": "UPDATE",
+      "column": "DocumentJson"
+    },
+    {
+      "object": "pai.PlanningCommands",
+      "permission": "SELECT"
+    },
+    {
+      "object": "pai.PlanningCommands",
+      "permission": "INSERT"
+    },
+    {
+      "object": "pai.ActivityGoals",
+      "permission": "INSERT"
+    },
+    {
+      "object": "pai_meta.SchemaMigrations",
+      "permission": "SELECT",
+      "column": "MigrationId"
+    },
+    {
+      "object": "pai.PlanningPortfolios",
+      "permission": "SELECT"
+    },
+    {
+      "object": "pai.PlanningPortfolios",
+      "permission": "INSERT"
+    },
+    {
+      "object": "pai.PlanningPortfolios",
+      "permission": "UPDATE",
+      "column": "ConfigurationJson"
+    },
+    {
+      "object": "pai.PlanningReportDetails",
+      "permission": "SELECT"
+    },
+    {
+      "object": "pai.PlanningReportDetails",
+      "permission": "INSERT"
+    },
+    {
+      "object": "pai.PlanningReportDetails",
+      "permission": "UPDATE",
+      "column": "ReportVersion"
+    },
+    {
+      "object": "pai.PlanningReportDetails",
+      "permission": "UPDATE",
+      "column": "Difficulties"
+    },
+    {
+      "object": "pai.PlanningReportDetails",
+      "permission": "UPDATE",
+      "column": "HistoryJson"
+    }
+  ],
+  "optionalActivityAdministration": [
+    {
+      "object": "pai.Activities",
+      "permission": "INSERT"
+    },
+    {
+      "object": "pai.Activities",
+      "permission": "UPDATE",
+      "column": "Description"
+    }
+  ],
+  "forbidden": [
+    "DELETE",
+    "DDL",
+    "database-wide grants",
+    "role membership",
+    "GRANT OPTION"
+  ],
+  "requirements": [
+    "0003 applied and independently verified",
+    "new authorization fingerprint",
+    "explicit approval of missing effective permissions only",
+    "approved functional identity mapping"
+  ]
+}

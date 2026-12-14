@@ -1,0 +1,2 @@
+*.sql text eol=lf
+sha256.json text eol=lf

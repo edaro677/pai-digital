@@ -37,11 +37,11 @@ function safeError(code) {
     return true;
   };
 }
-test('activity SQL: constructor only retains session; implements read-only contract', () => {
+test('activity SQL: constructor only retains session; implements the activity port without I/O', () => {
   let calls = 0;
   const repo = new SqlActivityRepository({ execute() { calls++; throw new Error(); } });
   assert.equal(typeof repo.findById, 'function'); assert.equal(typeof repo.listByFicha, 'function');
-  assert.equal(repo.create, undefined); assert.equal(repo.update, undefined);
+  assert.equal(typeof repo.create, 'function'); assert.equal(typeof repo.update, 'function');
   assert.equal(calls, 0);
   const source = readFileSync(new URL('../src/infrastructure/sql/repositories/activity.ts', import.meta.url), 'utf8');
   assert.match(source, /implements ActivityRepository/);

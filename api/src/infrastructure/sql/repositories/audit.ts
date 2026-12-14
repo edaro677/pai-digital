@@ -1,6 +1,6 @@
 import type { AuditRepository } from '../../../application/ports/repositories.js';
 import type { AuditChange, AuditEvent } from '../../../domain/entities.js';
-import type { AuditEventId } from '../../../domain/types.js';
+import type { AuditEventId, ReportId } from '../../../domain/types.js';
 import { assignmentSnapshot, auditAction, correlation, identifier, instant, reportSnapshot, userSnapshot } from '../codecs.js';
 import { canonical, progressSnapshot } from '../progressCodecs.js';
 import { requireProgressSchema } from './progress.js';
@@ -58,6 +58,12 @@ function snapshots(input: AuditChange, enabled: boolean): { before: string | nul
 }
 export class SqlAuditRepository implements AuditRepository {
   constructor(private readonly session: SqlSession, private readonly enableProgress = false) {}
+  async listByReport(id: ReportId): Promise<readonly AuditEvent[]> {
+    const actions=this.enableProgress?"'poc:report-created','poc:report-updated','poc:evidence-declared','poc:report-submitted'":"'poc:report-created','poc:report-updated'";
+    return (await queryRows(this.session,{text:`${select.replace('AfterJson FROM',this.enableProgress?'AfterJson, ProgressJson FROM':'AfterJson FROM')} WHERE Action IN (${actions}) AND JSON_VALUE(AfterJson,'$.id')=@reportId ORDER BY OccurredAt,Id;`,parameters:[
+      {name:'reportId',type:'varchar',length:64,value:identifier('report').encode(id)},
+    ]})).map(row=>decode(row,this.enableProgress));
+  }
   async findById(id: AuditEventId): Promise<AuditEvent | null> {
     return single(await queryRows(this.session, { text: `${select.replace('AfterJson FROM', this.enableProgress ? 'AfterJson, ProgressJson FROM' : 'AfterJson FROM')} WHERE Id = @id;`, parameters: [
       { name: 'id', type: 'varchar', length: 64, value: identifier('audit-event').encode(id) },

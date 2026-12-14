@@ -1,7 +1,7 @@
 import type { ProgressRepository } from '../../../application/ports/progress.js';
 import type { Report } from '../../../domain/entities.js';
 import type { DeclaredEvidence, SubmittedReport } from '../../../domain/evidence.js';
-import type { ReportId } from '../../../domain/types.js';
+import type { ActivityId, ReportId } from '../../../domain/types.js';
 import { identifier, instant, nullable, reportSnapshot, rowversion } from '../codecs.js';
 import { SqlInfrastructureError } from '../errors.js';
 import { canonical, declaration, submission } from '../progressCodecs.js';
@@ -18,6 +18,20 @@ export async function requireProgressSchema(session: SqlSession): Promise<void> 
     THEN 1 ELSE 0 END AS ProgressSchemaCompatible;`, parameters: [] });
   if (rows.length !== 1 || rows[0].ProgressSchemaCompatible !== 1) throw new SqlInfrastructureError('SQL_SCHEMA_INCOMPATIBLE');
 }
+/** Effective checks in the same session/transaction as the callback. No grants. */
+export async function requireProgressPermissions(session: SqlSession): Promise<void> {
+  const rows=await queryRows(session,{text:`SELECT CASE WHEN
+    HAS_PERMS_BY_NAME('pai.ActivityGoals','OBJECT','SELECT')=1
+    AND HAS_PERMS_BY_NAME('pai.ReportEvidence','OBJECT','SELECT')=1
+    AND HAS_PERMS_BY_NAME('pai.ReportSubmissions','OBJECT','SELECT')=1
+    AND HAS_PERMS_BY_NAME('pai.EvidenceVerifications','OBJECT','SELECT')=1
+    AND HAS_PERMS_BY_NAME('pai.ReportEvidence','OBJECT','INSERT')=1
+    AND HAS_PERMS_BY_NAME('pai.ReportSubmissions','OBJECT','INSERT')=1
+    AND HAS_PERMS_BY_NAME('pai.EvidenceVerifications','OBJECT','INSERT')=1
+    AND HAS_PERMS_BY_NAME('pai.IdempotencyRecords','OBJECT','UPDATE','OutcomeProgressJson','COLUMN')=1
+    THEN 1 ELSE 0 END AS ProgressPermissionsCompatible;`,parameters:[]});
+  if(rows.length!==1||rows[0].ProgressPermissionsCompatible!==1) throw new SqlInfrastructureError('SQL_PROGRESS_ACCESS_DENIED');
+}
 const columns = 'Id, ReportId, ActivityId, TargetKind, GoalId, StorageReference, FileName, MediaType, SizeBytes, DeclaredBy, DeclaredAt, ReportVersion';
 const idParameter = (id: ReportId): SqlParameter => ({ name: 'reportId', type: 'varchar', length: 64, value: identifier('report').encode(id) });
 function decode(row: Readonly<Record<string, unknown>>): DeclaredEvidence {
@@ -31,6 +45,12 @@ function decode(row: Readonly<Record<string, unknown>>): DeclaredEvidence {
 }
 export class SqlProgressRepository implements ProgressRepository {
   constructor(private readonly session: SqlSession) {}
+  async listGoals(activityId: ActivityId) {
+    await requireProgressSchema(this.session);
+    return (await queryRows(this.session,{text:'SELECT ActivityId,GoalId FROM pai.ActivityGoals WHERE ActivityId=@activityId ORDER BY GoalId;',parameters:[
+      {name:'activityId',type:'varchar',length:64,value:identifier('activity').encode(activityId)},
+    ]})).map(row=>mapped(()=>({activityId:identifier('activity').decode(row.ActivityId),goalId:identifier('goal').decode(row.GoalId)})));
+  }
   async listEvidence(id: ReportId): Promise<readonly DeclaredEvidence[]> {
     await requireProgressSchema(this.session);
     return (await queryRows(this.session, { text: `SELECT ${columns} FROM pai.ReportEvidence WHERE ReportId=@reportId ORDER BY InsertionOrder ASC;`,

@@ -28,7 +28,7 @@ export interface PersistenceFactories {
 }
 const persistenceFactories: PersistenceFactories = Object.freeze({
   memory: () => new MemoryUnitOfWork(), // Empty, without fixtures.
-  sqlLocal: () => createLocalSqlUnitOfWork(),
+  sqlLocal: () => createLocalSqlUnitOfWork(undefined,undefined,undefined,{progress:'when-compatible'}),
 });
 
 export function selectPersistence(raw: string | undefined): PersistenceMode {
@@ -119,6 +119,8 @@ export function createLocalQueryHandlers(rawConfiguration: string | undefined,
     }) as typeof handlers;
     if (!trial) return handlers;
     return Object.freeze({
+      metas: trial.wrap(handlers.metas, selectedIdentity, 'deny'),
+      historial: trial.wrap(handlers.historial, selectedIdentity, 'deny'),
       associateEvidence: trial.wrap(handlers.associateEvidence, selectedIdentity, 'deny'),
       listEvidence: trial.wrap(handlers.listEvidence, selectedIdentity, 'deny'),
       submitReport: trial.wrap(handlers.submitReport, selectedIdentity, 'deny'),
@@ -150,7 +152,7 @@ export function createLocalQueryHandlers(rawConfiguration: string | undefined,
       return failure;
     };
     // Configuración ausente/incorrecta no habilita identidad alternativa ni afecta health.
-    return Object.freeze({ ficha: unavailable, actividades: unavailable, fichas: unavailable, reportes: unavailable,
+    return Object.freeze({ ficha: unavailable, actividades: unavailable, fichas: unavailable, reportes: unavailable, metas:unavailable,historial:unavailable,
       createReport: unavailable, updateReport: unavailable, getReport: unavailable,
       associateEvidence:unavailable,listEvidence:unavailable,submitReport:unavailable,getSubmission:unavailable });
   }

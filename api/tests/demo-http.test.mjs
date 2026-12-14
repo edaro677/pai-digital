@@ -19,6 +19,21 @@ async function demo(work){
 const create=(call,body={period:'2026-Q4',quantity:'9007199254740993.000100',narrative:'Avance sintético á 😀 漢字'})=>call('/api/poc/actividades/'+activity+'/reportes',{method:'POST',body});
 const evidenceInput={id:'demo-evidence-1',target:{kind:'activity',activityId:activity},storageReference:'demo:opaque:1',name:'Acta á 😀.pdf',mediaType:'application/pdf',sizeBytes:1024};
 
+test('B10 real laboratory HTTP exposes scoped goal links and history without actor identifiers or duplicate replay events',()=>demo(async call=>{
+  const goals=await call('/api/poc/actividades/'+activity+'/metas');assert.equal(goals.status,200);
+  assert.deepEqual(goals.body.data,[{activityId:activity,goalId:'demo-goal-link-alpha'}]);
+  assert.equal((await call('/api/poc/actividades/synthetic-activity-beta-1/metas')).status,404);
+  const created=await create(call),r=created.body.data;
+  const update={expectedVersion:r.version,quantity:'2.000',narrative:'Modificación sintética B10 á 😀'};
+  const first=await call('/api/poc/reportes/'+r.id,{method:'PATCH',key:'b10:update',body:update});
+  const replay=await call('/api/poc/reportes/'+r.id,{method:'PATCH',key:'b10:update',body:update});
+  assert.equal(first.status,200);assert.deepEqual(replay,first);
+  const history=await call('/api/poc/reportes/'+r.id+'/historial');assert.equal(history.status,200);
+  assert.equal(history.body.data.length,2);assert.ok(history.body.data.every(e=>e.reportId===r.id));
+  assert.doesNotMatch(JSON.stringify(history.body),/actorId|directoryObjectId|correlationId/);
+  assert.equal((await call('/api/poc/reportes/missing-report/historial')).status,404);
+}));
+
 test('demo HTTP: wrong evidence activity, period and stale version leave report, audit and declarations intact',()=>demo(async call=>{
   const created=await create(call),id=created.body.data.id;
   const before=(await call('/api/poc/reportes/'+id)).body.data;

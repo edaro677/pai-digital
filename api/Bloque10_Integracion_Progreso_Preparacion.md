@@ -1,5 +1,7 @@
 # Bloque10 — integración de progreso, preparada sin activación
 
+**Preparación histórica superada parcialmente:**0002 ya se aplicó y verificó el10/12/2026 con autorización expresa y dispensa de segunda copia. Progreso runtime continúa sin activación por permisos ausentes. Véase [resultado real B10](Bloque10_Resultado.md); no ejecutar este plan como si la base siguiera en0001.
+
 10 de diciembre de2026. B9 cerrado con evidencia real; base nuevamente vacía y solo0001. Esta preparación no aplica0002, concede permisos ni habilita envío institucional. Reutiliza el ensayo0002 en base desechable y el respaldo restaurado/CHECKDB del Paso284; no se repitieron.
 
 ## Componentes existentes y dependencias

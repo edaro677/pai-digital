@@ -1,6 +1,6 @@
 import type { Activity, Ficha, Report } from '../../domain/entities.js';
 import { AccessDeniedError, IncompatibleStateError } from '../../domain/errors.js';
-import type { FichaId, PeriodKey } from '../../domain/types.js';
+import type { ActivityId, FichaId, PeriodKey, ReportId } from '../../domain/types.js';
 import type { AuthenticatedIdentity } from '../ports/identity.js';
 import type { UnitOfWork } from '../ports/unitOfWork.js';
 import type { FichaAuthorizationService } from '../authorization/service.js';
@@ -13,6 +13,36 @@ export class ReadFichaQueries {
     private readonly work: UnitOfWork,
     private readonly authorization: FichaAuthorizationService,
   ) {}
+
+  async metas(identity: AuthenticatedIdentity, id: ActivityId) {
+    return this.work.runAtomic(async context=>{
+      const activity=await context.activities.findById(id);
+      if(!activity || activity.id!==id) throw new AccessDeniedError();
+      await this.authorization.requireAllowed(context,identity,activity.fichaId,'poc:read');
+      if(!context.progress) throw new IncompatibleStateError();
+      const rows=await context.progress.listGoals(id);
+      if(rows.some(row=>row.activityId!==id)||new Set(rows.map(row=>row.goalId)).size!==rows.length) throw new IncompatibleStateError();
+      return rows.map(row=>({activityId:row.activityId,goalId:row.goalId}));
+    });
+  }
+
+  async historial(identity: AuthenticatedIdentity, id: ReportId) {
+    return this.work.runAtomic(async context=>{
+      const report=await context.reports.findById(id);
+      if(!report || report.id!==id) throw new AccessDeniedError();
+      const activity=await context.activities.findById(report.activityId);
+      if(!activity || activity.id!==report.activityId) throw new AccessDeniedError();
+      await this.authorization.requireAllowed(context,identity,activity.fichaId,'poc:read');
+      const events=await context.audit.listByReport(id);
+      return events.map(event=>{
+        const change=event.change;
+        if(!('activityId' in change.after)||change.after.id!==id||change.after.activityId!==activity.id||change.after.period!==report.period
+          ||change.before&&(!('activityId' in change.before)||change.before.id!==id||change.before.activityId!==activity.id||change.before.period!==report.period)) throw new IncompatibleStateError();
+        return {id:event.id,action:change.action,reportId:id,occurredAt:event.occurredAt,
+          beforeVersion:change.before&&'activityId' in change.before?change.before.version:null,afterVersion:change.after.version};
+      });
+    });
+  }
 
   /** Discovery is scoped to the validated user's assignments. Each ficha is
    * authorized again in this same transaction; candidates never grant access. */

@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import ts from 'typescript';
 
 const root = new URL('../', import.meta.url);
-test('registro Functions conserva L1-L5 y agrega únicamente POST, GET y PATCH de reportes', async () => {
+test('registro Functions conserva rutas existentes y añade solo lecturas de metas e historial', async () => {
   const pkg = JSON.parse(await readFile(new URL('package.json', root), 'utf8'));
   assert.equal(pkg.main, '.local-build/functions/index.js');
   const index = await readFile(new URL('src/functions/index.ts', root), 'utf8');
@@ -39,6 +39,8 @@ test('registro Functions conserva L1-L5 y agrega únicamente POST, GET y PATCH d
     ['pocEvidenceList', "'poc/reportes/{reportId}/evidencias'", 'handlers.listEvidence', "['GET']"],
     ['pocReportSubmit', "'poc/reportes/{reportId}/enviar'", 'handlers.submitReport', "['POST']"],
     ['pocReportSubmission', "'poc/reportes/{reportId}/envio'", 'handlers.getSubmission', "['GET']"],
+    ['pocActivityGoals', "'poc/actividades/{activityId}/metas'", 'handlers.metas', "['GET']"],
+    ['pocReportHistory', "'poc/reportes/{reportId}/historial'", 'handlers.historial', "['GET']"],
   ]);
   const start = await readFile(new URL('scripts/start-local.mjs', root), 'utf8');
   assert.match(start, /--address 127\.0\.0\.1 --port 7071 --functions pocHealth pocFicha pocFichaActividades pocReportCreate pocReportRead pocReportUpdate/);

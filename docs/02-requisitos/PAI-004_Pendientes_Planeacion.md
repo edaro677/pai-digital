@@ -1,5 +1,9 @@
 # PAI-004 — Decisiones y conciliaciones pendientes de Planeación
 
+Actualización11/12, completada14/12/2026: [PAI-010](PAI-010_Respuestas_20261211.md) resuelve la estructura2027 (campos2026), la regla general de avance ponderado y la necesidad de metas compartidas/fuente única. Semáforos implementados con la convención provisional solicitada. Los pendientes históricos deben leerse con esa actualización: siguen abiertos solo los consolidados no inequívocos, casos límite/tonos concretos y autorizaciones de integración, no toda la plantilla ni toda la fórmula.
+
+Actualización 11/12/2026: [PAI-009](PAI-009_Decisiones_Complementarias.md) recupera trece respuestas posteriores. Las etiquetas abiertas de esta versión histórica no se aplican a estados, roles generales, validación actividad/meta, evidencias obligatorias, cierres configurables ni horizonte 2027–2036 ya respondidos. Permanecen pendientes únicamente las precisiones identificadas en esa conciliación.
+
 Versión 0.1 para revisión, 16/10/2026. Rama `feature/analisis-funcional-pai`.
 
 ## 1. Contexto y fuentes

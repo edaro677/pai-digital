@@ -1,6 +1,15 @@
 import {ApiError,resource} from '../../api/errors';
 import type {Activity,Audit,Evidence,Ficha,Report} from '../../api/contracts';
 type Read=<T>(path:string)=>Promise<T>;
+/** Report-scoped only; missing capability is distinct from an empty history. */
+export async function readReportHistory(id:string,read:Read):Promise<Audit[]|null>{
+  let rows:Audit[];
+  try{rows=await read<Audit[]>('/api/poc/reportes/'+resource(id)+'/historial');}
+  catch(error){if(error instanceof ApiError&&[404,409,501].includes(error.status))return null;throw error;}
+  if(!Array.isArray(rows)||rows.some(row=>row.reportId!==id||!['poc:report-created','poc:report-updated','poc:evidence-declared','poc:report-submitted'].includes(row.action)
+    ||typeof row.id!=='string'||!Number.isFinite(Date.parse(row.occurredAt)))||new Set(rows.map(row=>row.id)).size!==rows.length)reject();
+  return rows;
+}
 const reject=()=>{throw new ApiError(404,'NOT_FOUND');};
 export function evidenceMatches(item:Evidence,report:Pick<Report,'id'|'activityId'>){
   return item.reportId===report.id&&item.status==='declared'&&item.target?.activityId===report.activityId
@@ -24,9 +33,9 @@ export async function readReportEvidence(id:string,read:Read,allowUnavailable=fa
 export async function loadReportData(id:string,activities:readonly Activity[],read:Read,allowUnavailableEvidence=false){
   const report=await read<Report>('/api/poc/reportes/'+resource(id));
   if(report.id!==id||!activities.some(item=>item.id===report.activityId))reject();
-  const [evidence,audit]=await Promise.all([readReportEvidence(id,read,allowUnavailableEvidence),read<Audit[]>('/audit')]);
+  const [evidence,audit]=await Promise.all([readReportEvidence(id,read,allowUnavailableEvidence),allowUnavailableEvidence?readReportHistory(id,read):read<Audit[]>('/audit')]);
   if(evidence?.some(item=>!evidenceMatches(item,report)))reject();
-  return {report,evidence:evidence??[],evidenceAvailable:evidence!==null,audit:audit.filter(event=>event.reportId===id)};
+  return {report,evidence:evidence??[],evidenceAvailable:evidence!==null,auditAvailable:audit!==null,audit:(audit??[]).filter(event=>event.reportId===id)};
 }
 
 export interface RecordedMutation {path:string;method:string;body:unknown;key:string;receipt:'id'|'reportId'}

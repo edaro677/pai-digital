@@ -10,8 +10,8 @@ assertLocalEnvironment(environment);
 // Argumentos fijos. No se aceptan direcciones ni opciones desde el cliente.
 const windows = process.platform === 'win32';
 const args = windows
-  ? ['/d', '/s', '/c', 'func.cmd start --address 127.0.0.1 --port 7071 --functions pocHealth pocFicha pocFichaActividades pocReportCreate pocReportRead pocReportUpdate pocFichas pocFichaReportes pocEvidenceDeclare pocEvidenceList pocReportSubmit pocReportSubmission']
-  : ['start', '--address', '127.0.0.1', '--port', '7071', '--functions', 'pocHealth', 'pocFicha', 'pocFichaActividades', 'pocReportCreate', 'pocReportRead', 'pocReportUpdate', 'pocFichas', 'pocFichaReportes', 'pocEvidenceDeclare', 'pocEvidenceList', 'pocReportSubmit', 'pocReportSubmission'];
+  ? ['/d', '/s', '/c', 'func.cmd start --address 127.0.0.1 --port 7071 --functions pocHealth pocFicha pocFichaActividades pocReportCreate pocReportRead pocReportUpdate pocFichas pocFichaReportes pocEvidenceDeclare pocEvidenceList pocReportSubmit pocReportSubmission pocActivityGoals pocReportHistory']
+  : ['start', '--address', '127.0.0.1', '--port', '7071', '--functions', 'pocHealth', 'pocFicha', 'pocFichaActividades', 'pocReportCreate', 'pocReportRead', 'pocReportUpdate', 'pocFichas', 'pocFichaReportes', 'pocEvidenceDeclare', 'pocEvidenceList', 'pocReportSubmit', 'pocReportSubmission', 'pocActivityGoals', 'pocReportHistory'];
 const child = spawn(windows ? 'cmd.exe' : 'func', args, {
   cwd: fileURLToPath(new URL('../', import.meta.url)),
   stdio: 'inherit',

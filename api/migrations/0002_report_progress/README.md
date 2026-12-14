@@ -1,5 +1,9 @@
 # 0002_report_progress — propuesta Paso 278
 
+## Aplicación real B10 — 10 de diciembre de2026
+
+Aplicada sobre PAIPOC/pai_poc_dev con autorización expresa y dispensa de segunda copia externa. Respaldo local existente disponible por SQL y cabecera confirmada; restauración/CHECKDB previa reutilizada. up.sql original ejecutado una vez; verify.sql original pasó en conexión independiente. Historial0001+0002, doce tablas vacías y huella `7095e48df8901255e71c2a2704359b3e049f55d3a48a7707b99b2a670f138ac9`. Ningún artefacto SQL ni manifiesto de esta migración se modificó. No down, concesiones, escrituras funcionales ni envío. Las ocho comprobaciones nuevas de permisos runtime devolvieron0; capacidad SQL de progreso aún desactivada. [Resultado B10](../../Bloque10_Resultado.md). Las secciones siguientes describen preparación/ensayos históricos y no revierten este estado.
+
 **Preparada, no ejecutada.** No modifica 0001_initial, concede permisos ni habilita
 envío institucional. Los scripts requieren revisión y autorización posteriores.
 

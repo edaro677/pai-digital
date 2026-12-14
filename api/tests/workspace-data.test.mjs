@@ -54,7 +54,7 @@ test('evidence receipt uses reportId and confirmation must succeed before discar
 
 
 test('institutional report remains readable when evidence capability returns 409, without claiming an empty inventory',async()=>{
-  const base=reader();const read=async path=>{if(path.endsWith('/evidencias'))throw new ApiError(409,'CONFLICT');return base(path);};
+  const base=reader({'/api/poc/reportes/r/historial':[]});const read=async path=>{if(path.endsWith('/evidencias'))throw new ApiError(409,'CONFLICT');return base(path);};
   await assert.rejects(loadReportData('r',[activity],read),ApiError);
   const data=await loadReportData('r',[activity],read,true);assert.equal(data.report.id,'r');assert.equal(data.evidenceAvailable,false);
   for(const status of [401,403,404,503])await assert.rejects(loadReportData('r',[activity],async path=>{if(path.endsWith('/evidencias'))throw new ApiError(status,'FAIL');return base(path);},true));

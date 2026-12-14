@@ -54,14 +54,15 @@ function parseCommand(body: Record<string, unknown>, rawKey: string | null, crea
   if (!rawKey || rawKey.length > 128 || !/^[A-Za-z0-9][A-Za-z0-9._:-]*$/.test(rawKey)
       || /[^A-Za-z0-9._:-]/.test(rawKey)) throw new RequestError(400);
   const keys = Object.keys(body);
-  const allowed = create ? ['period', 'quantity', 'narrative'] : ['expectedVersion', 'quantity', 'narrative'];
+  const allowed = create ? ['period', 'quantity', 'narrative','difficulties'] : ['expectedVersion', 'quantity', 'narrative','difficulties'];
   if (keys.some(key => !allowed.includes(key))
-      || (create && !allowed.every(key => Object.hasOwn(body, key)))
+      || (create && !['period','quantity','narrative'].every(key => Object.hasOwn(body, key)))
       || (!create && (!Object.hasOwn(body, 'expectedVersion')
-        || !['quantity', 'narrative'].some(key => Object.hasOwn(body, key))))) throw new RequestError(400);
+        || !['quantity', 'narrative','difficulties'].some(key => Object.hasOwn(body, key))))) throw new RequestError(400);
   try {
     const key = idempotencyKey(rawKey);
-    const fields: { quantity?: ReturnType<typeof decimalText> | null; narrative?: string } = {};
+    const fields: { quantity?: ReturnType<typeof decimalText> | null; narrative?: string;difficulties?:string } = {};
+    if(Object.hasOwn(body,'difficulties')){if(typeof body.difficulties!=='string'||body.difficulties.length>4000)throw new RequestError(400);fields.difficulties=body.difficulties;}
     if (Object.hasOwn(body, 'quantity')) {
       if (body.quantity !== null && (typeof body.quantity !== 'string' || body.quantity.length > 128)) throw new RequestError(400);
       fields.quantity = body.quantity === null ? null : decimalText(body.quantity as string);
@@ -72,7 +73,7 @@ function parseCommand(body: Record<string, unknown>, rawKey: string | null, crea
     }
     if (create) {
       if (typeof body.period !== 'string' || body.period.length > 128) throw new RequestError(400);
-      return Object.freeze({ key, period: periodKey(body.period), quantity: fields.quantity!, narrative: fields.narrative! });
+      return Object.freeze({ key, period: periodKey(body.period), quantity: fields.quantity!, narrative: fields.narrative!,...(Object.hasOwn(fields,'difficulties')?{difficulties:fields.difficulties}:{}) });
     }
     if (typeof body.expectedVersion !== 'string' || body.expectedVersion.length > 128) throw new RequestError(400);
     return Object.freeze({ key, expectedVersion: version(body.expectedVersion), ...fields });

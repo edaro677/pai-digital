@@ -1,7 +1,7 @@
 import type { HttpRequest, HttpResponseInit } from '@azure/functions';
 import type { IdentityValidator } from '../application/ports/identity.js';
 import type { ReadFichaQueries } from '../application/queries/readFicha.js';
-import { AccessDeniedError, InvalidValueError } from '../domain/errors.js';
+import { AccessDeniedError, IncompatibleStateError, InvalidValueError } from '../domain/errors.js';
 import { entityId, periodKey } from '../domain/types.js';
 import { AuthenticationError } from '../infrastructure/identity/errors.js';
 
@@ -19,6 +19,23 @@ export function unavailableQuery(): HttpResponseInit {
 
 /** Único controlador reutilizado por ambos registros Functions. No acepta identidad del cliente. */
 export function createFichaHandlers(identity: IdentityValidator, queries: ReadFichaQueries) {
+  function related(resource:'metas'|'historial') {
+    return async(request:HttpRequest):Promise<HttpResponseInit>=>{
+      try{
+        const principal=await identity.validateAuthorization(request.headers.get('authorization'));
+        if(request.method!=='GET'||request.query.size!==0||request.body!==null) throw new InvalidValueError();
+        const data=resource==='metas'?await queries.metas(principal,entityId('activity',request.params.activityId??''))
+          :await queries.historial(principal,entityId('report',request.params.reportId??''));
+        return queryResponse(200,{data});
+      }catch(error){
+        if(error instanceof AuthenticationError)return queryResponse(401,{error:{code:'UNAUTHENTICATED',message:'Autenticación requerida.'}});
+        if(error instanceof InvalidValueError)return queryResponse(400,{error:{code:'INVALID_REQUEST',message:'Solicitud no válida.'}});
+        if(error instanceof AccessDeniedError)return queryResponse(404,{error:{code:'NOT_FOUND',message:'Recurso no disponible.'}});
+        if(error instanceof IncompatibleStateError)return queryResponse(409,{error:{code:'CONFLICT',message:'Capacidad no disponible o datos incompatibles.'}});
+        return unavailableQuery();
+      }
+    };
+  }
   const validId = (id: unknown): id is string => typeof id === 'string' && id.length > 0 && id.length <= 64
     && /^[A-Za-z0-9]/.test(id) && !/[^A-Za-z0-9._-]/.test(id);
   function collection(resource: 'fichas' | 'reportes') {
@@ -81,5 +98,5 @@ export function createFichaHandlers(identity: IdentityValidator, queries: ReadFi
     };
   }
   return Object.freeze({ ficha: handler('ficha'), actividades: handler('actividades'),
-    fichas: collection('fichas'), reportes: collection('reportes') });
+    fichas: collection('fichas'), reportes: collection('reportes'), metas:related('metas'), historial:related('historial') });
 }

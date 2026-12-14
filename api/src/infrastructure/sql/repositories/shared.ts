@@ -27,7 +27,7 @@ export function conflict(): never { throw sanitizeWorkError(new VersionConflictE
 export function duplicate(): never { throw sanitizeWorkError(new DuplicateError()); }
 export function incompatible(): never { throw sanitizeWorkError(new IncompatibleStateError()); }
 /** Constant table selection only; checks references without rebuilding historical results. */
-export async function requireReference(session: SqlSession, table: 'InstitutionalUsers' | 'Activities' | 'Reports', id: string): Promise<void> {
+export async function requireReference(session: SqlSession, table: 'InstitutionalUsers' | 'Activities' | 'Reports' | 'Fichas', id: string): Promise<void> {
   const rows = await queryRows(session, { text: `SELECT Id FROM pai.${table} WHERE Id = @id;`,
     parameters: [{ name: 'id', type: 'varchar', length: 64, value: id }] });
   if (!rows.length) return notFound();

@@ -7,9 +7,28 @@ import { validateDeclaredEvidence } from '../../domain/evidence.js';
 import type { ProgressRepository } from '../../application/ports/progress.js';
 import { entityId, idempotencyKey, requestFingerprint, utcInstant, version } from '../../domain/types.js';
 import type { MemorySession } from './session.js';
+import type {FormulationRepository} from '../../application/ports/formulation.js';
+import {validateReview} from '../../domain/formulation.js';
+import {preserveQuarterHistory} from '../../domain/quarterHistory.js';
+import {validatePortfolio,validateDetail} from '../../domain/portfolio.js';
 
 export function createTransactionContext(session: MemorySession): TransactionContext {
   const state = session.state;
+  const preserveHistory=(before:readonly unknown[],after:readonly unknown[])=>{if(after.length<before.length||JSON.stringify(after.slice(0,before.length))!==JSON.stringify(before))throw new IncompatibleStateError();};
+  const formulation:FormulationRepository={
+    getPortfolio:year=>session.invoke(()=>copy(state.portfolios.get(year)??null)),
+    savePortfolio:(value,expected)=>session.invoke(()=>{const {history,...input}=value;validatePortfolio(input);const before=state.portfolios.get(value.year);if(before){session.checkVersion(before.version,expected!);preserveHistory(before.history,history);}else if(expected!==null)throw new IncompatibleStateError();const row={...copy(value),version:session.nextVersion()};state.portfolios.set(value.year,row);return copy(row);}),
+    getReportDetail:id=>session.invoke(()=>copy(state.reportDetails.get(id)??null)),
+    saveReportDetail:(value,expected)=>session.invoke(()=>{validateDetail(value);const report=requireRow(state.reports,value.reportId);session.checkVersion(report.version,value.reportVersion);const before=state.reportDetails.get(value.reportId);if(before){session.checkVersion(before.version,expected!);preserveHistory(before.history,value.history);}else if(expected!==null)throw new IncompatibleStateError();const row={...copy(value),version:session.nextVersion()};state.reportDetails.set(value.reportId,row);return copy(row);}),
+    getCatalog:(id,year)=>session.invoke(()=>copy(state.formulations.get(tuple(id,String(year)))??null)),
+    forActivity:(id,period)=>session.invoke(()=>{const rows=[...state.formulations.values()].filter(p=>period.startsWith(String(p.year)+'-Q')&&p.activities.some(a=>a.activityId===id));if(rows.length>1)throw new IncompatibleStateError();return copy(rows[0]??null);}),
+    saveCatalog:(value,expected)=>session.invoke(()=>{const key=tuple(value.fichaId,String(value.year)),before=state.formulations.get(key);if(before){session.checkVersion(before.version,expected!);preserveHistory(before.history,value.history);}else if(expected!==null)throw new IncompatibleStateError();const result={...copy(value),version:session.nextVersion()};state.formulations.set(key,result);const links=[...state.formulations.values()].flatMap(p=>p.activities.map(a=>({activityId:a.activityId,goalId:entityId('goal',a.goalId)})));const keys=new Set<string>();state.activityGoals=[...state.activityGoals.filter(link=>!links.some(a=>a.activityId===link.activityId)),...links].filter(link=>{const k=tuple(link.activityId,link.goalId);if(keys.has(k))return false;keys.add(k);return true;});return copy(result);}),
+    getReview:id=>session.invoke(()=>copy(state.reviews.get(id)??null)),
+    saveReview:(value,expected)=>session.invoke(()=>{validateReview(value);const before=state.reviews.get(value.reportId);preserveQuarterHistory(before?.quarterHistory,value.quarterHistory);if(before){session.checkVersion(before.version,expected!);preserveHistory(before.history,value.history);}else if(expected!==null)throw new IncompatibleStateError();const result={...copy(value),version:session.nextVersion()};state.reviews.set(value.reportId,result);return copy(result);}),
+    findCommand:scope=>session.invoke(()=>copy(state.planningCommands.get(scope)??null)),
+    listAssignmentProposals:ficha=>session.invoke(()=>copy([...state.planningCommands.values()].flatMap(c=>c.result.assignmentProposal?.fichaId===ficha?[c.result.assignmentProposal]:[]))),
+    completeCommand:(scope,fingerprint,result)=>session.invoke(()=>{if(state.planningCommands.has(scope))throw new DuplicateError();state.planningCommands.set(scope,copy({fingerprint,result}));}),
+  };
   const users: UserRepository = {
     findById: (id) => session.invoke(() => copy(state.users.get(id) ?? null)),
     findByIdentity: (tenantId, objectId) => session.invoke(() => copy(
@@ -48,6 +67,8 @@ export function createTransactionContext(session: MemorySession): TransactionCon
     )),
   };
   const activities: ActivityRepository = {
+    create:input=>session.invoke(()=>{entityId('activity',input.id);requireRow(state.fichas,input.fichaId);if(state.activities.has(input.id))throw new DuplicateError();const row={...copy(input),version:session.nextVersion()};state.activities.set(row.id,row);return copy(row);}),
+    update:(id,expected,description)=>session.invoke(()=>{const before=requireRow(state.activities,id);session.checkVersion(before.version,expected);const row={...before,description,version:session.nextVersion()};state.activities.set(id,row);return copy(row);}),
     findById: (id) => session.invoke(() => copy(state.activities.get(id) ?? null)),
     listByFicha: (fichaId) => session.invoke(() => copy([...state.activities.values()].filter((row) => row.fichaId === fichaId))),
   };
@@ -88,6 +109,9 @@ export function createTransactionContext(session: MemorySession): TransactionCon
     }),
   };
   const audit: AuditRepository = {
+    listByReport: id => session.invoke(() => copy([...state.audit.values()].filter(event =>
+      'activityId' in event.change.after && event.change.after.id === id)
+      .sort((a,b)=>a.occurredAt.localeCompare(b.occurredAt)||a.id.localeCompare(b.id)))),
     append: (event) => session.invoke(() => {
       validateAudit(event);
       if (state.audit.has(event.id)) throw new DuplicateError();
@@ -135,6 +159,7 @@ export function createTransactionContext(session: MemorySession): TransactionCon
     }),
   };
   const progress: ProgressRepository = {
+    listGoals: activityId => session.invoke(() => copy(state.activityGoals.filter(link=>link.activityId===activityId))),
     listEvidence: reportId => session.invoke(() => copy([...state.evidence.values()].filter(row => row.reportId === reportId))),
     findSubmission: reportId => session.invoke(() => copy(state.submissions.get(reportId) ?? null)),
     addEvidence: (report, evidence) => session.invoke(() => {
@@ -159,6 +184,7 @@ export function createTransactionContext(session: MemorySession): TransactionCon
     }),
   };
   return Object.freeze({
+      formulation:Object.freeze(formulation),
     users: Object.freeze(users), assignments: Object.freeze(assignments), fichas: Object.freeze(fichas),
     activities: Object.freeze(activities), reports: Object.freeze(reports),
     audit: Object.freeze(audit), idempotency: Object.freeze(idempotency), progress: Object.freeze(progress),

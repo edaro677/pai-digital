@@ -1,0 +1,68 @@
+{
+  "source": "01. Plan de Acción 2026 Consolidado V1 (6).xlsx",
+  "sha256": "eeecf07a7f19557ae32901144c4a192927575bd235f796e785032eacf31173f9",
+  "valuesCopied": false,
+  "formulas": [
+    {
+      "sheet": "Consolidado",
+      "cell": "O2",
+      "formula": "=SUM(K2:N2)"
+    },
+    {
+      "sheet": "Consolidado",
+      "cell": "V2",
+      "formula": "=SUM(R2:U2)"
+    },
+    {
+      "sheet": "Consolidado",
+      "cell": "W2",
+      "formula": "=IF(K2=\"\",\"\",IFERROR(MIN(R2/K2,1),0))"
+    },
+    {
+      "sheet": "Consolidado",
+      "cell": "X2",
+      "formula": "=IF(L2=\"\",\"\",IFERROR(MIN(S2/L2,1),0))"
+    },
+    {
+      "sheet": "Consolidado",
+      "cell": "Y2",
+      "formula": "=IF(M2=\"\",\"\",IFERROR(MIN(T2/M2,1),0))"
+    },
+    {
+      "sheet": "Consolidado",
+      "cell": "Z2",
+      "formula": "=IF(N2=\"\",\"\",IFERROR(MIN(U2/N2,1),0))"
+    },
+    {
+      "sheet": "Consolidado",
+      "cell": "AA2",
+      "formula": "=IFERROR(IF(AVERAGE(W2:Z2)/AVERAGE(W2:Z2),AVERAGE(W2:Z2)*J2,0),0)"
+    },
+    {
+      "sheet": "Consolidado",
+      "cell": "AD2",
+      "formula": "=IFERROR(IF(AVERAGE(W2:Z2)/AVERAGE(W2:Z2),AVERAGE(W2:Z2)*J2,0),0)/J2"
+    },
+    {
+      "sheet": "GTI05",
+      "cell": "U9",
+      "formula": "=IF(I9=\"\",\"\",IFERROR(MIN(P9/I9,1),0))"
+    },
+    {
+      "sheet": "GTI05",
+      "cell": "V9",
+      "formula": "=IF(J9=\"\",\"\",IFERROR(MIN(Q9/J9,1),0))"
+    },
+    {
+      "sheet": "GTI05",
+      "cell": "Y9",
+      "formula": "=IFERROR(IF(AVERAGE(U9:X9)/AVERAGE(U9:X9),AVERAGE(U9:X9)*H9,0),0)"
+    }
+  ],
+  "unsupportedRollups": [
+    "linea",
+    "institucional",
+    "acumulado-al-corte",
+    "multiples-fuentes-sin-modalidad"
+  ]
+}

@@ -3,9 +3,11 @@ import type {
   IdempotencyRepository, ReportRepository, UserRepository,
 } from './repositories.js';
 import type { ProgressRepository } from './progress.js';
+import type {FormulationRepository} from './formulation.js';
 
 /** Repositorios ligados al mismo contexto; no retenerlos después del callback. */
 export interface TransactionContext {
+  readonly formulation?:FormulationRepository;
   readonly users: UserRepository;
   readonly assignments: AssignmentRepository;
   readonly fichas: FichaRepository;

@@ -1,9 +1,12 @@
 import type { Report } from '../../domain/entities.js';
 import type { DeclaredEvidence, EvidenceInput, FileVerification, SubmissionPlan, SubmittedReport } from '../../domain/evidence.js';
-import type { ReportId, UtcInstant, UserId } from '../../domain/types.js';
+import type { ActivityId, EntityId, ReportId, UtcInstant, UserId } from '../../domain/types.js';
+
+export interface ActivityGoalLink {readonly activityId: ActivityId; readonly goalId: EntityId<'goal'>}
 
 /** Optional transactional capability. Missing in SQL until a reviewed schema exists. */
 export interface ProgressRepository {
+  listGoals(activityId: ActivityId): Promise<readonly ActivityGoalLink[]>;
   listEvidence(reportId: ReportId): Promise<readonly DeclaredEvidence[]>;
   findSubmission(reportId: ReportId): Promise<SubmittedReport | null>;
   addEvidence(report: Report, evidence: DeclaredEvidence): Promise<void>;
