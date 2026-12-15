@@ -1,5 +1,5 @@
 ﻿# Operator-only disposable SQL trial. Never loaded by HTTP or ordinary tests.
-param([switch]$Run)
+param([switch]$Run,[switch]$Planning)
 $ErrorActionPreference='Stop'
 if(-not $Run){throw 'Explicit -Run required.'}
 if($PSVersionTable.PSVersion.Major -lt 7){[pscustomobject]@{status='FAILED';category='POWERSHELL7_REQUIRED';sqlConnections=0}|ConvertTo-Json -Compress;exit 1}
@@ -93,6 +93,11 @@ try {
  if($null -ne $memoryFailure){$trialEvidence.blockingCategory=$memoryFailure;throw $memoryFailure}
  Pass-TrialStage 'MEMORY_PREFLIGHT'
  Pass-TrialStage 'PREFLIGHT'
+ if($Planning){
+  . (Join-Path $PSScriptRoot '../../scripts/sql/r1-catalog-execution.ps1')
+  $budget=Read-R1QueryMemoryBudget {param($name,$sql) Read-TrialSql $masterConnection $sql}
+  Assert-Trial (Test-R1QueryMemoryBudget $budget) 'PLANNING_QUERY_MEMORY_NOT_READY'
+ }
  Set-TrialStage 'CREATE_DATABASE'
  Read-TrialSql $masterConnection 'CREATE DATABASE [pai_poc_migration_test];' | Out-Null
  $createdHere=$true
@@ -195,6 +200,10 @@ COMMIT;END TRY BEGIN CATCH IF XACT_STATE()<>0 ROLLBACK;THROW;END CATCH;
 "@ | Out-Null
  $counts=Get-TrialCounts $trialConnection;Assert-Trial (@($counts.Values|Where-Object {$_ -ne 0}).Count -eq 0) 'CLEANUP_COUNTS_NONZERO'
  Pass-TrialStage 'SELECTIVE_CLEANUP'
+ if($Planning){
+  . (Join-Path $PSScriptRoot '../helpers/planning-sql-trial.ps1')
+  Invoke-PlanningSqlTrial
+ }
  Set-TrialStage 'DOWN_0002';Invoke-TrialMigration '0002_report_progress/down.sql' $false;Pass-TrialStage 'DOWN_0002'
  Set-TrialStage 'VERIFY_0001_RESTORED';Invoke-TrialMigration 'verifiers/0001_initial/r1/verify.sql' $true;Pass-TrialStage 'VERIFY_0001_RESTORED'
  $trialEvidence.status='OK'

@@ -9,6 +9,7 @@ import type {WorkspacePage} from '../planning-workspace/viewModel';
 import {checkReadTrial} from './readTrialCheck';
 import {draftTrialPlan,checkDraftReadScope} from './draftTrialPlan';
 import type {ApiRequest} from '../../api/contracts';
+import DocumentTrialPanel from './DocumentTrialPanel';
 const Workspace=lazy(()=>import('../planning-workspace/PlanningWorkspace'));
 export function institutionalPage(section:string):WorkspacePage|null{
   return ({'Gestionar PAI':'Fichas','Reporte trimestral':'Avances','Validación de avances':'Seguimiento','Evidencias':'Evidencias','Dashboard':'Inicio'} as Record<string,WorkspacePage>)[section]??null;
@@ -51,6 +52,7 @@ export default function InstitutionalWorkspace({section,account,navigate}:{secti
       ?failure.message:'No se pudo autorizar el acceso a esta API. No se sustituyó la identidad ni se abrió el laboratorio.');}finally{setBusy(false);}
   }
   return <div hidden={page===null}>
+    {localTests&&ready&&section==='Evidencias'&&configured.value&&new URLSearchParams(location.search).get('document-trial')==='1'&&<DocumentTrialPanel token={async()=>checkedAccessToken(await instance.acquireTokenSilent({account,scopes:[configured.value!.scope]}),account.homeAccountId)}/>}
     {ready&&draftClient&&runtime&&<section className="surface" aria-label="Alcance local B9"><h2>Ensayo local B9 · comprobar acceso limitado</h2><p>Solo consultas autenticadas de recursos fuera del alcance. No crea datos ni amplía permisos.</p><button className="auth-button" disabled={trialBusy} onClick={async()=>{setTrialBusy(true);try{setTrialResult(JSON.stringify(await checkDraftReadScope(runtime.request),null,2));}catch{setTrialResult('{"status":"FAILED","category":"B9_SCOPE_NOT_CONFIRMED","writes":0}');}finally{setTrialBusy(false);}}}>Comprobar alcance B9 · solo lectura</button>{trialResult&&<pre role="status">{trialResult}</pre>}</section>}
     {localTests&&ready&&runtime&&new URLSearchParams(location.search).get('b7-read-check')==='1'&&<section className="surface" aria-label="Ensayo de lectura B7"><h2>Ensayo local B7 · solo lectura</h2><p>Usa tu sesión institucional y verifica los registros sintéticos autorizados. No concede permisos ni modifica datos.</p><button className="auth-button" disabled={trialBusy} onClick={async()=>{setTrialBusy(true);try{setTrialResult(JSON.stringify(await checkReadTrial(runtime.request),null,2));}catch{setTrialResult('{"status":"FAILED","category":"B7_READ_CHECK_NOT_CONFIRMED","writes":0}');}finally{setTrialBusy(false);}}}>Comprobar lectura B7 una vez</button>{trialResult&&<pre role="status">{trialResult}</pre>}</section>}
     {ready&&renewalRequired&&<section className="surface" aria-label="Renovar autorización API"><h2>La API requiere renovar la sesión</h2><p>Los datos del módulo se retiraron. Renueva la autorización con la misma cuenta y después pulsa Reconectar en el módulo. No se repiten solicitudes automáticamente.</p><button className="auth-button" disabled={busy||page===null} onClick={()=>void connect()}>{busy?'Autorizando…':'Renovar autorización API'}</button>{error&&<p role="alert">{error}</p>}</section>}

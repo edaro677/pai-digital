@@ -1,4 +1,16 @@
-# 0003_planning_review — propuesta no aplicada
+# 0003_planning_review — aplicada el 14/12/2026
+
+## Estado real vigente
+
+Aplicada exclusivamente a PAIPOC/pai_poc_dev, después del ensayo SQL aislado satisfactorio y de un respaldo recuperable del estado 0001+0002. El responsable ratificó directamente la aplicación y las 17 concesiones faltantes. Se conservan los SQL/manifiestos aplicados sin modificaciones posteriores.
+
+- Ensayo nativo: 0001+0002+0003, verificación independiente, rollback, persistencia sintética de los agregados, snapshots/propuestas, lectura independiente, reasignación/revocación, rechazo de down con datos y reversión vacía. Limpieza exacta y eliminación de la base desechable confirmadas.
+- Protección previa: COPY_ONLY/CHECKSUM, VERIFYONLY/HEADERONLY/FILELISTONLY, restauración aislada con MOVE y sin REPLACE, CHECKDB y catálogo/historial/inventario concordantes. Backup retenido; copia restaurada eliminada. Misma unidad D:, riesgo de pérdida de volumen documentado.
+- Verificación independiente de desarrollo: cinco tablas nuevas; 17 tablas funcionales vacías; historial 0001+0002+0003 y registros anteriores intactos. Catálogo `0db783484cf9126114ffe8a2198bd92d9a78d1bace3607591dbc1dbc24eb3816`.
+- Autorización PLANNING_RUNTIME_R1: 17 permisos nuevos, 18 efectivos del núcleo porque SELECT(MigrationId) ya existía. INSERT Activities también existía y no se repitió; UPDATE(Description) opcional permanece ausente. Sin roles, DELETE, DDL ni privilegios generales. [Revisión y huellas](../../security/planning-runtime/r1/README.md).
+- Windows PAIPOC_Test real: PLANNING_READ_ONLY, SqlUnitOfWork, progreso/formulación habilitados, consultas vacías y writes=0. No equivale a una nueva prueba HTTP institucional ni a habilitación de envío.
+
+[Resultado consolidado](../../Cierre_20261214_Resultado.md). Las siguientes secciones conservan el diseño y preparación anteriores; sus expresiones «no aplicada» describen ese corte histórico, no el estado vigente. Las nuevas rutas institucionales siguen condicionadas al mapeo privado de roles y asignaciones aprobadas.
 
 ## Contraste de las siete respuestas — 14/12/2026
 

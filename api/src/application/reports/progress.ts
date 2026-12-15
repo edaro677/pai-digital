@@ -1,4 +1,6 @@
 import type { Report, ReportOperationOutcome } from '../../domain/entities.js';
+import type {StoredDocumentReceipt} from '../../domain/documentReceipt.js';
+import {validateDocumentReceipt,documentReceiptScope,documentReceiptJson} from '../../domain/documentReceipt.js';
 import type { AcceptedEvidence, DeclaredEvidence, EvidenceInput, FileVerification, ProgressOutcome, SubmissionPlan, SubmittedReport } from '../../domain/evidence.js';
 import { evidenceInput, targetKey, validateDeclaredEvidence, validateEvidenceInput, validatePlan, validateVerifiedFile } from '../../domain/evidence.js';
 import { AccessDeniedError, DuplicateError, IncompatibleStateError, VersionConflictError } from '../../domain/errors.js';
@@ -83,15 +85,26 @@ export class ReportProgressService {
     return this.work.runAtomic(async context=>{const {progress}=await this.load(context,identity,id,false);return progress.findSubmission(id);});
   }
   async associate(identity: AuthenticatedIdentity, id: ReportId, command: AssociateEvidenceCommand): Promise<ProgressReceipt> {
+    return this.associateInternal(identity,id,command);
+  }
+  /** Trusted server upload path only. The HTTP declaration route never accepts this receipt. */
+  async associateDocument(identity: AuthenticatedIdentity, id: ReportId, command: AssociateEvidenceCommand, document:StoredDocumentReceipt):Promise<ProgressReceipt>{
+    document=copy(document);validateDocumentReceipt(document);return this.associateInternal(identity,id,command,document);
+  }
+  private async associateInternal(identity:AuthenticatedIdentity,id:ReportId,command:AssociateEvidenceCommand,document?:StoredDocumentReceipt):Promise<ProgressReceipt>{
     validateEvidenceInput(command.evidence);
     command=Object.freeze({key:idempotencyKey(command.key),period:periodKey(command.period),
       expectedVersion:version(command.expectedVersion),evidence:copy(command.evidence)});
     return this.work.runAtomic(async context=>{
       const {report:before,progress,access}=await this.load(context,identity,id,true);
       const input=copy(command.evidence);
+      if(document&&(document.reportId!==id||document.actorId!==access.userId||document.period!==command.period||document.evidenceId!==input.id||targetKey(document.target)!==targetKey(input.target)||document.reference!==input.storageReference||document.name!==input.name||document.mediaType!==input.mediaType||document.sizeBytes!==input.sizeBytes||!context.formulation))throw new IncompatibleStateError();
       const attempt=await this.replay(context,identity,before,access.userId,'poc:associate-evidence',command,
         [input.id,targetKey(input.target),input.storageReference,input.name,input.mediaType,input.sizeBytes]);
-      if(attempt.previous) return attempt.previous;
+      if(attempt.previous){
+        if(document){const stored=await context.formulation!.findCommand(documentReceiptScope(document.reference));if(stored?.fingerprint!==this.tools.fingerprint(documentReceiptJson(document))||documentReceiptJson(stored.result.documentReceipt!)!==documentReceiptJson(document))throw new IncompatibleStateError();}
+        return attempt.previous;
+      }
       this.checkOpen(before,command);
       await assertPlannedWrite(context,before.activityId,before.period,this.clock.now(),before.id);
       if(await progress.findSubmission(id) || input.target.activityId!==before.activityId) throw new IncompatibleStateError();
@@ -101,6 +114,7 @@ export class ReportProgressService {
         else{const plan=await this.plan(before,access.userId);if(!plan.targets.some(entry=>targetKey(entry.target)===targetKey(input.target)))throw new IncompatibleStateError();}
       }
       const at=this.clock.now();
+      if(document)await context.formulation!.completeCommand(documentReceiptScope(document.reference),this.tools.fingerprint(documentReceiptJson(document)),{documentReceipt:document});
       const reservation=await context.idempotency.reserve({id:this.tools.id('idempotency-record'),scope:attempt.scope,requestFingerprint:attempt.fingerprint,createdAt:at});
       const after=await context.reports.update(id,command.expectedVersion,{quantity:before.quantity,narrative:before.narrative,state:before.state,updatedBy:access.userId,updatedAt:at});
       const evidence:DeclaredEvidence={...input,reportId:id,status:'declared',declaredBy:access.userId,declaredAt:at,version:after.version};

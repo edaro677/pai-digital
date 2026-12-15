@@ -1,0 +1,10 @@
+{
+  "revision": "PLANNING_RUNTIME_R1",
+  "principal": "PAIPOC_Test",
+  "directGrants": 17,
+  "baselineProgressRevision": "B11_PROGRESS_RUNTIME_R2",
+  "approval": "PLANNING17_EXPLICITLY_APPROVED",
+  "grantSha256": "57a1d07ebd95503edd7d577d4ebd401a6314cb0853380e86a7ac209e1556feff",
+  "verifySha256": "90d024987a201416f33af0b54a3c2d410fd07bb4c004d28f2a602cd93d1f78aa",
+  "migrationUpSha256": "6b184c8ed81b0572e4e200a84433f4ba5bdc34710de1fcf70eb945364846256a"
+}

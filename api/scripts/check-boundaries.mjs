@@ -15,7 +15,10 @@ const allowedSources = new Set([
   'application/ports/reportTools.ts',
   'infrastructure/sql/repositories/formulation.ts',
   'application/ports/documents.ts','infrastructure/documents/sharePointVerifier.ts',
+  'application/reports/documents.ts',
+  'domain/documentReceipt.ts','application/reports/documentRegistry.ts',
   'infrastructure/documents/graphStore.ts',
+  'infrastructure/documents/graphAuthentication.ts', 'infrastructure/documents/sharePointReadiness.ts',
   'application/ports/repositories.ts', 'application/ports/unitOfWork.ts', 'application/ports/clock.ts',
   'infrastructure/memory/state.ts', 'infrastructure/memory/session.ts',
   'infrastructure/memory/repositories.ts', 'infrastructure/memory/unitOfWork.ts',
@@ -106,7 +109,7 @@ export async function checkBoundaries(root = apiRoot) {
                 throw new Error(`Módulo Node fuera del alcance: ${name}`);
               }
             } else if (name === 'jose') {
-              if (!identity) throw new Error('jose solo está permitido dentro del adaptador de identidad.');
+              if (!identity && relative !== 'infrastructure/documents/graphAuthentication.ts') throw new Error('jose solo está permitido en adaptadores de identidad y autenticación Graph.');
             } else if (name !== '@azure/functions') {
               const target = path.relative(sourceRoot, path.resolve(directory, name)).split(path.sep).join('/').replace(/\.js$/, '.ts');
               if (!name.startsWith('.') || !allowedSources.has(target)) {
@@ -146,6 +149,7 @@ export async function checkBoundaries(root = apiRoot) {
               }
               if (target.startsWith('application/reports/') && !composition
                   && !(relative === 'application/reports/progress.ts' && target === 'application/reports/service.ts')
+                  && !(relative === 'application/reports/documents.ts' && target === 'application/reports/progress.ts')
                   && relative !== 'http/reportes.ts' && relative !== 'http/progress.ts' && relative !== 'infrastructure/reportTools.ts') {
                 throw new Error('Los reportes L6-B solo se usan mediante HTTP, composición y su adaptador técnico.');
               }
