@@ -6,6 +6,15 @@ import {DurableDocumentReferenceRegistry} from '../.local-build/application/repo
 import {documentReceiptScope} from '../.local-build/domain/documentReceipt.js';
 import {reportTools} from '../.local-build/infrastructure/reportTools.js';
 import {fixtures,reportInput} from './fixtures/memory.mjs';import {harness,signedToken,configuration} from './fixtures/identity.mjs';
+test('another reader needs an explicit server authorization callback; delegation never changes the persisted receipt actor',async()=>{
+ const s=await setup();await s.service.associateDocument(s.identity,s.report.id,s.command,s.document);
+ const library={siteId:s.document.siteId,driveId:s.document.driveId};
+ assert.equal(await new DurableDocumentReferenceRegistry(s.work,reportTools,library).resolve(s.document.reference,s.report.id,s.f.reader),null);
+ const calls=[],delegated=new DurableDocumentReferenceRegistry(s.work,reportTools,library,async(receipt,actor)=>{calls.push([receipt.actorId,actor]);return actor===s.f.reader;});
+ const binding=await delegated.resolve(s.document.reference,s.report.id,s.f.reader);assert.equal(binding.actorId,s.f.reader);assert.equal(binding.itemId,s.document.itemId);assert.deepEqual(calls,[[s.f.alpha,s.f.reader]]);
+ const stored=await s.work.runAtomic(c=>c.formulation.findCommand(documentReceiptScope(s.document.reference)));assert.equal(stored.result.documentReceipt.actorId,s.f.alpha);
+ assert.equal(await new DurableDocumentReferenceRegistry(s.work,reportTools,library,async()=>false).resolve(s.document.reference,s.report.id,s.f.reader),null);
+});
 async function setup(fault){
  const f=fixtures(),h=harness(),report={...reportInput(f,{period:'2027-Q1'}),version:'initial-report'};f.seed.reports=[report];
  const memory=new MemoryUnitOfWork(f.seed),work={runAtomic:cb=>memory.runAtomic(c=>cb({...c,audit:{...c.audit,append:async event=>{if(fault==='audit')throw Error('private');return c.audit.append(event);}},formulation:{...c.formulation,completeCommand:async(...args)=>{if(fault==='receipt')throw Error('private');return c.formulation.completeCommand(...args);}}}))};

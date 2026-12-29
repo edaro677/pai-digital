@@ -4,8 +4,8 @@ import type {AuthenticatedIdentity} from './identity.js';
 import type {AssignmentProposal} from '../../domain/capabilities.js';
 import type {Portfolio,ReportDetail} from '../../domain/portfolio.js';
 export interface FormulationRepository {
-  getPortfolio(year:number):Promise<Portfolio|null>;
-  savePortfolio(input:Omit<Portfolio,'version'>,expected:Version|null):Promise<Portfolio>;
+  getPortfolio(year:number,fichaId?:FichaId):Promise<Portfolio|null>;
+  savePortfolio(input:Omit<Portfolio,'version'>,expected:Version|null,fichaId?:FichaId):Promise<Portfolio>;
   getReportDetail(id:ReportId):Promise<ReportDetail|null>;
   saveReportDetail(input:Omit<ReportDetail,'version'>,expected:Version|null):Promise<ReportDetail>;
   getCatalog(fichaId:FichaId,year:number):Promise<Formulation|null>;

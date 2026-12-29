@@ -38,7 +38,7 @@ function nativeDiagnostic(driver:OdbcDriver,emit:(failure:NativeFailure)=>void):
 export function createLocalSqlUnitOfWork(transport?: SqlTransport,
   onTrace?: (record: Readonly<OdbcTrace>) => void,
   onNativeFailure?: (failure:NativeFailure)=>void,
-  capabilities:Readonly<{progress?:boolean|'when-compatible';formulation?:boolean}>={}): UnitOfWork {
+  capabilities:Readonly<{progress?:boolean|'when-compatible';formulation?:boolean;autonomy?:boolean}>={}): UnitOfWork {
   const selected = transport ?? new LocalOdbcTransport({
     loadDriver: async () => {
       const driver=loadNative('mssql/msnodesqlv8.js') as OdbcDriver;
@@ -48,6 +48,6 @@ export function createLocalSqlUnitOfWork(transport?: SqlTransport,
   });
   return new SqlUnitOfWork(new SqlSessionRunner(selected),{
     ...(capabilities.progress===true||capabilities.progress==='when-compatible'?{progress:capabilities.progress,verifyProgressPermissions:true}:{}),
-    formulation:capabilities.formulation===true,
+    formulation:capabilities.formulation===true,autonomy:capabilities.autonomy===true,
   });
 }

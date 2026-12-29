@@ -1,0 +1,181 @@
+{
+  "observedUtc": "2026-12-29T16:08:00.845Z",
+  "roots": [
+    {
+      "root": "D:/PAI/pai-digital-react",
+      "branch": "feature/arquitectura-persistencia-pai",
+      "head": "cb1489e740207a27a1f8107a3edf629fb4f70f67",
+      "remote": "https://github.com/edaro677/pai-digital",
+      "trackedFiles": 457,
+      "pendingFiles": 68,
+      "stagedFiles": 0,
+      "statuses": {
+        " M": 27,
+        "??": 41
+      }
+    },
+    {
+      "root": "D:/PAI/pai-digital-react-autonomy",
+      "branch": "work/autonomy-isolated",
+      "head": null,
+      "remote": null,
+      "trackedFiles": 0,
+      "pendingFiles": 526,
+      "stagedFiles": 0,
+      "statuses": {
+        "??": 526
+      }
+    }
+  ],
+  "comparison": {
+    "Only main": 3,
+    "Identical": 474,
+    "Audit deliverable": 3,
+    "Only autonomy": 31,
+    "Different": 18
+  },
+  "byCategory": {
+    "Configuration or assets": 1,
+    "Documentation": 14,
+    "SQL migration source": 4,
+    "Operational scripts": 26,
+    "SQL security proposal": 2,
+    "Backend": 24,
+    "Tests": 20,
+    "Frontend": 18
+  },
+  "visiblePrivateOrTemporary": [],
+  "findings": [
+    {
+      "root": "main",
+      "file": "api/tests/institutional-client.test.mjs",
+      "line": 13,
+      "rule": "email-shaped-text",
+      "classification": "Test fixture - verify synthetic"
+    },
+    {
+      "root": "autonomy",
+      "file": "api/tests/institutional-client.test.mjs",
+      "line": 13,
+      "rule": "email-shaped-text",
+      "classification": "Test fixture - verify synthetic"
+    },
+    {
+      "root": "main",
+      "file": "api/tests/sharepoint-adapter.test.mjs",
+      "line": 60,
+      "rule": "email-shaped-text",
+      "classification": "Test fixture - verify synthetic"
+    },
+    {
+      "root": "autonomy",
+      "file": "api/tests/sharepoint-adapter.test.mjs",
+      "line": 60,
+      "rule": "email-shaped-text",
+      "classification": "Test fixture - verify synthetic"
+    }
+  ],
+  "ignoredFileCount": 5290,
+  "ignoredCounts": {
+    "Private configuration - keep excluded": 1,
+    "Temporary/build/log - keep excluded": 5285,
+    "Ignored artifact - review before any inclusion": 4
+  },
+  "ignored": [
+    {
+      "root": "main",
+      "file": ".env.local",
+      "classification": "Private configuration - keep excluded"
+    },
+    {
+      "root": "main",
+      "file": "insumos/planeacion/01. Plan de Acción 2026 Consolidado V1 (6).xlsx",
+      "classification": "Ignored artifact - review before any inclusion"
+    },
+    {
+      "root": "main",
+      "file": "insumos/planeacion/PAI_Digital_Preguntas_Pendientes_Planeacion (1).docx",
+      "classification": "Ignored artifact - review before any inclusion"
+    },
+    {
+      "root": "main",
+      "file": "insumos/planeacion/PAI_Digital_Respuesta_Preguntas_Pendientes.docx",
+      "classification": "Ignored artifact - review before any inclusion"
+    },
+    {
+      "root": "main",
+      "file": "insumos/planeacion/PAI_Digital_Revision_Requisitos_Planeacion cuetionario resuelto..docx",
+      "classification": "Ignored artifact - review before any inclusion"
+    },
+    {
+      "root": "main",
+      "file": "api/.azurite/__azurite_db_blob__.json",
+      "classification": "Temporary/build/log - keep excluded"
+    },
+    {
+      "root": "main",
+      "file": "api/.azurite/__azurite_db_blob_extent__.json",
+      "classification": "Temporary/build/log - keep excluded"
+    },
+    {
+      "root": "main",
+      "file": "api/.azurite/__azurite_db_queue__.json",
+      "classification": "Temporary/build/log - keep excluded"
+    },
+    {
+      "root": "main",
+      "file": "api/.azurite/__azurite_db_queue_extent__.json",
+      "classification": "Temporary/build/log - keep excluded"
+    },
+    {
+      "root": "main",
+      "file": "api/.azurite/__azurite_db_table__.json",
+      "classification": "Temporary/build/log - keep excluded"
+    },
+    {
+      "root": "main",
+      "file": "api/.azurite/__blobstorage__/2254f1dd-50a6-46af-9495-8942a1325ac8",
+      "classification": "Temporary/build/log - keep excluded"
+    },
+    {
+      "root": "main",
+      "file": "api/.azurite/host-validation.log",
+      "classification": "Temporary/build/log - keep excluded"
+    },
+    {
+      "root": "main",
+      "file": "api/.azurite/storage-validation.log",
+      "classification": "Temporary/build/log - keep excluded"
+    },
+    {
+      "root": "main",
+      "file": "api/.test-tmp/b10-final-tests.txt",
+      "classification": "Temporary/build/log - keep excluded"
+    },
+    {
+      "root": "main",
+      "file": "api/.test-tmp/b10-integration-tests.txt",
+      "classification": "Temporary/build/log - keep excluded"
+    },
+    {
+      "root": "main",
+      "file": "api/.test-tmp/b10-port-tests.txt",
+      "classification": "Temporary/build/log - keep excluded"
+    },
+    {
+      "root": "main",
+      "file": "api/.test-tmp/b10-tests.txt",
+      "classification": "Temporary/build/log - keep excluded"
+    }
+  ],
+  "limits": [
+    "Pattern-only scan; findings are not confirmed secrets.",
+    "No matched values or private file contents are emitted.",
+    "Binary documents and large files require manual review.",
+    "Git metadata, dependencies and active build content are excluded from comparison.",
+    "Generated audit deliverables have no self-referential hash."
+  ],
+  "sqlConnections": 0,
+  "networkRequests": 0,
+  "gitMutations": 0
+}

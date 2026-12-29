@@ -106,7 +106,7 @@ export class ReportProgressService {
         return attempt.previous;
       }
       this.checkOpen(before,command);
-      await assertPlannedWrite(context,before.activityId,before.period,this.clock.now(),before.id);
+      await assertPlannedWrite(context,before.activityId,before.period,this.clock.now(),before.id,this.dependencies.reportWindow);
       if(await progress.findSubmission(id) || input.target.activityId!==before.activityId) throw new IncompatibleStateError();
       if(input.target.kind==='goal'){
         const formulated=await context.formulation?.forActivity(before.activityId,before.period);

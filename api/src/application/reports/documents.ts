@@ -2,7 +2,7 @@ import type {DocumentAccess,DocumentBinding,DocumentReferenceRegistry} from '../
 import type {UnitOfWork} from '../ports/unitOfWork.js';
 import type {AuthenticatedIdentity} from '../ports/identity.js';
 import type {Clock} from '../ports/clock.js';
-import type {EvidenceVerifier} from '../ports/progress.js';
+import type {EvidenceVerifier,ReportWindowPolicy} from '../ports/progress.js';
 import type {FichaAuthorizationService} from '../authorization/service.js';
 import type {AssociateEvidenceCommand} from './progress.js';
 import type {EvidenceTarget,VerifiedFile} from '../../domain/evidence.js';
@@ -21,7 +21,7 @@ const clone=<T>(value:T):T=>JSON.parse(JSON.stringify(value)) as T;
 export class ReportDocumentAccess implements DocumentAccess {
  private readonly identity:AuthenticatedIdentity;
  constructor(private readonly work:UnitOfWork,private readonly authorization:FichaAuthorizationService,
-  identity:AuthenticatedIdentity,private readonly clock:Clock){this.identity=clone(identity);}
+  identity:AuthenticatedIdentity,private readonly clock:Clock,private readonly reportWindow?:ReportWindowPolicy){this.identity=clone(identity);}
  private assertSession(){if(utcInstant(this.identity.expiresAt)<=utcInstant(this.clock.now()))throw new AccessDeniedError();}
  async requireScope(resource:Resource,capability:Capability='poc:read'){
   resource=clone(resource);entityId('report',resource.reportId);periodKey(resource.period);validateTarget(resource.target);
@@ -38,7 +38,7 @@ export class ReportDocumentAccess implements DocumentAccess {
    }
    if(capability==='poc:edit-report'){
     if(report.state!=='poc-draft'||!context.progress||await context.progress.findSubmission(report.id))throw new IncompatibleStateError();
-    await assertPlannedWrite(context,activity.id,report.period,this.clock.now(),report.id);
+    await assertPlannedWrite(context,activity.id,report.period,this.clock.now(),report.id,this.reportWindow);
    }
    this.assertSession();return {report:clone(report),actorId:actor.userId};
   });

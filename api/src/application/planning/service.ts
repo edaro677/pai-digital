@@ -1,4 +1,5 @@
 import type {UnitOfWork,TransactionContext} from '../ports/unitOfWork.js';
+import type {ReportWindowPolicy} from '../ports/progress.js';
 import type {PlanningAuthority} from '../ports/formulation.js';
 import type {AuthenticatedIdentity} from '../ports/identity.js';
 import type {Clock} from '../ports/clock.js';
@@ -13,10 +14,10 @@ import {emptyQuarterHistory} from '../../domain/quarterHistory.js';
 import {canonicalQuarter,requireReportWindow,text,validateCatalog,weightFindings} from '../../domain/formulation.js';
 import type {CatalogInput,PlanningActor,PlanningDuty,PlanningEvent,PlanningResult,ReviewAction} from '../../domain/formulation.js';
 
-export async function assertPlannedWrite(context:TransactionContext,activityId:Parameters<typeof requireReportWindow>[1],period:string,at:Parameters<typeof requireReportWindow>[3],reportId?:ReportId){
+export async function assertPlannedWrite(context:TransactionContext,activityId:Parameters<typeof requireReportWindow>[1],period:string,at:Parameters<typeof requireReportWindow>[3],reportId?:ReportId,window?:ReportWindowPolicy){
   if(!context.formulation)return;
   const plan=await context.formulation.forActivity(activityId,period);if(!plan)return;
-  requireReportWindow(plan,activityId,period,at);if(weightFindings(plan).length)throw new IncompatibleStateError();
+  if(window?.permits(plan,activityId,period,at)!==true)requireReportWindow(plan,activityId,period,at);if(weightFindings(plan).length)throw new IncompatibleStateError();
   const review=reportId?await context.formulation.getReview(reportId):null;
   if(review&&!['Abierto','Devuelto con observación'].includes(review.state))throw new IncompatibleStateError();
 }

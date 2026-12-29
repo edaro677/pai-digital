@@ -6,3 +6,10 @@ dist
 
 # Documentos institucionales de referencia
 /insumos/
+
+# Documentos privados: conservar fuera del candidato de publicación
+/docs/PAI_Digital_Preguntas_Pendientes_Planeacion (1).docx
+/docs/PAI_Digital_Respuesta_Preguntas_Pendientes.docx
+# Configuración local; solo se publica el ejemplo
+.env.*
+!.env.example

@@ -48,6 +48,6 @@ test('composition keeps one institutional workspace per account; demo remains op
   assert.match(host,/acquireTokenSilent/);assert.match(host,/acquireTokenPopup/);assert.doesNotMatch(host,/idToken|signedToken|MemoryUnitOfWork|console\.log/);
   assert.match(host,/goals:\[\]/);assert.match(host,/sql:null/);
   const view=await readFile(new URL('features/planning-workspace/PlanningWorkspace.tsx',root),'utf8');
-  assert.match(view,/const canEditSheet=\(!readOnlyInstitutional\|\|localDraft\)/);assert.match(view,/const localDraft=isLocalDraftRuntime\(runtime\)/);assert.match(view,/if\(readOnlyInstitutional\)return/);assert.match(view,/runtime\.request<T>/);
+  assert.match(view,/const canEditSheet=\(!readOnlyInstitutional\|\|localDraft\|\|pilot\)/);assert.match(view,/const pilot=isInstitutionalPilotRuntime\(runtime\)/);assert.match(view,/const localDraft=isLocalDraftRuntime\(runtime\)/);assert.match(view,/if\(readOnlyInstitutional\)return/);assert.match(view,/runtime\.request<T>/);
   assert.match(view,/setPage\(initialPage\)/);
 });

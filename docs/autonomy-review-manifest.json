@@ -1,0 +1,232 @@
+{
+  "revision": "FORMULATION_AUTONOMY_REVIEW_20261217_R1",
+  "status": "IMPLEMENTED_NOT_ACTIVATED",
+  "baseCommit": "cb1489e740207a27a1f8107a3edf629fb4f70f67",
+  "baseIncludesUncommittedWork": true,
+  "databaseOperationsPerformed": 0,
+  "runtimeMemoryFallback": false,
+  "fullSuite": {
+    "passed": 1275,
+    "failed": 0,
+    "skipped": 0
+  },
+  "targetedTests": 18,
+  "migrationApplied": false,
+  "permissionsGranted": false,
+  "privateMatrixApproved": false,
+  "activeServicesRestarted": false,
+  "candidateFiles": [
+    {
+      "path": "api/migrations/0004_formulation_autonomy/down.sql",
+      "status": "new",
+      "sourceSha256": null,
+      "sha256": "519483cb116478d421b3bfa872fe355960679faf3ad82d5563b3231dfac481a4"
+    },
+    {
+      "path": "api/migrations/0004_formulation_autonomy/sha256.json",
+      "status": "new",
+      "sourceSha256": null,
+      "sha256": "840bf0ded6e1487b3dd23bccf91333bb43a27588c5be41458898920af0b6544f"
+    },
+    {
+      "path": "api/migrations/0004_formulation_autonomy/up.sql",
+      "status": "new",
+      "sourceSha256": null,
+      "sha256": "b3d3f21a6227faa6981cc7747195e3c3451a0d5905467dd484400a545361f5c5"
+    },
+    {
+      "path": "api/migrations/0004_formulation_autonomy/verify.sql",
+      "status": "new",
+      "sourceSha256": null,
+      "sha256": "b02a958d48b6bde61d1355cc6fc580a4966e9f0726ac8022fff3d5a9cc2017e0"
+    },
+    {
+      "path": "api/scripts/PaiFormulationAutonomy.psm1",
+      "status": "new",
+      "sourceSha256": null,
+      "sha256": "75e3a93854406a4ca71b56f6d1f6603ddaf3025636e71eac1291c509341d54e2"
+    },
+    {
+      "path": "api/scripts/check-boundaries.mjs",
+      "status": "modified",
+      "sourceSha256": "9d1f161f08dfd0df7983a43dafa5e9e34f57e98e26e4ff953d893eb69103d92d",
+      "sha256": "491b26ad7a88e739ce61d4c37e9fc9d1915b21b645782c4312f9765f84019ca7"
+    },
+    {
+      "path": "api/scripts/formulation-autonomy-http.mjs",
+      "status": "new",
+      "sourceSha256": null,
+      "sha256": "c71424db8e14c3fd62d9381f37afd4886436161804610ff3653a7c5afb0c5f69"
+    },
+    {
+      "path": "api/scripts/institutional-pilot-http.mjs",
+      "status": "modified",
+      "sourceSha256": "0db84f2a1f499545b9e385bb14c926e48504c07e32d3671aec0ed79256e566fd",
+      "sha256": "c25834cc970c7e234cb993f555fc82e21887e02b6a14501cf2ae9f1965b1db27"
+    },
+    {
+      "path": "api/security/formulation-autonomy/r1/authorization.proposed.json",
+      "status": "new",
+      "sourceSha256": null,
+      "sha256": "58809a02f7d5f047a1f853345aad71dab24c3fe2e8fe8f9d715a1f0f1c9e8197"
+    },
+    {
+      "path": "api/security/formulation-autonomy/r1/grant.proposed.sql",
+      "status": "new",
+      "sourceSha256": null,
+      "sha256": "d8a7050c20be7f783d4e7dffaf9a4aa3de44d4c1d53b7ec6f59be0075b9c8506"
+    },
+    {
+      "path": "api/src/application/planning/autonomy.ts",
+      "status": "new",
+      "sourceSha256": null,
+      "sha256": "1710643991c5c20cc243d48ee9b0415391ed8ff399891f6cebc0b3fb9b40ef78"
+    },
+    {
+      "path": "api/src/application/planning/portfolio.ts",
+      "status": "modified",
+      "sourceSha256": "6e1f40dfc79df499f80ff7c6a2477d41ba75711f641c79d5607a443f3bc5e96a",
+      "sha256": "6503973f07ff3efade537d67ee153901a0ec34d5e91e9c588ffc4383f63246e9"
+    },
+    {
+      "path": "api/src/application/ports/autonomy.ts",
+      "status": "new",
+      "sourceSha256": null,
+      "sha256": "b9b3f7cd11045f405bc37969ceea01d4c8dcd2e69f11d028ed6176fe446fa76a"
+    },
+    {
+      "path": "api/src/application/ports/formulation.ts",
+      "status": "modified",
+      "sourceSha256": "de12e8d20f5e1489f11fd920cca01e91056a78faeb35180f270d4fc03e678880",
+      "sha256": "1d6f7cf173b5efff6afd1ed1ed8debd92b90d88acfa27b59b7ca5ca82a5ed9fa"
+    },
+    {
+      "path": "api/src/application/ports/unitOfWork.ts",
+      "status": "modified",
+      "sourceSha256": "a4d25175edbdfadff835fdb073cf861602e2a1c837e12d31f825350ed72b2e0e",
+      "sha256": "d75984389bb09af6228d98827f8cfe17d38b1e52d2766b7cafa1eb92b00f1d24"
+    },
+    {
+      "path": "api/src/composition/formulationAutonomy.ts",
+      "status": "new",
+      "sourceSha256": null,
+      "sha256": "346590a5a0e19cedb43c3414f8b65e93ff60e5d27c5bc2f7e4dd8e2cf023cc44"
+    },
+    {
+      "path": "api/src/composition/sql.ts",
+      "status": "modified",
+      "sourceSha256": "9f792917c7f19b1e882db2ec886485b446355a2140753d171e25b2a5ee3eccd7",
+      "sha256": "0dec535beb6b4ef216cc5ba274f882a0bf2d31f24ff7d1dcc858458516e71ba8"
+    },
+    {
+      "path": "api/src/domain/autonomy.ts",
+      "status": "new",
+      "sourceSha256": null,
+      "sha256": "7f3b49d789ff9248df333858a97c59ffa58f23e96386661ad9dce10a6eea1d90"
+    },
+    {
+      "path": "api/src/domain/formulation.ts",
+      "status": "modified",
+      "sourceSha256": "407d2e58fcc2f9f318a0e14d4b3da364d065c0ac3b805e1f77fc2ed906730c5b",
+      "sha256": "f0985d25469435008af271b3d906d2014d994b1c91b9c74b6aa39679fabeeb11"
+    },
+    {
+      "path": "api/src/infrastructure/sql/repositories/autonomy.ts",
+      "status": "new",
+      "sourceSha256": null,
+      "sha256": "e4ad0b1ad1bac8f6d78ecebc384cbfda5e6cf81d9d70459b6237379585dccafb"
+    },
+    {
+      "path": "api/src/infrastructure/sql/repositories/formulation.ts",
+      "status": "modified",
+      "sourceSha256": "057d5137955ef9d82e94f2c34c871e0390f083260a341250a4e9e259ab1d1f91",
+      "sha256": "42d057dea5c29e238ac79b73679d5ce04fd945f3305a13cb07ba79811434e835"
+    },
+    {
+      "path": "api/src/infrastructure/sql/unitOfWork.ts",
+      "status": "modified",
+      "sourceSha256": "83bf75bf60f5d2c44de20080e3a2bdf0d3c78d3022ef0d8f672cea2ceb010e3c",
+      "sha256": "86f27a459d9dc321ef614ad4dfa628bba54f007057655e33e2739897122a09e9"
+    },
+    {
+      "path": "api/tests/autonomy-sql-client.test.mjs",
+      "status": "new",
+      "sourceSha256": null,
+      "sha256": "346659a5767fffd296df4ad22f190e1dd6ce2e446ece18c1131fc5b23488c465"
+    },
+    {
+      "path": "api/tests/fixtures/autonomy.mjs",
+      "status": "new",
+      "sourceSha256": null,
+      "sha256": "57e39dbe0a429d669cc12d130d0766975c9a2f3359c4acb3be6c1c51ec46f02b"
+    },
+    {
+      "path": "api/tests/formulation-autonomy.test.mjs",
+      "status": "new",
+      "sourceSha256": null,
+      "sha256": "0fd9c2e6642f2b45adbb798c9c18a150a0e92f5ab5007a4369db50d8fc96c0bc"
+    },
+    {
+      "path": "docs/Autonomia_Formulacion_Implementacion.md",
+      "status": "new",
+      "sourceSha256": null,
+      "sha256": "5e7053f5b6b543c0db1c51ef90ee03d1a835a04323a308780995570c6e4796a1"
+    },
+    {
+      "path": "docs/seguimiento/PAI_Digital_Continuidad_Tecnica.md",
+      "status": "modified",
+      "sourceSha256": "61c9789ccab1d10acb99cacd39c74d2228f86d421a4aa903374b22bdc91a4324",
+      "sha256": "a7fc9ceafdaa2b0d0751d927ae0517398bf1e5998e06002a4ea7552b60cf3317"
+    },
+    {
+      "path": "src/api/contracts.ts",
+      "status": "modified",
+      "sourceSha256": "c4d9fa7069740be991a1ecea7ab12616059ca06ce675b502384e4db0d085faf1",
+      "sha256": "804622bebff4b4409c32f49c494f2f64150d4637136a7dd6a761215af1481cca"
+    },
+    {
+      "path": "src/api/formulationAutonomy.ts",
+      "status": "new",
+      "sourceSha256": null,
+      "sha256": "665dca8a90a6dcfd9bcb63ec5d7ab3201f867c22c7a60e8be452e6ef8c60f029"
+    },
+    {
+      "path": "src/api/planningContracts.ts",
+      "status": "modified",
+      "sourceSha256": "839f35186dce29796512bd29e3a9134dae87ab3503ba706762c2d48c398848cb",
+      "sha256": "596aff2aa27f591728607680b5b22fa70b790fd4ce4e40dba8dd4f673bfbad3a"
+    },
+    {
+      "path": "src/features/institutional/AutonomyAssignments.tsx",
+      "status": "new",
+      "sourceSha256": null,
+      "sha256": "925991fc61dc380564d640bec76b21c8aff6196ded170954674906fd709257b9"
+    },
+    {
+      "path": "src/features/institutional/AutonomyFichaPanel.tsx",
+      "status": "new",
+      "sourceSha256": null,
+      "sha256": "fc68bcdc22d6d7f782bcc828b7e927c70680867ac2dd6bfb975ae65bf6eae586"
+    },
+    {
+      "path": "src/features/institutional/InstitutionalWorkspace.tsx",
+      "status": "modified",
+      "sourceSha256": "03ac314ac254e3e1b0a5190b3f6169c053973ff222771f6a6fe61b405afe6464",
+      "sha256": "bc041bde83e38c84efe0fa93d972e712762384825f5c99f2e554f019cb5cb5ee"
+    },
+    {
+      "path": "src/features/planning-workspace/FormulationPanel.tsx",
+      "status": "modified",
+      "sourceSha256": "0cef13b1b4158d134e4920f3b40fef643a21ec4b11c63a278fd0daca150adc3b",
+      "sha256": "8e80ed81e708ff5ed01c6ee427e693664d9e54651a8ce74a08090951978a649f"
+    },
+    {
+      "path": "src/features/planning-workspace/PlanningWorkspace.tsx",
+      "status": "modified",
+      "sourceSha256": "2073cc3d13cb831e509f710d44d0e47f8d26a5b5d7e881a6166a7d08135fd1a6",
+      "sha256": "37145961705006a284e307a861eb914ff6120af28b6b69776889e012bc06cdeb"
+    }
+  ],
+  "patchSha256": "dc25e782755633d9a65e9861448a619af444aa445c353c2fbd99406df8df3b3f",
+  "credentialLiteralPatternMatches": 0
+}

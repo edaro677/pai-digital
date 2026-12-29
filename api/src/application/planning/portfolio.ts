@@ -15,15 +15,15 @@ import {activityCompliance,excelAnnual,excelGoalAnnual,semaphore,sumExact,semaph
 import {requirePlanningActor,planningReplay} from './service.js';
 const required=(c:TransactionContext)=>{if(!c.formulation)throw new IncompatibleStateError();return c.formulation;};
 export class PortfolioService {
- constructor(private readonly work:UnitOfWork,private readonly access:FichaAuthorizationService,private readonly authority:PlanningAuthority,private readonly clock:Clock,private readonly tools:ReportTools){}
+ constructor(private readonly work:UnitOfWork,private readonly access:FichaAuthorizationService,private readonly authority:PlanningAuthority,private readonly clock:Clock,private readonly tools:ReportTools,private readonly fichaPortfolio=false){}
  private async authorize(c:TransactionContext,identity:AuthenticatedIdentity,anchor:FichaId,portfolios:readonly (PortfolioInput|null)[],write:boolean){
   const fichas=new Set([anchor,...portfolios.flatMap(p=>p?.goals.flatMap(g=>g.sources.map(s=>s.fichaId))??[])]);let actor;
   for(const ficha of fichas){const a=await requirePlanningActor(c,identity,ficha,this.access,this.authority);if(write&&!a.duties.includes('planeacion'))throw new AccessDeniedError();actor??=a;}return actor!;
  }
- async get(identity:AuthenticatedIdentity,anchor:FichaId,year:number){canonicalQuarter(year+'-Q1');return this.work.runAtomic(async c=>{await this.authorize(c,identity,anchor,[],true);const p=await required(c).getPortfolio(year);await this.authorize(c,identity,anchor,[p],true);return p;});}
+ async get(identity:AuthenticatedIdentity,anchor:FichaId,year:number){canonicalQuarter(year+'-Q1');return this.work.runAtomic(async c=>{await this.authorize(c,identity,anchor,[],true);const p=await required(c).getPortfolio(year,this.fichaPortfolio?anchor:undefined);await this.authorize(c,identity,anchor,[p],true);return p;});}
  async save(identity:AuthenticatedIdentity,anchor:FichaId,command:{input:PortfolioInput;expectedVersion:Version|null;key:string;justification:string}){
   validatePortfolio(command.input);text(command.justification);
-  return this.work.runAtomic(async c=>{const repo=required(c),before=await repo.getPortfolio(command.input.year),actor=await this.authorize(c,identity,anchor,[before,command.input],true);
+  return this.work.runAtomic(async c=>{const repo=required(c),before=await repo.getPortfolio(command.input.year,this.fichaPortfolio?anchor:undefined),actor=await this.authorize(c,identity,anchor,[before,command.input],true);
    const replay=await planningReplay(c,actor,'portfolio:'+command.input.year,command.key,command,this.tools);if(replay.previous)return replay.previous;
    if((before?.version??null)!==command.expectedVersion)throw new VersionConflictError();
    if(before&&Number(this.clock.now().slice(0,4))>=before.year&&JSON.stringify(before.goals.map(g=>[g.id,g.code,g.title,g.indicator]))!==JSON.stringify(command.input.goals.map(g=>[g.id,g.code,g.title,g.indicator])))throw new IncompatibleStateError();
@@ -34,7 +34,7 @@ export class PortfolioService {
  }
  async summary(identity:AuthenticatedIdentity,anchor:FichaId,period:string){
   const p=canonicalQuarter(period);
-  return this.work.runAtomic(async c=>{await this.authorize(c,identity,anchor,[],false);const config=await required(c).getPortfolio(p.year);if(!config)return null;await this.authorize(c,identity,anchor,[config],false);
+  return this.work.runAtomic(async c=>{await this.authorize(c,identity,anchor,[],false);const config=await required(c).getPortfolio(p.year,this.fichaPortfolio?anchor:undefined);if(!config)return null;await this.authorize(c,identity,anchor,[config],false);
    const goals=[],goalCounts=new Map<string,number>();
    for(const goal of config.goals){const sources=[];
     for(const source of goal.sources){const catalog=await required(c).getCatalog(source.fichaId,p.year);if(!catalog)throw new IncompatibleStateError();const rows=[],annualInputs=[];

@@ -1,2 +1,5 @@
 *.sql text eol=lf
 sha256.json text eol=lf
+
+# Approved up.sql hash includes CRLF; restore those bytes on checkout.
+up.sql text eol=crlf

@@ -12,6 +12,7 @@ import { SqlReportRepository } from './repositories/report.js';
 import { SqlAuditRepository } from './repositories/audit.js';
 import { SqlProgressRepository, requireProgressSchema, requireProgressPermissions } from './repositories/progress.js';
 import { SqlIdempotencyRepository } from './repositories/idempotency.js';
+import {SqlAutonomyRepository,requireAutonomyCompatibility} from './repositories/autonomy.js';
 import {SqlFormulationRepository,requireFormulationSchema,requireFormulationPermissions} from './repositories/formulation.js';
 
 /** Tracks WHOLE repository calls, including validation/mapping outside execute(). */
@@ -57,7 +58,7 @@ class RepositoryScope {
   }
 }
 
-function context(session: SqlSession, scope: RepositoryScope, enableProgress: boolean, writesAllowed=true, enableFormulation=false): TransactionContext {
+function context(session: SqlSession, scope: RepositoryScope, enableProgress: boolean, writesAllowed=true, enableFormulation=false,enableAutonomy=false): TransactionContext {
   const write=<T>(operation:()=>Promise<T>)=>scope.invoke(async()=>{
     if(!writesAllowed)throw new SqlInfrastructureError('SQL_PROGRESS_ACCESS_DENIED');
     return operation();
@@ -70,9 +71,14 @@ function context(session: SqlSession, scope: RepositoryScope, enableProgress: bo
   const formulation=new SqlFormulationRepository(session);
   // Only the port methods escape. No session, raw repository or lifecycle controls.
   return Object.freeze({
+    ...(enableAutonomy?{autonomy:(()=>{const repo=new SqlAutonomyRepository(session);return Object.freeze({
+      dependencyExists:(id)=>scope.invoke(()=>repo.dependencyExists(id)),getScope:(id)=>scope.invoke(()=>repo.getScope(id)),
+      createFicha:(input)=>write(()=>repo.createFicha(input)),createScope:(input)=>write(()=>repo.createScope(input)),
+      createAssignment:(input)=>write(()=>repo.createAssignment(input)),findApproval:(id)=>scope.invoke(()=>repo.findApproval(id)),
+    } satisfies NonNullable<TransactionContext['autonomy']>);})()}:{}),
     ...(enableFormulation?{formulation:Object.freeze({
-      getPortfolio:year=>scope.invoke(()=>formulation.getPortfolio(year)),
-      savePortfolio:(value,expected)=>write(()=>formulation.savePortfolio(value,expected)),
+      getPortfolio:(year,id)=>scope.invoke(()=>{if(id&&!enableAutonomy)throw new SqlInfrastructureError('SQL_PROGRESS_ACCESS_DENIED');return formulation.getPortfolio(year,id);}),
+      savePortfolio:(value,expected,id)=>write(()=>{if(id&&!enableAutonomy)throw new SqlInfrastructureError('SQL_PROGRESS_ACCESS_DENIED');return formulation.savePortfolio(value,expected,id);}),
       getReportDetail:id=>scope.invoke(()=>formulation.getReportDetail(id)),
       saveReportDetail:(value,expected)=>write(()=>formulation.saveReportDetail(value,expected)),
       getCatalog:(id,year)=>scope.invoke(()=>formulation.getCatalog(id,year)),
@@ -137,12 +143,13 @@ export class SqlUnitOfWork implements UnitOfWork {
   private readonly conditionalProgress: boolean;
   private readonly verifyProgressPermissions: boolean;
   private readonly enableFormulation:boolean;
-  constructor(private readonly runner: SqlSessionRunner, options: Readonly<{ progress?: boolean|'when-compatible'; verifyProgressPermissions?: boolean; formulation?:boolean }> = {}) {
+  private readonly enableAutonomy:boolean;
+  constructor(private readonly runner: SqlSessionRunner, options: Readonly<{ progress?: boolean|'when-compatible'; verifyProgressPermissions?: boolean; formulation?:boolean; autonomy?:boolean }> = {}) {
     // Trusted composition only; compatibility is evaluated afresh in every transaction.
     this.enableProgress = options.progress === true;
     this.conditionalProgress = options.progress === 'when-compatible';
     this.verifyProgressPermissions = options.verifyProgressPermissions === true;
-    this.enableFormulation=options.formulation===true;
+    this.enableFormulation=options.formulation===true;this.enableAutonomy=options.autonomy===true;
   }
 
   runAtomic<Result>(work: (context: TransactionContext) => Promise<Result>): Promise<Result> {
@@ -165,7 +172,8 @@ export class SqlUnitOfWork implements UnitOfWork {
           if(!progressEnabled)throw new SqlInfrastructureError('SQL_SCHEMA_INCOMPATIBLE');
           await requireFormulationPermissions(session);await requireFormulationSchema(session);
         }
-        result = await work(context(session, scope, progressEnabled,!this.conditionalProgress||progressEnabled,this.enableFormulation));
+        if(this.enableAutonomy){if(!this.enableFormulation)throw new SqlInfrastructureError('SQL_SCHEMA_INCOMPATIBLE');await requireAutonomyCompatibility(session);}
+        result = await work(context(session, scope, progressEnabled,!this.conditionalProgress||progressEnabled,this.enableFormulation,this.enableAutonomy));
       }
       catch (error) { primary = sanitizeWorkError(error); }
       finally {

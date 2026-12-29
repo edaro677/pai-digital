@@ -17,7 +17,13 @@ function database(options={}){
   if(sql.startsWith('SELECT ReportId'))return draft.reviews.has(p.report)?[structuredClone(draft.reviews.get(p.report))]:[];
   if(sql.startsWith('SELECT ScopeJson'))return draft.commands.has(p.scope)?[structuredClone(draft.commands.get(p.scope))]:[];
   if(sql.startsWith('SELECT ResultJson'))return [...draft.commands.values()].filter(r=>JSON.parse(r.ResultJson).assignmentProposal?.fichaId===p.ficha);
-  if(sql.startsWith('INSERT INTO pai.ActivityGoals')){if(!draft.links.some(a=>a.activity===p.activity&&a.goal===p.goal))draft.links.push({activity:p.activity,goal:p.goal});return [];}
+  if(sql.startsWith('INSERT INTO pai.ActivityGoals')){
+   // Native DML without OUTPUT has no recordset, even when it inserts zero rows.
+   const exists=draft.links.some(a=>a.activity===p.activity&&a.goal===p.goal);
+   if(!exists)draft.links.push({activity:p.activity,goal:p.goal});
+   if(!sql.includes('OUTPUT INSERTED.ActivityId, INSERTED.GoalId'))return undefined;
+   return exists?[]:[{ActivityId:p.activity,GoalId:p.goal}];
+  }
   if(/^(INSERT|UPDATE) pai.PlanningCatalogs/.test(sql)){const key=p.ficha+':'+p.year,before=draft.catalogs.get(key);if(sql.startsWith('UPDATE')&&(!before||!Buffer.from(before.RV).equals(Buffer.from(p.expected))))return [];const row={FichaId:p.ficha,PlanYear:Number(p.year),DocumentJson:p.document,RV:rv()};draft.catalogs.set(key,row);return [structuredClone(row)];}
   if(/^(INSERT|UPDATE) pai.PlanningReviews/.test(sql)){const before=draft.reviews.get(p.report);if(sql.startsWith('UPDATE')&&(!before||!Buffer.from(before.RV).equals(Buffer.from(p.expected))))return [];const row={ReportId:p.report,DocumentJson:p.document,RV:rv()};draft.reviews.set(p.report,row);return [structuredClone(row)];}
   if(sql.startsWith('INSERT pai.PlanningCommands')){if(draft.commands.has(p.scope))throw Error('duplicate');const row={ScopeJson:p.scope,RequestFingerprint:p.fingerprint,ResultJson:p.result,ScopeSha256:createHash('sha256').update(p.scope,'utf16le').digest('hex')};draft.commands.set(p.scope,row);return [{ScopeSha256:row.ScopeSha256}];}
@@ -48,6 +54,14 @@ test('SQL planning CAS rejects stale updates and immutable history rewrites; app
  const next=await uow(db).runAtomic(c=>c.formulation.saveCatalog({...input,line:'Línea modificada'},first.version));assert.notEqual(next.version,first.version);assert.equal(db.snapshot().links.length,1);
  const evt={id:'synthetic-event',actor:'synthetic-user',duty:'planeacion',action:'formulacion-configurada',target:input.fichaId,note:'Motivo',at:'2027-03-15T13:00:00.000Z'};
  const history=await uow(db).runAtomic(c=>c.formulation.saveCatalog({...input,history:[evt]},next.version));await assert.rejects(uow(db).runAtomic(c=>c.formulation.saveCatalog(input,history.version)));assert.ok(!db.calls.some(q=>/DELETE|MERGE/i.test(q.text)));
+});
+
+test('catalog save returns a tabular link result for new and existing links, retaining exactly one link after update',async()=>{
+ const db=database(),first=await uow(db).runAtomic(c=>c.formulation.saveCatalog(input,null));
+ const second=await uow(db).runAtomic(c=>c.formulation.saveCatalog({...input,commitment:'Updated synthetic commitment'},first.version));
+ assert.notEqual(second.version,first.version);assert.equal(db.snapshot().links.length,1);assert.equal(db.stats().rollbacks,0);
+ const linkCommands=db.calls.filter(q=>q.text.startsWith('INSERT INTO pai.ActivityGoals'));
+ assert.equal(linkCommands.length,2);assert.ok(linkCommands.every(q=>q.text.includes('OUTPUT INSERTED.ActivityId, INSERTED.GoalId')));
 });
 test('SQL review codec persists institutional origin only, versions transitions and rejects corrupt snapshots',async()=>{
  const db=database(),value={reportId:'synthetic-report',fichaId:input.fichaId,goalId:'synthetic-goal',origin:'verified-submission',state:'Enviado',validations:[],returnedVersion:null,history:[]};

@@ -12,6 +12,7 @@ import {assertPlannedWrite} from '../planning/service.js';
 
 /** Dependencias técnicas nuevas de aplicación; no modifican puertos ni entidades L2. */
 import type {ReportTools} from '../ports/reportTools.js';
+import type {ReportWindowPolicy} from '../ports/progress.js';
 export type {ReportTools} from '../ports/reportTools.js';
 export interface CreateReportCommand {
   readonly difficulties?:string;
@@ -47,6 +48,7 @@ export class ReportService {
     private readonly authorization: FichaAuthorizationService,
     private readonly clock: Clock,
     private readonly tools: ReportTools,
+    private readonly reportWindow?:ReportWindowPolicy,
   ) {}
 
   private async activity(context: TransactionContext, id: ActivityId) {
@@ -84,7 +86,7 @@ export class ReportService {
       }
       if (await context.reports.findByActivityAndPeriod(activity.id, command.period)) throw new DuplicateError();
       const at = this.clock.now();
-      await assertPlannedWrite(context,activity.id,command.period,at);
+      await assertPlannedWrite(context,activity.id,command.period,at,undefined,this.reportWindow);
       if(Object.hasOwn(command,'difficulties')&&!context.formulation)throw new IncompatibleStateError();
       const reserved = await context.idempotency.reserve({ id: this.tools.id('idempotency-record'), scope,
         requestFingerprint: fingerprint, createdAt: at });
@@ -124,7 +126,7 @@ export class ReportService {
         return receipt(original);
       }
       if (before.state !== 'poc-draft') throw new IncompatibleStateError();
-        await assertPlannedWrite(context,activity.id,before.period,this.clock.now(),before.id);
+        await assertPlannedWrite(context,activity.id,before.period,this.clock.now(),before.id,this.reportWindow);
       if (context.progress && await context.progress.findSubmission(before.id)) throw new IncompatibleStateError();
       if (before.version !== command.expectedVersion) throw new VersionConflictError();
       if(Object.hasOwn(command,'difficulties')&&!context.formulation)throw new IncompatibleStateError();

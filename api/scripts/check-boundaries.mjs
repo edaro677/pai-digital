@@ -5,17 +5,18 @@ import ts from 'typescript';
 
 const apiRoot = fileURLToPath(new URL('../', import.meta.url));
 const allowedSources = new Set([
+  'domain/autonomy.ts','application/ports/autonomy.ts','application/planning/autonomy.ts','composition/formulationAutonomy.ts','infrastructure/sql/repositories/autonomy.ts',
   'functions/health.ts', 'http/health.ts', 'infrastructure/localOnly.ts',
   'domain/types.ts', 'domain/entities.ts', 'domain/errors.ts', 'domain/planning.ts', 'domain/evidence.ts',
   'domain/quarterHistory.ts','application/planning/quarterGovernance.ts',
   'domain/formulation.ts','application/ports/formulation.ts','application/planning/service.ts',
   'domain/compliance.ts','domain/portfolio.ts','application/planning/portfolio.ts',
   'domain/capabilities.ts','infrastructure/planningAuthority.ts',
-  'http/planning.ts','composition/planning.ts',
+  'http/planning.ts','composition/planning.ts','composition/institutionalPilot.ts',
   'application/ports/reportTools.ts',
   'infrastructure/sql/repositories/formulation.ts',
   'application/ports/documents.ts','infrastructure/documents/sharePointVerifier.ts',
-  'application/reports/documents.ts',
+  'application/reports/documents.ts','application/reports/documentUpload.ts',
   'domain/documentReceipt.ts','application/reports/documentRegistry.ts',
   'infrastructure/documents/graphStore.ts',
   'infrastructure/documents/graphAuthentication.ts', 'infrastructure/documents/sharePointReadiness.ts',
@@ -91,7 +92,7 @@ export async function checkBoundaries(root = apiRoot) {
             const readTrialComposition = relative === 'composition/localReadTrial.ts';
             const draftTrialComposition = relative === 'composition/localDraftTrial.ts';
             const trialComposition = relative === 'composition/localDurableTrial.ts' || readTrialComposition || draftTrialComposition;
-            const composition = relative === 'composition/queries.ts' || relative==='composition/planning.ts' || trialComposition;
+            const composition = relative === 'composition/queries.ts' || relative==='composition/planning.ts' || relative==='composition/institutionalPilot.ts' || relative==='composition/formulationAutonomy.ts' || trialComposition;
             if (trialComposition && name === '@azure/functions'
               && (!ts.isImportDeclaration(node) || !node.importClause?.isTypeOnly)) {
               throw new Error('El ensayo local solo puede importar tipos HTTP, no registrar funciones.');
@@ -149,14 +150,15 @@ export async function checkBoundaries(root = apiRoot) {
               }
               if (target.startsWith('application/reports/') && !composition
                   && !(relative === 'application/reports/progress.ts' && target === 'application/reports/service.ts')
-                  && !(relative === 'application/reports/documents.ts' && target === 'application/reports/progress.ts')
+                  && !(['application/reports/documents.ts','application/reports/documentUpload.ts'].includes(relative) && ['application/reports/progress.ts','application/reports/documents.ts'].includes(target))
                   && relative !== 'http/reportes.ts' && relative !== 'http/progress.ts' && relative !== 'infrastructure/reportTools.ts') {
                 throw new Error('Los reportes L6-B solo se usan mediante HTTP, composición y su adaptador técnico.');
               }
               if (target === 'infrastructure/reportTools.ts' && !composition) {
                 throw new Error('Las herramientas concretas de reportes solo se activan desde composición.');
               }
-              const factoryReference = relative === 'composition/queries.ts' && target === 'composition/sql.ts';
+              const factoryReference = relative === 'composition/queries.ts' && target === 'composition/sql.ts'
+                || ['composition/institutionalPilot.ts','composition/formulationAutonomy.ts'].includes(relative) && ['composition/queries.ts','composition/sql.ts'].includes(target);
               const trialReference = (relative === 'composition/queries.ts' && ['composition/localDurableTrial.ts','composition/localReadTrial.ts','composition/localDraftTrial.ts'].includes(target))
                 || (readTrialComposition && target === 'composition/localDurableTrial.ts')
                 || (draftTrialComposition && target === 'composition/localReadTrial.ts');

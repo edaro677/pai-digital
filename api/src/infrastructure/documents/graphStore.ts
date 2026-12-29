@@ -1,5 +1,5 @@
 import {createHash,randomUUID} from 'node:crypto';
-import type {DocumentAccess,DocumentBinding,DocumentReferenceRegistry,DocumentUpload,DocumentVersionReader} from '../../application/ports/documents.js';
+import type {DocumentAccess,DocumentBinding,DocumentReferenceRegistry,DocumentUpload,DocumentVersionReader,UploadedDocument} from '../../application/ports/documents.js';
 import {entityId,periodKey} from '../../domain/types.js';
 import {validateTarget,targetKey} from '../../domain/evidence.js';
 export interface GraphResponse {readonly status:number;readonly headers:{get(name:string):string|null};json():Promise<unknown>;readonly body:AsyncIterable<Uint8Array>|null}
@@ -70,6 +70,15 @@ export class GraphDocumentStore implements DocumentVersionReader {
   return {exists:true,file:true,siteId:b.siteId,driveId:b.driveId,itemId:b.itemId,immutableVersion:b.versionId,sha256:hash.digest('hex'),digestSource:'content-bytes' as const,mediaType,sizeBytes:actual,authorizedActorId:scope.actorId,authorizedReportId:scope.reportId};
  }
  /** New uniquely named file only. Session/chunk requests are never automatically retried. Receipt is not verification. */
+ async bindingForUpload(uploaded:UploadedDocument,actorId:DocumentUpload['actorId']):Promise<DocumentBinding>{
+  if(uploaded.status!=='uploaded-unverified'||uploaded.siteId!==this.config.siteId||uploaded.driveId!==this.config.driveId||!this.dependencies.uploadsAuthorized)throw new DocumentStoreError('ACCESS_DENIED');
+  const path=this.base()+'/items/'+encodeURIComponent(id(uploaded.itemId));
+  const item=await this.json(path+'?$select=id,name,parentReference,file,size',actorId),current=await this.json(path+'/versions/current',actorId);
+  if(uploaded.fileName!==undefined&&item.name!==uploaded.fileName)throw new DocumentStoreError('INTEGRITY_MISMATCH');
+  if(item.id!==uploaded.itemId||object(item.parentReference).driveId!==this.config.driveId||object(item.parentReference).id!==this.config.uploadFolderId||item.size!==uploaded.sizeBytes||object(item.file).mimeType!==uploaded.mediaType||current.size!==uploaded.sizeBytes)throw new DocumentStoreError('INVALID_RESPONSE');
+  const binding={siteId:this.config.siteId,driveId:this.config.driveId,itemId:uploaded.itemId,versionId:id(current.id),reportId:uploaded.reportId,actorId,period:uploaded.period,target:uploaded.target};
+  await this.permit(binding,'read');return binding;
+ }
  async upload(input:DocumentUpload){
   if(this.dependencies.uploadsAuthorized!==true)throw new DocumentStoreError('UPLOAD_DISABLED');
   try{
@@ -97,7 +106,7 @@ export class GraphDocumentStore implements DocumentVersionReader {
     if(end<total){if(response.status!==202)throw new DocumentStoreError('UPLOAD_UNCONFIRMED');}else{if(response.status!==201&&response.status!==200)throw new DocumentStoreError('UPLOAD_UNCONFIRMED');receipt=object(await response.json());}}
    }
    if(!receipt||typeof receipt.id!=='string'||receipt.size!==total||object(receipt.parentReference).driveId!==this.config.driveId||object(receipt.parentReference).id!==this.config.uploadFolderId){try{this.dependencies.onUploadTrace?.('UPLOAD_RECEIPT_MISMATCH',null);}catch{}throw new DocumentStoreError('UPLOAD_UNCONFIRMED');}
-   return {status:'uploaded-unverified' as const,itemId:id(receipt.id),siteId:this.config.siteId,driveId:this.config.driveId,reportId:input.reportId,target:input.target,period:input.period,sizeBytes:total,mediaType:input.mediaType};
+   return {status:'uploaded-unverified' as const,itemId:id(receipt.id),siteId:this.config.siteId,driveId:this.config.driveId,reportId:input.reportId,target:input.target,period:input.period,sizeBytes:total,mediaType:input.mediaType,fileName:name};
   }catch(e){if(e instanceof DocumentStoreError)throw e;throw new DocumentStoreError('UPLOAD_UNCONFIRMED');}
  }
 }

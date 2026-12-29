@@ -17,13 +17,14 @@ function validId(id: unknown): id is string {
     && /^[A-Za-z0-9]/.test(id) && !/[^A-Za-z0-9._-]/.test(id);
 }
 
-export async function readJson(request: HttpRequest): Promise<Record<string, unknown>> {
+export async function readJson(request: HttpRequest,bodyLimit=maxBodyBytes): Promise<Record<string, unknown>> {
+  if(!Number.isInteger(bodyLimit)||bodyLimit<1||bodyLimit>6*1024*1024)throw new RequestError(413);
   if (!/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(request.headers.get('content-type') ?? '')
       || !['identity', null].includes(request.headers.get('content-encoding'))) throw new RequestError(415);
   const length = request.headers.get('content-length');
   if (length !== null) {
     if (!/^[0-9]+$/.test(length)) throw new RequestError(400);
-    if (Number(length) > maxBodyBytes) throw new RequestError(413);
+    if (Number(length) > bodyLimit) throw new RequestError(413);
   }
   if (!request.body) throw new RequestError(400);
   const reader = request.body.getReader();
@@ -34,7 +35,7 @@ export async function readJson(request: HttpRequest): Promise<Record<string, unk
       const { done, value } = await reader.read();
       if (done) break;
       size += value.byteLength;
-      if (size > maxBodyBytes) { await reader.cancel(); throw new RequestError(413); }
+      if (size > bodyLimit) { await reader.cancel(); throw new RequestError(413); }
       parts.push(value);
     }
   } finally { reader.releaseLock(); }

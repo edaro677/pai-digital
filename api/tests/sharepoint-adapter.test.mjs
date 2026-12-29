@@ -21,6 +21,25 @@ function setup(options={}){const calls=[];let chunks=0,metadataReads=0;
  const deps={request,acquireGraphToken:async()=> 'synthetic-graph-token',registry:{resolve:async()=>options.missing?null:{...binding,...options.binding}},access:{authorize:async()=>options.deny!==true},uploadsAuthorized:options.uploads===true,...(options.mode?{uploadMode:options.mode}:{})};
  return {store:new GraphDocumentStore(config,deps),calls,deps,chunks:()=>chunks};}
 const scope={siteId:config.siteId,driveId:config.driveId,reportId:binding.reportId,actorId:binding.actorId,period:binding.period,target:binding.target};
+test('uploaded binding comes from current metadata in the exact approved folder, and remains unavailable without explicit upload capability',async()=>{
+ const uploaded={status:'uploaded-unverified',itemId:'new-item',siteId:config.siteId,driveId:config.driveId,reportId:binding.reportId,target:binding.target,period:binding.period,sizeBytes:bytes.length,mediaType:'application/pdf'};
+ let calls=0;const access={authorize:async()=>true},registry={resolve:async()=>null};
+ const request=async(url)=>{calls++;return url.endsWith('/versions/current')?response(200,{id:'1.0',size:bytes.length}):response(200,{id:'new-item',size:bytes.length,file:{mimeType:'application/pdf'},parentReference:{id:config.uploadFolderId,driveId:config.driveId}});};
+ const closed=new GraphDocumentStore(config,{request,access,registry,acquireGraphToken:async()=> 'synthetic-token'});await assert.rejects(closed.bindingForUpload(uploaded,binding.actorId));assert.equal(calls,0);
+ const store=new GraphDocumentStore(config,{request,access,registry,acquireGraphToken:async()=> 'synthetic-token',uploadsAuthorized:true});const actual=await store.bindingForUpload(uploaded,binding.actorId);assert.equal(actual.versionId,'1.0');assert.equal(actual.itemId,'new-item');assert.equal(actual.actorId,binding.actorId);
+ const wrong=new GraphDocumentStore({...config,uploadFolderId:'other-folder'},{request,access,registry,acquireGraphToken:async()=> 'synthetic-token',uploadsAuthorized:true});await assert.rejects(wrong.bindingForUpload(uploaded,binding.actorId),e=>e.code==='INVALID_RESPONSE');
+});
+
+test('recovery binding requires the exact journaled server filename and never performs a remote write',async()=>{
+ const uploaded={status:'uploaded-unverified',itemId:'owned-item',siteId:config.siteId,driveId:config.driveId,reportId:binding.reportId,target:binding.target,period:binding.period,sizeBytes:bytes.length,mediaType:'application/pdf',fileName:'pai-owned.pdf'};
+ for(const name of ['pai-owned.pdf','renamed.pdf']){
+  const calls=[];const request=async(url,init)=>{calls.push(init.method);return url.endsWith('/versions/current')?response(200,{id:'1.0',size:bytes.length}):response(200,{id:'owned-item',name,size:bytes.length,file:{mimeType:'application/pdf'},parentReference:{id:config.uploadFolderId,driveId:config.driveId}});};
+  const store=new GraphDocumentStore(config,{request,access:{authorize:async()=>true},registry:{resolve:async()=>null},acquireGraphToken:async()=> 'synthetic-token',uploadsAuthorized:true});
+  if(name===uploaded.fileName)assert.equal((await store.bindingForUpload(uploaded,binding.actorId)).itemId,'owned-item');
+  else await assert.rejects(store.bindingForUpload(uploaded,binding.actorId),e=>e.code==='INTEGRITY_MISMATCH');
+  assert.ok(calls.every(method=>method==='GET'));
+ }
+});
 test('document adapter binds exact report/actor/period/target and hashes immutable version bytes without forwarding tokens to download URL',async()=>{
  const h=setup(),doc=await h.store.inspect('opaque:synthetic',scope);assert.equal(doc.immutableVersion,'7.0');assert.equal(doc.sha256,createHash('sha256').update(bytes).digest('hex'));assert.equal(doc.digestSource,'content-bytes');
  assert.ok(h.calls.filter(x=>x.url.startsWith('https://graph.')).every(x=>x.init.headers.Authorization==='Bearer synthetic-graph-token'));assert.deepEqual(h.calls.at(-1).init.headers,{});assert.equal(h.calls.at(-1).init.redirect,'manual');

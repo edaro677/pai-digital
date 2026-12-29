@@ -1,0 +1,63 @@
+{
+  "revision": "FORMULATION_AUTONOMY_R1",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "instance": "PAIPOC",
+  "database": "pai_poc_dev",
+  "runtimeWindowsAccount": "PAIPOC_Test",
+  "migration": "0004_formulation_autonomy",
+  "migrationHashes": {
+    "up.sql": "2ab4b99a0339009b5a09baba8cdbc5c2bd1467c6f4ebb98379f950d846cd9801",
+    "verify.sql": "b02a958d48b6bde61d1355cc6fc580a4966e9f0726ac8022fff3d5a9cc2017e0",
+    "down.sql": "519483cb116478d421b3bfa872fe355960679faf3ad82d5563b3231dfac481a4"
+  },
+  "grantSqlSha256": "d8a7050c20be7f783d4e7dffaf9a4aa3de44d4c1d53b7ec6f59be0075b9c8506",
+  "applyOnlyMissingEffectivePermissions": true,
+  "stopOnExistingDeny": true,
+  "roleMembershipChanges": false,
+  "runtimeDDL": false,
+  "deletePermissions": false,
+  "historicalVerifiersModified": false,
+  "functionalWritesExecuted": 0,
+  "activationDefault": false,
+  "submissionEnabled": false,
+  "permissions": [
+    {
+      "object": "pai.Dependencies",
+      "permission": "SELECT"
+    },
+    {
+      "object": "pai.Fichas",
+      "permission": "INSERT"
+    },
+    {
+      "object": "pai.Activities",
+      "permission": "INSERT"
+    },
+    {
+      "object": "pai.AccessAssignments",
+      "permission": "INSERT"
+    },
+    {
+      "object": "pai.PlanningFichaScopes",
+      "permission": "SELECT"
+    },
+    {
+      "object": "pai.PlanningFichaScopes",
+      "permission": "INSERT"
+    },
+    {
+      "object": "pai.PlanningFichaPortfolios",
+      "permission": "SELECT"
+    },
+    {
+      "object": "pai.PlanningFichaPortfolios",
+      "permission": "INSERT"
+    },
+    {
+      "object": "pai.PlanningFichaPortfolios",
+      "permission": "UPDATE",
+      "column": "ConfigurationJson"
+    }
+  ],
+  "compatibilityRevision": "r2-explicit-FK-collation"
+}

@@ -54,7 +54,7 @@ export function createApplicationHandlers(identity: IdentityValidator, work: Uni
   authorization: FichaAuthorizationService, clock: Clock, tools: ReportTools, progress: ProgressDependencies = {}) {
   return Object.freeze({
     ...createFichaHandlers(identity, new ReadFichaQueries(work, authorization)),
-    ...createReportHandlers(identity, new ReportService(work, authorization, clock, tools)),
+    ...createReportHandlers(identity, new ReportService(work, authorization, clock, tools,progress.reportWindow)),
     ...createProgressHandlers(identity, new ReportProgressService(work, authorization, clock, tools, progress)),
   });
 }

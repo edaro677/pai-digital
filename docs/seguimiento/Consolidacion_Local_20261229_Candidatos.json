@@ -1,0 +1,1019 @@
+{
+  "observedUtc": "2026-12-29T18:44:14.602Z",
+  "branch": "feature/arquitectura-persistencia-pai",
+  "head": "cb1489e740207a27a1f8107a3edf629fb4f70f67",
+  "counts": {
+    "pending": 112,
+    "modified": 37,
+    "untracked": 75,
+    "staged": 0,
+    "tracked": 457,
+    "visible": 532
+  },
+  "files": [
+    {
+      "file": ".gitignore",
+      "status": " M",
+      "candidate": true,
+      "category": "Configuration",
+      "sha256": "0ba3455549115750c9695348892618f9fdcc19e5fba3d4dbe99707b616b5f1e6",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/Cierre_20261215_Resultado.md",
+      "status": " M",
+      "candidate": true,
+      "category": "Documentation",
+      "sha256": "ed5b0184c1902832f30c7105b72eee7ef7afcd4d77bbb8db7e0d474d94c8f55f",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/SharePoint_Integracion_Real_20261214.md",
+      "status": " M",
+      "candidate": true,
+      "category": "Documentation",
+      "sha256": "bc8d9efa0fe52ad429d3db4c2a6aa7522bbfc3f2585e275e02c09f2637b18360",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/check-boundaries.mjs",
+      "status": " M",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "491b26ad7a88e739ce61d4c37e9fc9d1915b21b645782c4312f9765f84019ca7",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/application/planning/portfolio.ts",
+      "status": " M",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "6503973f07ff3efade537d67ee153901a0ec34d5e91e9c588ffc4383f63246e9",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/application/planning/service.ts",
+      "status": " M",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "298c6bfe0c2b2c49fe8b3fc83ca47e51d05c6d7dec25652b0b95cb7f16ce0925",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/application/ports/documents.ts",
+      "status": " M",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "e9e917151f973273e47ec1511798bbcaa6b628612588728411f38637eba79183",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/application/ports/formulation.ts",
+      "status": " M",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "1d6f7cf173b5efff6afd1ed1ed8debd92b90d88acfa27b59b7ca5ca82a5ed9fa",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/application/ports/progress.ts",
+      "status": " M",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "a3da50652355828a12ade5732377f4afd8f732acf0dfd3d637e5b109d7a104f8",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/application/ports/unitOfWork.ts",
+      "status": " M",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "d75984389bb09af6228d98827f8cfe17d38b1e52d2766b7cafa1eb92b00f1d24",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/application/reports/documentRegistry.ts",
+      "status": " M",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "74ddee3bb5ce4c116243d806178200ea34af11f962decb405f9c08a160e60f91",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/application/reports/documents.ts",
+      "status": " M",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "dc2a3da1d5a977265c4decf41bdc3e615de275c9aa03d235eb2c130cb45c0b7e",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/application/reports/progress.ts",
+      "status": " M",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "985ec5569532f9acb075cd0838467e3af49ba06aeea7e8248110c043390218fe",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/application/reports/service.ts",
+      "status": " M",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "31466a4e15bbc46b1458af2c995d66e8ceaebdbe72d8d03eb6498dd0fee3577b",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/composition/queries.ts",
+      "status": " M",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "70c0b1e2596d22bab432efd853c1d3863e8cadecc0aacfbfdd7123c75a2383d3",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/composition/sql.ts",
+      "status": " M",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "0dec535beb6b4ef216cc5ba274f882a0bf2d31f24ff7d1dcc858458516e71ba8",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/domain/formulation.ts",
+      "status": " M",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "f0985d25469435008af271b3d906d2014d994b1c91b9c74b6aa39679fabeeb11",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/http/reportes.ts",
+      "status": " M",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "d403e4419d087d54c078a73cd0ccfaa0e8547cf23783332ddc3a6cb52b75d6d6",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/infrastructure/documents/graphStore.ts",
+      "status": " M",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "2528370e415635aefa70b080dc77f49c8099c8060f3ae59c1f0b1f96e3ea6cd1",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/infrastructure/sql/repositories/formulation.ts",
+      "status": " M",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "42d057dea5c29e238ac79b73679d5ce04fd945f3305a13cb07ba79811434e835",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/infrastructure/sql/unitOfWork.ts",
+      "status": " M",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "86f27a459d9dc321ef614ad4dfa628bba54f007057655e33e2739897122a09e9",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/tests/document-receipt.test.mjs",
+      "status": " M",
+      "candidate": true,
+      "category": "Tests",
+      "sha256": "5732ead3a94348ce423e721e4273caeaa26831b277f9c286ddc4722ebc3ce86c",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/tests/institutional-client.test.mjs",
+      "status": " M",
+      "candidate": true,
+      "category": "Tests",
+      "sha256": "ddb3fa858ef33f4593aab79612e164503e999c9b5ed286816e56e5c4ebd58ee1",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/tests/sharepoint-adapter.test.mjs",
+      "status": " M",
+      "candidate": true,
+      "category": "Tests",
+      "sha256": "2733593410c14cbd339e072984f6bda7cec50b038f04f94ac5670d2d027af31b",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/tests/sql-planning-repository.test.mjs",
+      "status": " M",
+      "candidate": true,
+      "category": "Tests",
+      "sha256": "b7397d4fb955fa715c6a81b749211f37b2ad54065a275a95e3ed5fef92848e3d",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "docs/seguimiento/PAI_Digital_Continuidad_Tecnica.md",
+      "status": " M",
+      "candidate": true,
+      "category": "Documentation",
+      "sha256": "2510a6d7322bcdb93de088582878dfb0c6978774a3f5a94c56db43fc9bc424e1",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "src/api/contracts.ts",
+      "status": " M",
+      "candidate": true,
+      "category": "Frontend",
+      "sha256": "804622bebff4b4409c32f49c494f2f64150d4637136a7dd6a761215af1481cca",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "src/api/planningContracts.ts",
+      "status": " M",
+      "candidate": true,
+      "category": "Frontend",
+      "sha256": "596aff2aa27f591728607680b5b22fa70b790fd4ce4e40dba8dd4f673bfbad3a",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "src/features/institutional/InstitutionalWorkspace.tsx",
+      "status": " M",
+      "candidate": true,
+      "category": "Frontend",
+      "sha256": "bc041bde83e38c84efe0fa93d972e712762384825f5c99f2e554f019cb5cb5ee",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "src/features/planning-workspace/AssignmentPanel.tsx",
+      "status": " M",
+      "candidate": true,
+      "category": "Frontend",
+      "sha256": "f269c4c0c5374995c73d1c82ea5d1448c88ae4de1a8b381d7fdc4f57d35258de",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "src/features/planning-workspace/CompliancePanel.tsx",
+      "status": " M",
+      "candidate": true,
+      "category": "Frontend",
+      "sha256": "faa20cb91f8b667989de408ae5b0352409cb35ac6a8542b71a65a600871083c5",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "src/features/planning-workspace/DashboardPanel.tsx",
+      "status": " M",
+      "candidate": true,
+      "category": "Frontend",
+      "sha256": "67d444ee1a13d94d420b0c5af7032a34c90984505b36ef5371c5aea3f66bcee3",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "src/features/planning-workspace/FormulationPanel.tsx",
+      "status": " M",
+      "candidate": true,
+      "category": "Frontend",
+      "sha256": "19a41423b08f82dee4a1c96a5ca6db7b86f81dec7b11bd1271fc9e76af74c94d",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "src/features/planning-workspace/PlanningMetrics.tsx",
+      "status": " M",
+      "candidate": true,
+      "category": "Frontend",
+      "sha256": "4ee590595e00a936692bd8d617fcf83eaede2d27188304f486eb4c22073b5098",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "src/features/planning-workspace/PlanningWorkspace.tsx",
+      "status": " M",
+      "candidate": true,
+      "category": "Frontend",
+      "sha256": "d4d6c1a630715472f525f3d3b53753486625b76aca74654d0e8fdec1a4f17697",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "src/features/planning-workspace/ReportSheet.tsx",
+      "status": " M",
+      "candidate": true,
+      "category": "Frontend",
+      "sha256": "3a48c03e064c1fb3a00383793eb556e8c85827facc134a62a35b5cf112403722",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "src/features/planning-workspace/compliance.css",
+      "status": " M",
+      "candidate": true,
+      "category": "Frontend",
+      "sha256": "ed71d5b955a23360aad08b8b6f1e702a5b1757bf9c924c27ec2aac4f99bc210e",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/Aceptacion_Piloto_20261217.md",
+      "status": "??",
+      "candidate": true,
+      "category": "Documentation",
+      "sha256": "b350a4a2829d113676cabefff03c88eb4247f67a426d267857bdd691092f15c9",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/Autonomia_Integracion_Real_20261221.md",
+      "status": "??",
+      "candidate": true,
+      "category": "Documentation",
+      "sha256": "d2fd5bf6fdb42c4d4b1421941e45c73a443184a32561810f807893fb76f70a7b",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/Consolidacion_Local_20261229.md",
+      "status": "??",
+      "candidate": true,
+      "category": "Documentation",
+      "sha256": "67b6c73284497a7d7c7dc68d671bc55f7179405c340a626a09e0ffdd202c94c6",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/Contraste_Excel_C002-M01_20261217.md",
+      "status": "??",
+      "candidate": true,
+      "category": "Documentation",
+      "sha256": "a7b67ece5b37908479e87ccb3d9c32df6f7c43e9722d89e1e68aec39511ac7cc",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/Estado_Tecnico_y_Aceptacion_20261229.md",
+      "status": "??",
+      "candidate": true,
+      "category": "Documentation",
+      "sha256": "c31ea50b5f50c477ba7b69ebb4f77805b7354538b58a6709b1a5563562d5a7f4",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/Refuerzo_Tecnico_y_Consolidacion_20261229.md",
+      "status": "??",
+      "candidate": true,
+      "category": "Documentation",
+      "sha256": "f5114cc886265f972ff9ea5256f8cff88805bb0713b7e24ff2096bca236faab4",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/migrations/0004_formulation_autonomy/down.sql",
+      "status": "??",
+      "candidate": true,
+      "category": "Historical migration source",
+      "sha256": "519483cb116478d421b3bfa872fe355960679faf3ad82d5563b3231dfac481a4",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/migrations/0004_formulation_autonomy/sha256.json",
+      "status": "??",
+      "candidate": true,
+      "category": "Historical migration source",
+      "sha256": "73c04dbe383549257d0c74aa07b9495e0f8419ff6949914bc18aa58d15d675f3",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/migrations/0004_formulation_autonomy/up.sql",
+      "status": "??",
+      "candidate": true,
+      "category": "Historical migration source",
+      "sha256": "2ab4b99a0339009b5a09baba8cdbc5c2bd1467c6f4ebb98379f950d846cd9801",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/migrations/0004_formulation_autonomy/verify.sql",
+      "status": "??",
+      "candidate": true,
+      "category": "Historical migration source",
+      "sha256": "b02a958d48b6bde61d1355cc6fc580a4966e9f0726ac8022fff3d5a9cc2017e0",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/AutonomyDatabaseRelease.psm1",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "7652041d7b5e78cd670a1e604daa7bb611477097cbc9de053c4dd6de94a4ee2d",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/AutonomyPermissionsRelease.psm1",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "472a19650dee9503dde6cd7ab2f6f0e8061a7e907c42bb77b5cbc0011adb7322",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/AutonomyScopeRelease.psm1",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "0a3c5c4da92e151f105d4c09f2144b86121462595067e99d167dd6a926bb9567",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/InstitutionalPilotExtensionSql.psm1",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "418f86c0504ca1af03dda5570c6c540c949ba263ec0ccbdaba039b0d4461d9f9",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/InstitutionalPilotSql.psm1",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "f4c450235b191bc036a7619396c76ad0ecc09b8a9d4b7008bb13a1300613f95a",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/PaiFormulationAutonomy.psm1",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "5acb6635d97ef35e4783c666237888a37400164a8d7eb6585bd0cae007ed5636",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/PaiInstitutionalPilot.psm1",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "8f4a5725f274c427448ffcb906b8a7a5479a8dc9496da4769894491e494ca552",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/approve-formulation-autonomy-scope.ps1",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "0a8957521f5c922c3aa3e66e67e2d060b54c33b980b96dd70506561054fbab96",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/approve-institutional-pilot-extension.ps1",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "c6f91551913d3e82d11426c8147fb2f6fe5c52d586e83f2ee0da1e8ccfb78e1b",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/approve-institutional-pilot.ps1",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "04df0984a1f175d7985a914ac7cf533b545016bbbbc0fc6eb4f759a0f4d2dc7f",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/check-autonomy-runtime.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "75bdffb16bc5ba523d6e6280b64afe3cf586e56e20daa817173fce610d85cae5",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/check-pilot-connections.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "c2243227af67f7f9acb9333f28c9fc06e75091af18b40fd0f778094170b1bcb6",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/extend-approved-institutional-pilot.ps1",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "b5798007ef1195931956efe6be601558c673b4be614928d06cdec8c515d668b1",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/formulation-autonomy-http.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "c71424db8e14c3fd62d9381f37afd4886436161804610ff3653a7c5afb0c5f69",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/inspect-institutional-pilot.ps1",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "0bb8e1c04f0bce60d6e0d08a2a19e460c6123a984d22350eed823dc81c8757a5",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/institutional-pilot-extension.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "7ff5d61a927d537ad24bd3abb038a15e774d1b98862153583f6264aac1766f63",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/institutional-pilot-http.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "c25834cc970c7e234cb993f555fc82e21887e02b6a14501cf2ae9f1965b1db27",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/institutional-pilot-plan.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "cc0b6038eb441579fc8965e68618db35ff3fe973d1dd5b994a4ebc51e61f1fff",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/pilot-document-verifier.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "fb630a206aff6d50d8adceb3e57619d5cb3723016c5097bba5403ca2da1a646f",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/pilot-work-diagnostics.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "199f4b4bc7e05478380f5fbf2a01699d95d1f00e0ee95ddd0a2559bb963ea5fe",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/restart-institutional-pilot.ps1",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "f89482fbe1e1a46bd1024e3fada1e0c05faaaa1c4f435cbd0cf074c94f5ee5cb",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/sql/institutional-pilot/extend.approved.sql",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "bca28bb12abc320f938171852edfe88b70d4896890a2ccfe8c03d6f5690f206f",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/sql/institutional-pilot/provision.sql",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "f7479ab8e304ecf012e52efa1dfeb28853aa4dd1dcd6fcd2d74a32b16f04ade1",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/start-approved-institutional-pilot.ps1",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "c52fbfa38b41f54e265ecefc9ac019dd6b1cca157ca445dbad022c3236a1e86c",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/scripts/start-formulation-autonomy-ui.ps1",
+      "status": "??",
+      "candidate": true,
+      "category": "Operational scripts",
+      "sha256": "4442deb6c0c948967743995208f0e5dae78798d6da1e5efaab7669a2ba148e06",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/security/formulation-autonomy/r1/authorization.proposed.json",
+      "status": "??",
+      "candidate": true,
+      "category": "Historical security source",
+      "sha256": "7455bcdfe10d045c433514159b98cea0d9e9b45859cea7ab9e3b7d491bcc59cb",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/security/formulation-autonomy/r1/grant.proposed.sql",
+      "status": "??",
+      "candidate": true,
+      "category": "Historical security source",
+      "sha256": "d8a7050c20be7f783d4e7dffaf9a4aa3de44d4c1d53b7ec6f59be0075b9c8506",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/application/planning/autonomy.ts",
+      "status": "??",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "81bb19491f7ee381e025ca8c59e2b12d2956d1fe952bd94d2051eb6a25d43d89",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/application/ports/autonomy.ts",
+      "status": "??",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "b9b3f7cd11045f405bc37969ceea01d4c8dcd2e69f11d028ed6176fe446fa76a",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/application/reports/documentUpload.ts",
+      "status": "??",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "e09600a0b2381ff06b15bb7a511f6bb4b35793518c968b68267be0f126a2e4a9",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/composition/formulationAutonomy.ts",
+      "status": "??",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "346590a5a0e19cedb43c3414f8b65e93ff60e5d27c5bc2f7e4dd8e2cf023cc44",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/composition/institutionalPilot.ts",
+      "status": "??",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "e1d6c2752852f715fe832e19f269ad85dacef12ba3804a6ba46b0361d130f214",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/domain/autonomy.ts",
+      "status": "??",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "7f3b49d789ff9248df333858a97c59ffa58f23e96386661ad9dce10a6eea1d90",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/src/infrastructure/sql/repositories/autonomy.ts",
+      "status": "??",
+      "candidate": true,
+      "category": "Backend",
+      "sha256": "e4ad0b1ad1bac8f6d78ecebc384cbfda5e6cf81d9d70459b6237379585dccafb",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/tests/autonomy-assignment-window.test.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Tests",
+      "sha256": "df178ccaa563886ea82580fd16e74e3944f6a17597f2971d21fba7fcc7d13e14",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/tests/autonomy-sql-client.test.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Tests",
+      "sha256": "346659a5767fffd296df4ad22f190e1dd6ce2e446ece18c1131fc5b23488c465",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/tests/document-verification-message.test.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Tests",
+      "sha256": "77dc8ede843eb412b112a40aac06f14a193d256f1ea54f49ca82dfccfe9fd6d4",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/tests/excel-c002-m01-contrast.test.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Tests",
+      "sha256": "133f9342a60628e513fe31d44c82973f88c8de4edf08ba0164a9d7f46f385ab6",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/tests/fixtures/autonomy.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Tests",
+      "sha256": "57e39dbe0a429d669cc12d130d0766975c9a2f3359c4acb3be6c1c51ec46f02b",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/tests/formulation-autonomy.test.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Tests",
+      "sha256": "0fd9c2e6642f2b45adbb798c9c18a150a0e92f5ab5007a4369db50d8fc96c0bc",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/tests/formulation-error-message.test.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Tests",
+      "sha256": "796d6a5482e91a76d6f3af10dc3492dd73a7260379bd7d72a7c2c256211ea303",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/tests/helpers/autonomy-release-guards.ps1",
+      "status": "??",
+      "candidate": true,
+      "category": "Tests",
+      "sha256": "e67c6567a52c4087edf69885ae6a0188f5a304fc847af81002f1ef9a2b15164b",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/tests/helpers/institutional-pilot-extension-sql.ps1",
+      "status": "??",
+      "candidate": true,
+      "category": "Tests",
+      "sha256": "ef938c55bfdf34f5883b7585de2d774e0b93dc7ef229b187f561f77454f23009",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/tests/helpers/institutional-pilot-sql.ps1",
+      "status": "??",
+      "candidate": true,
+      "category": "Tests",
+      "sha256": "ef60db8c11147d5232bd8793abb5dff941fb98678744f23fd470374527e46d80",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/tests/institutional-pilot-client.test.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Tests",
+      "sha256": "0b41ed56afc248e7847cef48674e5a3050a02600b70ec01e0df4bd6e1bcdbf01",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/tests/institutional-pilot-extension.test.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Tests",
+      "sha256": "925c5f425738525de4a763dd9ac592fa39da1398695eefcc79af2f5d3feb85ed",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/tests/institutional-pilot.test.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Tests",
+      "sha256": "f35a0817a93b4ebddfb138f16689a71819dbe57fc0cb074b2956c142fa373c53",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/tests/pilot-document-verifier.test.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Tests",
+      "sha256": "4aa773723031732b8e56724e359de439a51a30b34b6bb50c13fb7bea4f61d96a",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/tests/pilot-work-diagnostics.test.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Tests",
+      "sha256": "65b27261e73909a63bc5c915371b713655197658887f7e47018b03db0276b19a",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "api/tests/seguimiento-document-messages.test.mjs",
+      "status": "??",
+      "candidate": true,
+      "category": "Tests",
+      "sha256": "9d0941da78f98fdb3321774a54ae664a13d61f3207af2d97d691129f044e1601",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "docs/Autonomia_Formulacion_Implementacion.md",
+      "status": "??",
+      "candidate": true,
+      "category": "Documentation",
+      "sha256": "5e7053f5b6b543c0db1c51ef90ee03d1a835a04323a308780995570c6e4796a1",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "docs/autonomy-review-manifest.json",
+      "status": "??",
+      "candidate": true,
+      "category": "Documentation",
+      "sha256": "0acf61576f87c50630c183e0ec231503ae85d21659196affb8a6fe7afcbb5f5f",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "docs/seguimiento/Consolidacion_Local_20261229_Candidatos.csv",
+      "status": "??",
+      "candidate": true,
+      "category": "Documentation",
+      "sha256": null,
+      "reason": "Self hash deliberately omitted"
+    },
+    {
+      "file": "docs/seguimiento/Consolidacion_Local_20261229_Candidatos.json",
+      "status": "??",
+      "candidate": true,
+      "category": "Documentation",
+      "sha256": null,
+      "reason": "Self hash deliberately omitted"
+    },
+    {
+      "file": "docs/seguimiento/Consolidacion_Local_20261229_Decisiones.csv",
+      "status": "??",
+      "candidate": true,
+      "category": "Documentation",
+      "sha256": "f1ef03f3e9c0cde7aaec49f6380906349781d8dc219a0def70dacd58427be2fd",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "docs/seguimiento/Consolidacion_Local_20261229_Decisiones.json",
+      "status": "??",
+      "candidate": true,
+      "category": "Documentation",
+      "sha256": "193fb7db5514e89f743f08b917579be1c41035f4372baecd3f40b9e56ee1ca2b",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "docs/seguimiento/Inventario_Consolidacion_20261229.csv",
+      "status": "??",
+      "candidate": true,
+      "category": "Documentation",
+      "sha256": "b475657fd576af390089b7368d6bf488057b3521a34de777697291c5c1a10b78",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "docs/seguimiento/Inventario_Consolidacion_20261229.json",
+      "status": "??",
+      "candidate": true,
+      "category": "Documentation",
+      "sha256": "4c32c37fc7c36d5c3c5139294c60616cc801db0ac036a8241b4a7dc1cbee74a8",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "src/api/formulationAutonomy.ts",
+      "status": "??",
+      "candidate": true,
+      "category": "Frontend",
+      "sha256": "665dca8a90a6dcfd9bcb63ec5d7ab3201f867c22c7a60e8be452e6ef8c60f029",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "src/api/institutionalPilot.ts",
+      "status": "??",
+      "candidate": true,
+      "category": "Frontend",
+      "sha256": "b46fc4d52abcdd6f11a280bccfaa7f32e2fa5a84ba38cf982d898ff1d30fc796",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "src/features/institutional/AutonomyAssignments.tsx",
+      "status": "??",
+      "candidate": true,
+      "category": "Frontend",
+      "sha256": "925991fc61dc380564d640bec76b21c8aff6196ded170954674906fd709257b9",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "src/features/institutional/AutonomyFichaPanel.tsx",
+      "status": "??",
+      "candidate": true,
+      "category": "Frontend",
+      "sha256": "fc68bcdc22d6d7f782bcc828b7e927c70680867ac2dd6bfb975ae65bf6eae586",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "src/features/institutional/InstitutionalDocumentUpload.tsx",
+      "status": "??",
+      "candidate": true,
+      "category": "Frontend",
+      "sha256": "e66c8c3f28a4e921d79c7c43934b84465a77c5079b659855f12f8335cc83aedd",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "src/features/institutional/InstitutionalDocumentVerification.tsx",
+      "status": "??",
+      "candidate": true,
+      "category": "Frontend",
+      "sha256": "11e1d77180c657913a70a9ad1ceb6959463a46a6071bbbd92c2460f5fac127da",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": "src/features/planning-workspace/workflowMessages.ts",
+      "status": "??",
+      "candidate": true,
+      "category": "Frontend",
+      "sha256": "359e30ded0c178f2b7ffd8e3424dbfc038171a03d7a8b9623024b064a1bad1ce",
+      "reason": "Reviewed pending source/document; no staging performed"
+    },
+    {
+      "file": ".env.local",
+      "status": "ignored",
+      "candidate": false,
+      "category": "Private or generated exclusion",
+      "sha256": null,
+      "reason": "Keep excluded; not transferred to publication candidate"
+    },
+    {
+      "file": "api/.azurite/",
+      "status": "ignored",
+      "candidate": false,
+      "category": "Private or generated exclusion",
+      "sha256": null,
+      "reason": "Keep excluded; not transferred to publication candidate"
+    },
+    {
+      "file": "api/.local-build/",
+      "status": "ignored",
+      "candidate": false,
+      "category": "Private or generated exclusion",
+      "sha256": null,
+      "reason": "Keep excluded; not transferred to publication candidate"
+    },
+    {
+      "file": "api/.test-tmp/",
+      "status": "ignored",
+      "candidate": false,
+      "category": "Private or generated exclusion",
+      "sha256": null,
+      "reason": "Keep excluded; not transferred to publication candidate"
+    },
+    {
+      "file": "api/node_modules/",
+      "status": "ignored",
+      "candidate": false,
+      "category": "Private or generated exclusion",
+      "sha256": null,
+      "reason": "Keep excluded; not transferred to publication candidate"
+    },
+    {
+      "file": "dist/",
+      "status": "ignored",
+      "candidate": false,
+      "category": "Private or generated exclusion",
+      "sha256": null,
+      "reason": "Keep excluded; not transferred to publication candidate"
+    },
+    {
+      "file": "docs/PAI_Digital_Preguntas_Pendientes_Planeacion (1).docx",
+      "status": "ignored",
+      "candidate": false,
+      "category": "Private or generated exclusion",
+      "sha256": null,
+      "reason": "Keep excluded; not transferred to publication candidate"
+    },
+    {
+      "file": "docs/PAI_Digital_Respuesta_Preguntas_Pendientes.docx",
+      "status": "ignored",
+      "candidate": false,
+      "category": "Private or generated exclusion",
+      "sha256": null,
+      "reason": "Keep excluded; not transferred to publication candidate"
+    },
+    {
+      "file": "insumos/",
+      "status": "ignored",
+      "candidate": false,
+      "category": "Private or generated exclusion",
+      "sha256": null,
+      "reason": "Keep excluded; not transferred to publication candidate"
+    },
+    {
+      "file": "node_modules/",
+      "status": "ignored",
+      "candidate": false,
+      "category": "Private or generated exclusion",
+      "sha256": null,
+      "reason": "Keep excluded; not transferred to publication candidate"
+    },
+    {
+      "file": "tsconfig.tsbuildinfo",
+      "status": "ignored",
+      "candidate": false,
+      "category": "Private or generated exclusion",
+      "sha256": null,
+      "reason": "Keep excluded; not transferred to publication candidate"
+    }
+  ],
+  "scanSummary": {
+    "privateKeyJwtOrPersonalPathMatches": 0,
+    "testFixtureEmailLines": 7,
+    "historicalPrototypeAddressLines": 2,
+    "prototypeModified": false,
+    "privateOrGeneratedContentsPublished": false,
+    "limitations": "Pattern scan only; historic prototype addresses need owner review; binaries excluded"
+  },
+  "sqlConnections": 0,
+  "graphRequests": 0,
+  "liveAcceptanceRepeated": false,
+  "activeBuildsReplaced": false,
+  "integrity": {
+    "backupFilesVerified": 6497,
+    "autonomyOriginalsUnchanged": 644,
+    "mainOriginalsUnchanged": 5832,
+    "reviewedOriginalChanges": 19,
+    "addedFiles": 36,
+    "unreviewedChanges": 0
+  }
+}

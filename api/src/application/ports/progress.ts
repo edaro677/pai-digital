@@ -1,6 +1,9 @@
 import type { Report } from '../../domain/entities.js';
 import type { DeclaredEvidence, EvidenceInput, FileVerification, SubmissionPlan, SubmittedReport } from '../../domain/evidence.js';
 import type { ActivityId, EntityId, ReportId, UtcInstant, UserId } from '../../domain/types.js';
+import type {Formulation} from '../../domain/formulation.js';
+/** Optional explicitly approved synthetic pilot reporting window. No user/SQL grants. */
+export interface ReportWindowPolicy {permits(plan:Formulation,activityId:ActivityId,period:string,at:UtcInstant):boolean}
 
 export interface ActivityGoalLink {readonly activityId: ActivityId; readonly goalId: EntityId<'goal'>}
 
@@ -24,6 +27,7 @@ export interface EvidenceVerifier {
   verify(evidence: Readonly<EvidenceInput>, context: Readonly<{report: Readonly<Report>;actorId: UserId}>): Promise<FileVerification>;
 }
 export interface ProgressDependencies {
+  readonly reportWindow?:ReportWindowPolicy;
   readonly policy?: SubmissionPolicy;
   readonly verifier?: EvidenceVerifier;
 }

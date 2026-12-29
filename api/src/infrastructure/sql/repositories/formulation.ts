@@ -47,8 +47,16 @@ function review(row:Readonly<Record<string,unknown>>):ReviewCase{
 /** Prepared for 0003; never selected by default or by an HTTP parameter. */
 export class SqlFormulationRepository implements FormulationRepository {
   constructor(private readonly session:SqlSession){}
-  async getPortfolio(year:number):Promise<Portfolio|null>{return single(await queryRows(this.session,{text:'SELECT PlanYear,ConfigurationJson,RV FROM pai.PlanningPortfolios WHERE PlanYear=CONVERT(smallint,@year);',parameters:[str('year',String(year),4)]}),row=>mapped(()=>{const doc=JSON.parse(row.ConfigurationJson as string),{history,...input}=doc;validatePortfolio(input);validatePlanningHistory(history);if(doc.year!==Number(row.PlanYear))throw Error();return {...doc,version:rowversion.decode(row.RV)};}));}
-  async savePortfolio(value:Omit<Portfolio,'version'>,expected:Version|null):Promise<Portfolio>{
+  async getPortfolio(year:number,fichaId?:FichaId):Promise<Portfolio|null>{
+    if(fichaId)return single(await queryRows(this.session,{text:'SELECT PlanYear,ConfigurationJson,RV FROM pai.PlanningFichaPortfolios WHERE FichaId=@ficha AND PlanYear=CONVERT(smallint,@year);',parameters:[str('ficha',fichaId),str('year',String(year),4)]}),row=>mapped(()=>{const doc=JSON.parse(row.ConfigurationJson as string),{history,...input}=doc;validatePortfolio(input);validatePlanningHistory(history);if(doc.year!==Number(row.PlanYear))throw Error();return {...doc,version:rowversion.decode(row.RV)};}));return single(await queryRows(this.session,{text:'SELECT PlanYear,ConfigurationJson,RV FROM pai.PlanningPortfolios WHERE PlanYear=CONVERT(smallint,@year);',parameters:[str('year',String(year),4)]}),row=>mapped(()=>{const doc=JSON.parse(row.ConfigurationJson as string),{history,...input}=doc;validatePortfolio(input);validatePlanningHistory(history);if(doc.year!==Number(row.PlanYear))throw Error();return {...doc,version:rowversion.decode(row.RV)};}));}
+  async savePortfolio(value:Omit<Portfolio,'version'>,expected:Version|null,fichaId?:FichaId):Promise<Portfolio>{
+    if(fichaId){
+      const {history,...input}=value;validatePortfolio(input);validatePlanningHistory(history);const before=await this.getPortfolio(value.year,fichaId);if((before?.version??null)!==expected)return conflict();this.history(before?.history??[],history);
+      const parameters=[str('ficha',fichaId),str('year',String(value.year),4),str('document',encode(value),'max')];if(expected!==null)parameters.push({name:'expected',type:'binary',length:8,value:rowversion.encode(expected)});
+      const rows=await queryRows(this.session,{text:before?'UPDATE pai.PlanningFichaPortfolios SET ConfigurationJson=@document OUTPUT INSERTED.RV WHERE FichaId=@ficha AND PlanYear=CONVERT(smallint,@year) AND RV=@expected;':'INSERT pai.PlanningFichaPortfolios(FichaId,PlanYear,ConfigurationJson) OUTPUT INSERTED.RV VALUES(@ficha,CONVERT(smallint,@year),@document);',parameters});
+      return {...value,version:single(rows,r=>rowversion.decode(r.RV))??conflict()};
+    }
+
     const {history,...input}=value;validatePortfolio(input);validatePlanningHistory(history);const before=await this.getPortfolio(value.year);if((before?.version??null)!==expected)return conflict();this.history(before?.history??[],history);
     const parameters=[str('year',String(value.year),4),str('document',encode(value),'max')];if(expected!==null)parameters.push({name:'expected',type:'binary',length:8,value:rowversion.encode(expected)});
     const rows=await queryRows(this.session,{text:before?'UPDATE pai.PlanningPortfolios SET ConfigurationJson=@document OUTPUT INSERTED.RV WHERE PlanYear=CONVERT(smallint,@year) AND RV=@expected;':'INSERT pai.PlanningPortfolios(PlanYear,ConfigurationJson) OUTPUT INSERTED.RV VALUES(CONVERT(smallint,@year),@document);',parameters});
@@ -77,7 +85,8 @@ export class SqlFormulationRepository implements FormulationRepository {
     if(expected!==null)params.push({name:'expected',type:'binary',length:8,value:rowversion.encode(expected)});
     const result=single(await queryRows(this.session,{text,parameters:params}),catalog)??conflict();
     // Append-only union of declared links, across years. Never delete historical 0002 links.
-    for(const a of value.activities){await queryRows(this.session,{text:'INSERT INTO pai.ActivityGoals(ActivityId,GoalId) SELECT @activity,@goal WHERE NOT EXISTS(SELECT 1 FROM pai.ActivityGoals WHERE ActivityId=@activity AND GoalId=@goal);',parameters:[{name:'activity',type:'varchar',length:64,value:identifier('activity').encode(a.activityId)},{name:'goal',type:'varchar',length:64,value:identifier('goal').encode(entityId('goal',a.goalId))}]});}
+    // OUTPUT keeps the native result tabular even when the link already exists.
+    for(const a of value.activities){await queryRows(this.session,{text:'INSERT INTO pai.ActivityGoals(ActivityId,GoalId) OUTPUT INSERTED.ActivityId, INSERTED.GoalId SELECT @activity,@goal WHERE NOT EXISTS(SELECT 1 FROM pai.ActivityGoals WHERE ActivityId=@activity AND GoalId=@goal);',parameters:[{name:'activity',type:'varchar',length:64,value:identifier('activity').encode(a.activityId)},{name:'goal',type:'varchar',length:64,value:identifier('goal').encode(entityId('goal',a.goalId))}]});}
     return result;
   }
   async getReview(id:ReportId):Promise<ReviewCase|null>{return single(await queryRows(this.session,{text:'SELECT ReportId,DocumentJson,RV FROM pai.PlanningReviews WHERE ReportId=@report;',parameters:[str('report',identifier('report').encode(id))]}),review);}

@@ -6,4 +6,4 @@ export interface Audit {id:string;action:string;reportId:string;occurredAt:strin
 export interface Session {mode:'synthetic-memory'|'institutional-api'|'controlled-api-double';actor:string;period:string;institutionalAuthentication:boolean;sql:boolean|null;fileVerification:false;submissionEnabled:false;planningStates:readonly string[];permissions:readonly {fichaId:string;canRead:boolean;canEditReport:boolean}[];goals:{activityId:string;label:string;institutional:false}[]}
 export interface RequestOptions {method?:string;body?:unknown;key?:string}
 export type ApiRequest=<T>(path:string,options?:RequestOptions)=>Promise<T>;
-export interface WorkspaceRuntime {request:ApiRequest;session:Session;institutional:true}
+export interface WorkspaceRuntime {request:ApiRequest;session:Session;institutional:true;refreshSession?:()=>Promise<void>}

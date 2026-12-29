@@ -1,0 +1,3 @@
+# Preserve LF for historical SQL whose manifests were calculated over LF bytes.
+*.sql text eol=lf
+*.json text eol=lf

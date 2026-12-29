@@ -1,1 +1,70 @@
 .compliance-signal{display:inline-flex;border:1px solid currentColor;border-radius:14px;padding:4px 9px;font-size:11px;white-space:nowrap}.compliance-signal.rojo{color:#8b2323;background:#fff3f3}.compliance-signal.amarillo{color:#854f0b;background:#faeeda}.compliance-signal.verde-claro{color:#0f6e56;background:#e1f5ee;border-color:#37a875}.compliance-signal.verde-oscuro{color:#fff;background:#087259}.compliance-signal.pendiente{color:#526478;background:#eef2f4}.line-identity{border-top:4px solid #526478!important}.line-identity.azul{border-top-color:#2463a6!important}.line-identity.verde{border-top-color:#087259!important}.line-identity.fucsia{border-top-color:var(--pai-line-fuchsia,currentColor)!important;border-top-style:dashed!important}.line-identity.gris{border-top-color:#526478!important}.line-identity span,.line-identity p{font-size:11px}.demo-table-wrap td small{display:block;line-height:1.6;margin-top:5px;max-width:230px}.demo-table-wrap{max-width:100%}
+
+/* Color names remain available to assistive technology without visible labels. */
+.compliance-signal.compliance-signal-dot{width:12px;height:12px;padding:0;border-radius:50%;vertical-align:middle;flex-shrink:0}
+.compliance-signal-dot.rojo{background:#8b2323}
+.compliance-signal-dot.amarillo{background:#faeeda}
+.compliance-signal-dot.verde-claro{background:#37a875}
+.compliance-signal-dot.verde-oscuro{background:#087259}
+/* Readable compliance results; scoped to this panel. */
+.compliance-panel{min-width:0}
+.compliance-panel .compliance-heading h2{margin:0 0 8px}
+.compliance-panel .compliance-heading p{margin:0;color:#526b64;line-height:1.7;max-width:85ch}
+.compliance-panel .compliance-query{display:grid;grid-template-columns:minmax(145px, .7fr) minmax(200px,1.3fr) auto;gap:16px;align-items:end;margin:24px 0}
+.compliance-panel .compliance-query label{min-width:0;margin:0}
+.compliance-panel .compliance-query button{margin:0;min-height:42px}
+.compliance-panel .compliance-context{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;color:#526b64;font-size:12px;margin-bottom:20px;line-height:1.6}
+.compliance-panel .compliance-period{padding:5px 11px;border:1px solid #cddfd6;border-radius:7px;background:#edf5f0;color:#20553f;font-weight:700}
+.compliance-panel .compliance-lines{display:grid;gap:12px;margin-bottom:22px}
+.compliance-panel .compliance-lines article{padding:14px 18px;background:#f8faf9;border:1px solid #e0e9e3;border-radius:10px}
+.compliance-panel .compliance-lines h3{font-size:14px;margin:0 0 5px}
+.compliance-panel .compliance-lines p{margin:0;color:#60766c;font-size:12px;line-height:1.6}
+.compliance-panel .compliance-goal{background:#fff;border:1px solid #d9e5dd;border-radius:14px;overflow:hidden;margin:20px 0}
+.compliance-panel .compliance-goal-heading{padding:24px 24px 0}
+.compliance-panel .compliance-goal-code{display:inline-block;background:#edf5f0;color:#23553f;border:1px solid #d6e6db;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:800;letter-spacing:.4px}
+.compliance-panel .compliance-goal-heading h3{font-size:19px;line-height:1.5;margin:12px 0 6px;overflow-wrap:anywhere}
+.compliance-panel .compliance-goal-heading p{margin:0;color:#60766c;font-size:12px}
+.compliance-panel .compliance-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:22px 24px 16px}
+.compliance-panel .compliance-metric{padding:20px;border:1px solid #dfe8e2;border-radius:11px;background:#fafcfb}
+.compliance-panel .compliance-metric-annual{background:#f0f7fa;border-color:#cddfe7}
+.compliance-panel .compliance-metric-label{font-size:12px;font-weight:700;color:#456157;display:block;line-height:1.6}
+.compliance-panel .compliance-metric-value{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+.compliance-panel .compliance-metric-value strong{font-size:36px;line-height:1.35;letter-spacing:-1px;color:#193e33;font-variant-numeric:tabular-nums}
+.compliance-panel .compliance-metric-annual .compliance-metric-value strong{color:#1b5068}
+.compliance-panel .compliance-metric p{margin:3px 0 0;color:#60766c;font-size:12px;line-height:1.7}
+.compliance-panel .compliance-interpretation{margin:0 24px 22px;border-left:3px solid #c4d7cd;padding:2px 0 2px 12px;color:#52685e}
+.compliance-panel .compliance-interpretation p{font-size:12px;line-height:1.7;margin:3px 0}
+.compliance-panel .compliance-source{border-top:1px solid #e3ebe6;padding:20px 24px}
+.compliance-panel .compliance-source-heading{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-bottom:16px}
+.compliance-panel .compliance-source-heading h4{font-size:15px;margin:0;line-height:1.5}
+.compliance-panel .compliance-source-heading>span{font-size:12px;color:#60766c;white-space:nowrap}
+.compliance-panel .compliance-table-wrap{border:1px solid #e0e8e2;border-radius:9px;overflow-x:auto;scrollbar-gutter:stable}
+.compliance-panel .compliance-table{width:100%;min-width:980px;border-collapse:collapse;table-layout:auto;font-size:13px;font-variant-numeric:tabular-nums}
+.compliance-panel .compliance-table thead th{background:#f3f7f4;color:#405f50;font-size:11px;font-weight:700;letter-spacing:.15px;text-transform:none;padding:14px 12px;text-align:right;line-height:1.6;border-bottom:1px solid #dce7df;vertical-align:middle}
+.compliance-panel .compliance-table tbody td,.compliance-panel .compliance-table tbody th{padding:18px 12px;border-bottom:1px solid #e5ece7;text-align:right;vertical-align:middle;line-height:1.65}
+.compliance-panel .compliance-table tbody tr:last-child>*{border-bottom:0}
+.compliance-panel .compliance-table tr>:first-child{text-align:left;width:26%;min-width:220px}
+.compliance-panel .compliance-table tr>:last-child{text-align:left;min-width:105px}
+.compliance-panel .compliance-table tbody th{font-weight:600;color:#244b3a;text-transform:none;letter-spacing:normal;font-size:13px}
+.compliance-panel .compliance-table .compliance-annual-column{background:#f1f7fa;color:#1b5068}
+.compliance-panel .compliance-table tbody tr:hover>*{background:#f5faf7}
+.compliance-panel .compliance-table tbody tr:hover>.compliance-annual-column{background:#e9f2f7}
+.compliance-panel .compliance-table small{display:block;margin:5px 0 0;font-size:11px;line-height:1.6;color:#60766c;max-width:230px;font-weight:400}
+.compliance-panel .compliance-cell-signal{display:inline-flex;align-items:center;justify-content:flex-end;gap:7px;white-space:nowrap}
+.compliance-panel .compliance-evidence{color:#60766c;font-size:12px}
+.compliance-panel .compliance-evidence>span{display:block}
+.compliance-panel .compliance-table-note{font-size:12px;line-height:1.8;color:#60766c;margin:13px 0}
+.compliance-panel .compliance-trace{font-size:12px;line-height:1.8;color:#52685e;margin-top:14px}
+.compliance-panel .compliance-goal>.compliance-trace{border-top:1px solid #e3ebe6;margin:0;padding:14px 24px}
+.compliance-panel details summary{cursor:pointer;color:#325f48;font-weight:600;min-height:24px;overflow-wrap:anywhere}
+.compliance-panel .compliance-trace dl{display:grid;gap:10px;margin:12px 0 0}
+.compliance-panel .compliance-trace dl>div{display:grid;grid-template-columns:145px minmax(0,1fr);gap:10px}
+.compliance-panel .compliance-trace dt{font-weight:600}
+.compliance-panel .compliance-trace dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.compliance-panel code{font-size:11px;overflow-wrap:anywhere}
+.compliance-panel .compliance-method{border:1px solid #dfe8e2;border-radius:10px;padding:16px 18px;background:#f8faf9;margin-top:22px}
+.compliance-panel .compliance-method p{font-size:12px;line-height:1.8;color:#52685e;margin:12px 0 0;max-width:95ch}
+.compliance-panel .compliance-cell-details{font-size:11px;margin-top:7px;text-align:left}
+.compliance-panel .compliance-alert{border-left:3px solid #9c3e30;background:#fff5f2;padding:12px;color:#7e3024;font-size:12px}
+@media(max-width:1100px){.compliance-panel .compliance-query{grid-template-columns:1fr 1fr}.compliance-panel .compliance-query button{grid-column:1/-1;justify-self:start}}
+@media(max-width:650px){.compliance-panel .compliance-query,.compliance-panel .compliance-metrics{grid-template-columns:1fr}.compliance-panel .compliance-metrics{padding:18px 16px 14px;gap:12px}.compliance-panel .compliance-goal-heading{padding:18px 16px 0}.compliance-panel .compliance-goal-heading h3{font-size:17px}.compliance-panel .compliance-interpretation{margin:0 16px 18px}.compliance-panel .compliance-source{padding:18px 16px}.compliance-panel .compliance-goal>.compliance-trace{padding:14px 16px}.compliance-panel .compliance-metric-value strong{font-size:32px}.compliance-panel .compliance-query button{width:100%}.compliance-panel .compliance-trace dl>div{grid-template-columns:1fr;gap:2px}}
