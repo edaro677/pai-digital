@@ -1,5 +1,16 @@
 # PAI Digital — Documento maestro de continuidad técnica
 
+## Cierre integral publicado y relevo activo — 29/12/2026
+
+[Informe final](../../api/Cierre_Tecnico_Integral_20261229.md) e [inventario de publicación](Cierre_Tecnico_20261229_Publicacion.json). Publicados en la rama autorizada: privacidad `2bd605d` y consolidación `30d78de`, con hash remoto verificado. Los inventarios y estados anteriores se conservan como fotografías históricas previas al versionamiento.
+
+**React5173 y API7072 ya usan la principal; refuerzo temporal activo.** PIDs5176/46492 y compilado comprobados. Health200, sin token/token inválido401; el responsable confirmó consulta Microsoft de ficha y55 %. C002-M01 conserva cuatro actividades, once reportes, evidencia/recibo1.0 ySHA original, auditoría11+1 y55 % anual; huella lectora antes/después idéntica. Cero escrituras funcionales y ninguna nueva aceptación/carga.
+
+Materialización final desde Git: **1.308/1.308**; siete pruebas focalizadas posteriores del diagnóstico seguro, además de contratos, fronteras y compilaciones aprobados. Corregidos atributos de checkout preservando SQL aprobado, test B7 LF/CRLF y mensajes sanitizados del relevo. Prototipo anonimizado; versión antigua permanece en historia sin reescritura. Word y configuración privada continúan excluidos.
+
+Hubo un preflight fallido coincidente con conectividad SQL intermitente y1,15GiB libres; tras liberar recursos pasó la lectura y el relevo. No se modificaron timeouts, SQL, permisos o servicios del motor. La estabilidad permanente no se presume. Mantener consolas y respaldo protegido; no reinicializar. Ventana sin cambios: **30/12/2026,18:00 Colombia**. Todas las transiciones institucionales siguen bloqueadas a la espera de Planeación.
+
+
 ## Consolidación selectiva ejecutada — 29/12/2026
 
 [Informe de ejecución](../../api/Consolidacion_Local_20261229.md), [matriz por archivo](Consolidacion_Local_20261229_Decisiones.csv) e [inventario candidato](Consolidacion_Local_20261229_Candidatos.csv). La principal contiene ahora el desarrollo validado de autonomía: 48 archivos incorporados o sustituidos tras revisión individual y continuidad combinada de forma aditiva. Se preservaron los tres exclusivos de la principal; los dos Word quedan excluidos de publicación. La propuesta del apartado siguiente queda ejecutada solo en el fuente local.

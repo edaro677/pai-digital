@@ -1,0 +1,900 @@
+{
+  "observedUtc": "2026-12-29T19:21:58.681Z",
+  "branch": "feature/arquitectura-persistencia-pai",
+  "baseline": "cb1489e740207a27a1f8107a3edf629fb4f70f67",
+  "privacyCommit": "2bd605db01db9a58698b1e7a5d555973886be473",
+  "codeCommit": "30d78de6dcbff604aa1bd447842f56f941890951",
+  "codeRemoteVerified": true,
+  "finalDocumentationCommit": "See Git history; self reference deliberately omitted",
+  "changedPaths": 124,
+  "files": [
+    {
+      "file": ".gitignore",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "a1f48b35e7a8e98173f96fe9a92ffb502645a46b",
+      "checkoutSha256": "0ba3455549115750c9695348892618f9fdcc19e5fba3d4dbe99707b616b5f1e6",
+      "private": false
+    },
+    {
+      "file": "api/Aceptacion_Piloto_20261217.md",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "e6faa3dbef4a7d938c769859d2f2d2eda748f338",
+      "checkoutSha256": "b350a4a2829d113676cabefff03c88eb4247f67a426d267857bdd691092f15c9",
+      "private": false
+    },
+    {
+      "file": "api/Autonomia_Integracion_Real_20261221.md",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "05404dbfd0d4af6eb5b1bc416eb607074f60ebb1",
+      "checkoutSha256": "d2fd5bf6fdb42c4d4b1421941e45c73a443184a32561810f807893fb76f70a7b",
+      "private": false
+    },
+    {
+      "file": "api/Cierre_20261215_Resultado.md",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "9e9486748d297a9222d2de4d6c391560597c221d",
+      "checkoutSha256": "ed5b0184c1902832f30c7105b72eee7ef7afcd4d77bbb8db7e0d474d94c8f55f",
+      "private": false
+    },
+    {
+      "file": "api/Cierre_Tecnico_Integral_20261229.md",
+      "category": "Final documentation",
+      "codeRevisionObject": null,
+      "checkoutSha256": "3b600f3f9cac32e722bbe131f0370fbfb2d2fbf92858ae0aaebbe357b6f239c2",
+      "private": false
+    },
+    {
+      "file": "api/Consolidacion_Local_20261229.md",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "3d84a987490a83d4200a4a2ec337b4588e27a817",
+      "checkoutSha256": "67b6c73284497a7d7c7dc68d671bc55f7179405c340a626a09e0ffdd202c94c6",
+      "private": false
+    },
+    {
+      "file": "api/Contraste_Excel_C002-M01_20261217.md",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "319fc1c2212ab825c78c2b339f402ed9a7f118f2",
+      "checkoutSha256": "a7b67ece5b37908479e87ccb3d9c32df6f7c43e9722d89e1e68aec39511ac7cc",
+      "private": false
+    },
+    {
+      "file": "api/Estado_Tecnico_y_Aceptacion_20261229.md",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "755f555cba7a38dbb21f93852ef7320ac2a0e201",
+      "checkoutSha256": "c31ea50b5f50c477ba7b69ebb4f77805b7354538b58a6709b1a5563562d5a7f4",
+      "private": false
+    },
+    {
+      "file": "api/Refuerzo_Tecnico_y_Consolidacion_20261229.md",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "922a23e521f4c9426079a306315c8cb0df743d50",
+      "checkoutSha256": "f5114cc886265f972ff9ea5256f8cff88805bb0713b7e24ff2096bca236faab4",
+      "private": false
+    },
+    {
+      "file": "api/SharePoint_Integracion_Real_20261214.md",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "dd8227e26287facc630a5cf6379d8fce248bc1bc",
+      "checkoutSha256": "bc8d9efa0fe52ad429d3db4c2a6aa7522bbfc3f2585e275e02c09f2637b18360",
+      "private": false
+    },
+    {
+      "file": "api/migrations/0003_planning_review/.gitattributes",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "d8ddc1209580ffc562db9362d2f1d0ea65caa6e1",
+      "checkoutSha256": "a606706be5ac25505a291ff9448a173bb37ec43c99e471b71117c2c6f9251619",
+      "private": false
+    },
+    {
+      "file": "api/migrations/0004_formulation_autonomy/.gitattributes",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "db85b32a6834d6f9784e58d54e54bf24c3cf01d2",
+      "checkoutSha256": "e6d91c7507c74105442596f946a645d55c31f5af78e5e21afa492bb02c6d87d3",
+      "private": false
+    },
+    {
+      "file": "api/migrations/0004_formulation_autonomy/down.sql",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "a58099172c43bc67cfd84195be32daa9ec4ac5e2",
+      "checkoutSha256": "519483cb116478d421b3bfa872fe355960679faf3ad82d5563b3231dfac481a4",
+      "private": false
+    },
+    {
+      "file": "api/migrations/0004_formulation_autonomy/sha256.json",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "fc06256ed20871cbbfbd9fa28bc79be6a3a1ac61",
+      "checkoutSha256": "73c04dbe383549257d0c74aa07b9495e0f8419ff6949914bc18aa58d15d675f3",
+      "private": false
+    },
+    {
+      "file": "api/migrations/0004_formulation_autonomy/up.sql",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "336c52c55a5575ded491b89876ec53f78e4e4c47",
+      "checkoutSha256": "2ab4b99a0339009b5a09baba8cdbc5c2bd1467c6f4ebb98379f950d846cd9801",
+      "private": false
+    },
+    {
+      "file": "api/migrations/0004_formulation_autonomy/verify.sql",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "128552fddd843da7f33b2fc77ffbca206174c348",
+      "checkoutSha256": "b02a958d48b6bde61d1355cc6fc580a4966e9f0726ac8022fff3d5a9cc2017e0",
+      "private": false
+    },
+    {
+      "file": "api/scripts/AutonomyDatabaseRelease.psm1",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "64f2cb5ed14e31ca017b553bf685fe4892b0af6f",
+      "checkoutSha256": "7652041d7b5e78cd670a1e604daa7bb611477097cbc9de053c4dd6de94a4ee2d",
+      "private": false
+    },
+    {
+      "file": "api/scripts/AutonomyPermissionsRelease.psm1",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "4ef1431dbb0fd62492287e974eae591b5a0dec26",
+      "checkoutSha256": "472a19650dee9503dde6cd7ab2f6f0e8061a7e907c42bb77b5cbc0011adb7322",
+      "private": false
+    },
+    {
+      "file": "api/scripts/AutonomyScopeRelease.psm1",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "cfcb6f00451bbeb087bcdae3abc5cd6c81755bff",
+      "checkoutSha256": "0a3c5c4da92e151f105d4c09f2144b86121462595067e99d167dd6a926bb9567",
+      "private": false
+    },
+    {
+      "file": "api/scripts/InstitutionalPilotExtensionSql.psm1",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "ac00fabb86a99e1b61c9f831684662ddb717567c",
+      "checkoutSha256": "418f86c0504ca1af03dda5570c6c540c949ba263ec0ccbdaba039b0d4461d9f9",
+      "private": false
+    },
+    {
+      "file": "api/scripts/InstitutionalPilotSql.psm1",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "abd875ceac322e53afcc28257900a1f3655e60a1",
+      "checkoutSha256": "f4c450235b191bc036a7619396c76ad0ecc09b8a9d4b7008bb13a1300613f95a",
+      "private": false
+    },
+    {
+      "file": "api/scripts/PaiFormulationAutonomy.psm1",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "89613ed72e51cf0b099d3d05b1462e8905653bca",
+      "checkoutSha256": "5acb6635d97ef35e4783c666237888a37400164a8d7eb6585bd0cae007ed5636",
+      "private": false
+    },
+    {
+      "file": "api/scripts/PaiInstitutionalPilot.psm1",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "7bb1913c28d73546322e24910841def254331efc",
+      "checkoutSha256": "8f4a5725f274c427448ffcb906b8a7a5479a8dc9496da4769894491e494ca552",
+      "private": false
+    },
+    {
+      "file": "api/scripts/approve-formulation-autonomy-scope.ps1",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "cc4090011d51dd7dfa863d7f09897dc4102dd9c6",
+      "checkoutSha256": "0a8957521f5c922c3aa3e66e67e2d060b54c33b980b96dd70506561054fbab96",
+      "private": false
+    },
+    {
+      "file": "api/scripts/approve-institutional-pilot-extension.ps1",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "7ae5b4330b99d78ca9a29f0fa68b9c5d002719fd",
+      "checkoutSha256": "c6f91551913d3e82d11426c8147fb2f6fe5c52d586e83f2ee0da1e8ccfb78e1b",
+      "private": false
+    },
+    {
+      "file": "api/scripts/approve-institutional-pilot.ps1",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "10f5c4a2573abcce6a25658c90f00059b1808f29",
+      "checkoutSha256": "04df0984a1f175d7985a914ac7cf533b545016bbbbc0fc6eb4f759a0f4d2dc7f",
+      "private": false
+    },
+    {
+      "file": "api/scripts/check-autonomy-runtime.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "25ede7dc8f22ce3405a9b4269e991fe57e1cc8fb",
+      "checkoutSha256": "75bdffb16bc5ba523d6e6280b64afe3cf586e56e20daa817173fce610d85cae5",
+      "private": false
+    },
+    {
+      "file": "api/scripts/check-boundaries.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "b6faa16f9bd8891656b6c3df76adc8488d2307c1",
+      "checkoutSha256": "491b26ad7a88e739ce61d4c37e9fc9d1915b21b645782c4312f9765f84019ca7",
+      "private": false
+    },
+    {
+      "file": "api/scripts/check-pilot-connections.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "c0bdbabb13c4a5edf0109d242d7a09611df2838f",
+      "checkoutSha256": "c2243227af67f7f9acb9333f28c9fc06e75091af18b40fd0f778094170b1bcb6",
+      "private": false
+    },
+    {
+      "file": "api/scripts/extend-approved-institutional-pilot.ps1",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "985f30de8c51b1651042e87d8e0c45f6a0d03625",
+      "checkoutSha256": "b5798007ef1195931956efe6be601558c673b4be614928d06cdec8c515d668b1",
+      "private": false
+    },
+    {
+      "file": "api/scripts/formulation-autonomy-http.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "6c37f3ac2850cf02085bdaf2dfd3fc6ec2ccea87",
+      "checkoutSha256": "c71424db8e14c3fd62d9381f37afd4886436161804610ff3653a7c5afb0c5f69",
+      "private": false
+    },
+    {
+      "file": "api/scripts/inspect-institutional-pilot.ps1",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "4c1ea668d584949ee12e582cf5453658d73d41e6",
+      "checkoutSha256": "0bb8e1c04f0bce60d6e0d08a2a19e460c6123a984d22350eed823dc81c8757a5",
+      "private": false
+    },
+    {
+      "file": "api/scripts/institutional-pilot-extension.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "4e6649982c845077abd86415ad6d44e16f587219",
+      "checkoutSha256": "7ff5d61a927d537ad24bd3abb038a15e774d1b98862153583f6264aac1766f63",
+      "private": false
+    },
+    {
+      "file": "api/scripts/institutional-pilot-http.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "125fe3ee3a2736d78395ac4366bbe351e224effe",
+      "checkoutSha256": "c25834cc970c7e234cb993f555fc82e21887e02b6a14501cf2ae9f1965b1db27",
+      "private": false
+    },
+    {
+      "file": "api/scripts/institutional-pilot-plan.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "b90546312d7a2b32dd283672bfab48c67db5c997",
+      "checkoutSha256": "cc0b6038eb441579fc8965e68618db35ff3fe973d1dd5b994a4ebc51e61f1fff",
+      "private": false
+    },
+    {
+      "file": "api/scripts/pilot-document-verifier.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "5a17cfd783b221cc28b2d1a98ada6af9e72d7a9e",
+      "checkoutSha256": "fb630a206aff6d50d8adceb3e57619d5cb3723016c5097bba5403ca2da1a646f",
+      "private": false
+    },
+    {
+      "file": "api/scripts/pilot-work-diagnostics.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "8a4642feb026c44c88f23b246ec539468c24aaeb",
+      "checkoutSha256": "199f4b4bc7e05478380f5fbf2a01699d95d1f00e0ee95ddd0a2559bb963ea5fe",
+      "private": false
+    },
+    {
+      "file": "api/scripts/restart-institutional-pilot.ps1",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "3fdf4430a2c7c959e35d3c4530ef8c2102c7854d",
+      "checkoutSha256": "f89482fbe1e1a46bd1024e3fada1e0c05faaaa1c4f435cbd0cf074c94f5ee5cb",
+      "private": false
+    },
+    {
+      "file": "api/scripts/sql/institutional-pilot/extend.approved.sql",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "aad92b7744b325de0ae0f2bfa5a37c66730ff6f3",
+      "checkoutSha256": "bca28bb12abc320f938171852edfe88b70d4896890a2ccfe8c03d6f5690f206f",
+      "private": false
+    },
+    {
+      "file": "api/scripts/sql/institutional-pilot/provision.sql",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "64c9ccaa571d9005a7111d5c529c97e14a2026d0",
+      "checkoutSha256": "f7479ab8e304ecf012e52efa1dfeb28853aa4dd1dcd6fcd2d74a32b16f04ade1",
+      "private": false
+    },
+    {
+      "file": "api/scripts/start-approved-institutional-pilot.ps1",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "1f6c45dedf09c55060375ad22ceafd9128216c59",
+      "checkoutSha256": "c52fbfa38b41f54e265ecefc9ac019dd6b1cca157ca445dbad022c3236a1e86c",
+      "private": false
+    },
+    {
+      "file": "api/scripts/start-formulation-autonomy-ui.ps1",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "87cf8cf050a4c30fa0a55d71e2a34476befbb83c",
+      "checkoutSha256": "4442deb6c0c948967743995208f0e5dae78798d6da1e5efaab7669a2ba148e06",
+      "private": false
+    },
+    {
+      "file": "api/scripts/switch-consolidated-autonomy.ps1",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "7f0cafb42bde79db426a596957f273873e576aaf",
+      "checkoutSha256": "cc266107200fb03ba14deab0513a61e2363ab20d72b1f22c53a3ac4cdd75cb3b",
+      "private": false
+    },
+    {
+      "file": "api/security/.gitattributes",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "ca1889a1366f10c4e42742f5a53795b617466105",
+      "checkoutSha256": "61bbdf8aa15e83697b1d5d29a6a8063e3ebc95965bf122aca518f050bb3cb09e",
+      "private": false
+    },
+    {
+      "file": "api/security/formulation-autonomy/r1/.gitattributes",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "4b0024a3e7dd85e79fc19def2792f76e32c4da75",
+      "checkoutSha256": "4955f203b4a332f222b02bca25a14ca5bf8e9a65d53b7ac955193900f30fe164",
+      "private": false
+    },
+    {
+      "file": "api/security/formulation-autonomy/r1/authorization.proposed.json",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "7d91bc989ca6b7015626da251e915f7d29e2e8b6",
+      "checkoutSha256": "7455bcdfe10d045c433514159b98cea0d9e9b45859cea7ab9e3b7d491bcc59cb",
+      "private": false
+    },
+    {
+      "file": "api/security/formulation-autonomy/r1/grant.proposed.sql",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "d0867bb1c35e473aee758596a07cb3cb16b79da7",
+      "checkoutSha256": "d8a7050c20be7f783d4e7dffaf9a4aa3de44d4c1d53b7ec6f59be0075b9c8506",
+      "private": false
+    },
+    {
+      "file": "api/src/application/planning/autonomy.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "7bac2b2ce6e9edb44130f94d442963c2da03d5fe",
+      "checkoutSha256": "81bb19491f7ee381e025ca8c59e2b12d2956d1fe952bd94d2051eb6a25d43d89",
+      "private": false
+    },
+    {
+      "file": "api/src/application/planning/portfolio.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "31e0f37d793a156a99bcc74d499f2538e5b3f552",
+      "checkoutSha256": "6503973f07ff3efade537d67ee153901a0ec34d5e91e9c588ffc4383f63246e9",
+      "private": false
+    },
+    {
+      "file": "api/src/application/planning/service.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "7f9b84185c9a0aaaaa0a327032cfef0323035a99",
+      "checkoutSha256": "298c6bfe0c2b2c49fe8b3fc83ca47e51d05c6d7dec25652b0b95cb7f16ce0925",
+      "private": false
+    },
+    {
+      "file": "api/src/application/ports/autonomy.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "c2cf55e9a34a5030f2ed61e1bd24a3843706f14c",
+      "checkoutSha256": "b9b3f7cd11045f405bc37969ceea01d4c8dcd2e69f11d028ed6176fe446fa76a",
+      "private": false
+    },
+    {
+      "file": "api/src/application/ports/documents.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "3f7cdf32ddcfc426a2e5141659dcf75f80bde5fc",
+      "checkoutSha256": "e9e917151f973273e47ec1511798bbcaa6b628612588728411f38637eba79183",
+      "private": false
+    },
+    {
+      "file": "api/src/application/ports/formulation.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "730b67a412ce9835555af4ea1ccc93740a3a0a80",
+      "checkoutSha256": "1d6f7cf173b5efff6afd1ed1ed8debd92b90d88acfa27b59b7ca5ca82a5ed9fa",
+      "private": false
+    },
+    {
+      "file": "api/src/application/ports/progress.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "5c5317f966a252aad6b166fabde08c8623ff6dbe",
+      "checkoutSha256": "a3da50652355828a12ade5732377f4afd8f732acf0dfd3d637e5b109d7a104f8",
+      "private": false
+    },
+    {
+      "file": "api/src/application/ports/unitOfWork.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "4f35b5ffaed50bb9e1b95aa74a5592ef5039ddbc",
+      "checkoutSha256": "d75984389bb09af6228d98827f8cfe17d38b1e52d2766b7cafa1eb92b00f1d24",
+      "private": false
+    },
+    {
+      "file": "api/src/application/reports/documentRegistry.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "a23a9573491dc485d7cf3cb2583b8c5f3c2adb0f",
+      "checkoutSha256": "74ddee3bb5ce4c116243d806178200ea34af11f962decb405f9c08a160e60f91",
+      "private": false
+    },
+    {
+      "file": "api/src/application/reports/documentUpload.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "94e5a8f88e7836eaa3c418e0d91d2e3851a73156",
+      "checkoutSha256": "e09600a0b2381ff06b15bb7a511f6bb4b35793518c968b68267be0f126a2e4a9",
+      "private": false
+    },
+    {
+      "file": "api/src/application/reports/documents.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "672e32e31148961b729ac8e3a6327238ef88b17d",
+      "checkoutSha256": "dc2a3da1d5a977265c4decf41bdc3e615de275c9aa03d235eb2c130cb45c0b7e",
+      "private": false
+    },
+    {
+      "file": "api/src/application/reports/progress.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "e2b57c028662006c90090d24cf87ea4d9f4a7fcb",
+      "checkoutSha256": "985ec5569532f9acb075cd0838467e3af49ba06aeea7e8248110c043390218fe",
+      "private": false
+    },
+    {
+      "file": "api/src/application/reports/service.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "585d9b2c8f6784dd96376b3fb6ff765e43365ace",
+      "checkoutSha256": "31466a4e15bbc46b1458af2c995d66e8ceaebdbe72d8d03eb6498dd0fee3577b",
+      "private": false
+    },
+    {
+      "file": "api/src/composition/formulationAutonomy.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "44197ca93525fcb95c4206bc520933d5667ca8aa",
+      "checkoutSha256": "346590a5a0e19cedb43c3414f8b65e93ff60e5d27c5bc2f7e4dd8e2cf023cc44",
+      "private": false
+    },
+    {
+      "file": "api/src/composition/institutionalPilot.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "f1d166bfd16c5a74c87ff24eabb608e2f4025941",
+      "checkoutSha256": "e1d6c2752852f715fe832e19f269ad85dacef12ba3804a6ba46b0361d130f214",
+      "private": false
+    },
+    {
+      "file": "api/src/composition/queries.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "872c3bd84b21a647f9741aab0758f53fb21978e9",
+      "checkoutSha256": "70c0b1e2596d22bab432efd853c1d3863e8cadecc0aacfbfdd7123c75a2383d3",
+      "private": false
+    },
+    {
+      "file": "api/src/composition/sql.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "253be93dfcf0b6fccc75234c923d1a7044de69c2",
+      "checkoutSha256": "0dec535beb6b4ef216cc5ba274f882a0bf2d31f24ff7d1dcc858458516e71ba8",
+      "private": false
+    },
+    {
+      "file": "api/src/domain/autonomy.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "d25cf9cf8de6b003aaf44017163d2e489014ff05",
+      "checkoutSha256": "7f3b49d789ff9248df333858a97c59ffa58f23e96386661ad9dce10a6eea1d90",
+      "private": false
+    },
+    {
+      "file": "api/src/domain/formulation.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "6c3d402ab497438d4ed38a2db9035e9a52eb1b2a",
+      "checkoutSha256": "f0985d25469435008af271b3d906d2014d994b1c91b9c74b6aa39679fabeeb11",
+      "private": false
+    },
+    {
+      "file": "api/src/http/reportes.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "3a7cf4f49d6545842c1f68bcc77fb8f7995d42b3",
+      "checkoutSha256": "d403e4419d087d54c078a73cd0ccfaa0e8547cf23783332ddc3a6cb52b75d6d6",
+      "private": false
+    },
+    {
+      "file": "api/src/infrastructure/documents/graphStore.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "7f3aa0f38b12a81e04d6f8a2f8769e40e9b4162b",
+      "checkoutSha256": "2528370e415635aefa70b080dc77f49c8099c8060f3ae59c1f0b1f96e3ea6cd1",
+      "private": false
+    },
+    {
+      "file": "api/src/infrastructure/sql/repositories/autonomy.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "ca71c5dd241be14f36496d5bb9f2a81673c6c0e7",
+      "checkoutSha256": "e4ad0b1ad1bac8f6d78ecebc384cbfda5e6cf81d9d70459b6237379585dccafb",
+      "private": false
+    },
+    {
+      "file": "api/src/infrastructure/sql/repositories/formulation.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "9de59443564acd7c6bbe2b3ff540fafbd1e269b3",
+      "checkoutSha256": "42d057dea5c29e238ac79b73679d5ce04fd945f3305a13cb07ba79811434e835",
+      "private": false
+    },
+    {
+      "file": "api/src/infrastructure/sql/unitOfWork.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "e9b90a4d58467bd497f50b891cc798a88150044a",
+      "checkoutSha256": "86f27a459d9dc321ef614ad4dfa628bba54f007057655e33e2739897122a09e9",
+      "private": false
+    },
+    {
+      "file": "api/tests/approved-byte-checkout.test.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "bb5b88a1184051d8c1d08c4c012d4473fb09f695",
+      "checkoutSha256": "048e719e3445903a2366da55c1aee1ed2bf79e528a4f64cc7e1603c01fcaa96a",
+      "private": false
+    },
+    {
+      "file": "api/tests/autonomy-assignment-window.test.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "230a12aa0c40632a5b6957c1872ee09cd9e932a1",
+      "checkoutSha256": "df178ccaa563886ea82580fd16e74e3944f6a17597f2971d21fba7fcc7d13e14",
+      "private": false
+    },
+    {
+      "file": "api/tests/autonomy-sql-client.test.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "fc3e4d9cf7a8bd600b070e1fbc63c33eaf6ca1a9",
+      "checkoutSha256": "346659a5767fffd296df4ad22f190e1dd6ce2e446ece18c1131fc5b23488c465",
+      "private": false
+    },
+    {
+      "file": "api/tests/bloque7-preflight.test.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "576071c9c9d08edfec37841a186322a2ac36a61f",
+      "checkoutSha256": "9bb7b981ed05ab01a24d9a879d7484baa303475d878cb68790ce85b2691541bb",
+      "private": false
+    },
+    {
+      "file": "api/tests/consolidated-handoff.test.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "3a7d15f47b1d87662ee3fb1682d283f9c6dd94d2",
+      "checkoutSha256": "813c93acf73110cd96bb4b8725984231de098be069d3cfbebc1b3a184d92fe11",
+      "private": false
+    },
+    {
+      "file": "api/tests/document-receipt.test.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "d3530b0842d71c3b06c3db7f8d3be0a020f67e6a",
+      "checkoutSha256": "5732ead3a94348ce423e721e4273caeaa26831b277f9c286ddc4722ebc3ce86c",
+      "private": false
+    },
+    {
+      "file": "api/tests/document-verification-message.test.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "8b08fdcf4221796ebaa0d91d0f5f1dc7e2d701a5",
+      "checkoutSha256": "77dc8ede843eb412b112a40aac06f14a193d256f1ea54f49ca82dfccfe9fd6d4",
+      "private": false
+    },
+    {
+      "file": "api/tests/excel-c002-m01-contrast.test.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "5bfeb3e83e99e3209df953f69f22eb24c20b11b6",
+      "checkoutSha256": "133f9342a60628e513fe31d44c82973f88c8de4edf08ba0164a9d7f46f385ab6",
+      "private": false
+    },
+    {
+      "file": "api/tests/fixtures/autonomy.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "e839ff35a426c73ee45dca22eeb9ae8ab2e7d093",
+      "checkoutSha256": "57e39dbe0a429d669cc12d130d0766975c9a2f3359c4acb3be6c1c51ec46f02b",
+      "private": false
+    },
+    {
+      "file": "api/tests/formulation-autonomy.test.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "7c112ce430fcef2f2b7d7acb5fc72544d707b770",
+      "checkoutSha256": "0fd9c2e6642f2b45adbb798c9c18a150a0e92f5ab5007a4369db50d8fc96c0bc",
+      "private": false
+    },
+    {
+      "file": "api/tests/formulation-error-message.test.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "14ea8b149328100fcd0ad4ec469f23b5ecb79aa2",
+      "checkoutSha256": "796d6a5482e91a76d6f3af10dc3492dd73a7260379bd7d72a7c2c256211ea303",
+      "private": false
+    },
+    {
+      "file": "api/tests/helpers/autonomy-release-guards.ps1",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "0d4b7a87812609885f4f72e86074aeda9c67df1f",
+      "checkoutSha256": "e67c6567a52c4087edf69885ae6a0188f5a304fc847af81002f1ef9a2b15164b",
+      "private": false
+    },
+    {
+      "file": "api/tests/helpers/institutional-pilot-extension-sql.ps1",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "bf9ac8dd59f6ea4f2589395b7366f13f46d3710e",
+      "checkoutSha256": "ef938c55bfdf34f5883b7585de2d774e0b93dc7ef229b187f561f77454f23009",
+      "private": false
+    },
+    {
+      "file": "api/tests/helpers/institutional-pilot-sql.ps1",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "7a7cd89192ef78c7fd218423da9a60d721c20a9e",
+      "checkoutSha256": "ef60db8c11147d5232bd8793abb5dff941fb98678744f23fd470374527e46d80",
+      "private": false
+    },
+    {
+      "file": "api/tests/institutional-client.test.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "3a130a9ce89f1b52126db4d9097d31b5fe1a6183",
+      "checkoutSha256": "ddb3fa858ef33f4593aab79612e164503e999c9b5ed286816e56e5c4ebd58ee1",
+      "private": false
+    },
+    {
+      "file": "api/tests/institutional-pilot-client.test.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "39bb693061b6cf8d1df6fb81bda541e7bad48c47",
+      "checkoutSha256": "0b41ed56afc248e7847cef48674e5a3050a02600b70ec01e0df4bd6e1bcdbf01",
+      "private": false
+    },
+    {
+      "file": "api/tests/institutional-pilot-extension.test.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "2fb4bdf98fd8f992beefe78a9af1318c763da5a1",
+      "checkoutSha256": "925c5f425738525de4a763dd9ac592fa39da1398695eefcc79af2f5d3feb85ed",
+      "private": false
+    },
+    {
+      "file": "api/tests/institutional-pilot.test.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "ad5b188bd8dee53bcb44e612143763d143fc9954",
+      "checkoutSha256": "f35a0817a93b4ebddfb138f16689a71819dbe57fc0cb074b2956c142fa373c53",
+      "private": false
+    },
+    {
+      "file": "api/tests/pilot-document-verifier.test.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "56ce8e993f94c69918898bcda449ab8d36c0f0a1",
+      "checkoutSha256": "4aa773723031732b8e56724e359de439a51a30b34b6bb50c13fb7bea4f61d96a",
+      "private": false
+    },
+    {
+      "file": "api/tests/pilot-work-diagnostics.test.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "8b88c8d9937ad6c65a1a61cf5c72a297b3f7c080",
+      "checkoutSha256": "65b27261e73909a63bc5c915371b713655197658887f7e47018b03db0276b19a",
+      "private": false
+    },
+    {
+      "file": "api/tests/seguimiento-document-messages.test.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "33e1b28d1eb56da1a4f2c18cb9685e0e78bc2acc",
+      "checkoutSha256": "9d0941da78f98fdb3321774a54ae664a13d61f3207af2d97d691129f044e1601",
+      "private": false
+    },
+    {
+      "file": "api/tests/sharepoint-adapter.test.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "b247a97179e3fb3474753657bbe91e90d06dbb46",
+      "checkoutSha256": "2733593410c14cbd339e072984f6bda7cec50b038f04f94ac5670d2d027af31b",
+      "private": false
+    },
+    {
+      "file": "api/tests/sql-planning-repository.test.mjs",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "263d45d8329d3752fc12848507b97159e5156561",
+      "checkoutSha256": "b7397d4fb955fa715c6a81b749211f37b2ad54065a275a95e3ed5fef92848e3d",
+      "private": false
+    },
+    {
+      "file": "docs/Autonomia_Formulacion_Implementacion.md",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "7f5a9f2bdb8ef0d33d6c8f599db510f0e805d263",
+      "checkoutSha256": "5e7053f5b6b543c0db1c51ef90ee03d1a835a04323a308780995570c6e4796a1",
+      "private": false
+    },
+    {
+      "file": "docs/autonomy-review-manifest.json",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "572fbe31bf8dc4bae8f94f3c293f42ae50ade4e8",
+      "checkoutSha256": "0acf61576f87c50630c183e0ec231503ae85d21659196affb8a6fe7afcbb5f5f",
+      "private": false
+    },
+    {
+      "file": "docs/seguimiento/Cierre_Tecnico_20261229_Publicacion.csv",
+      "category": "Final documentation",
+      "codeRevisionObject": null,
+      "checkoutSha256": null,
+      "private": false
+    },
+    {
+      "file": "docs/seguimiento/Cierre_Tecnico_20261229_Publicacion.json",
+      "category": "Final documentation",
+      "codeRevisionObject": null,
+      "checkoutSha256": null,
+      "private": false
+    },
+    {
+      "file": "docs/seguimiento/Consolidacion_Local_20261229_Candidatos.csv",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "026e112b05700dcdf7fecf4c0a126cb0a1238e92",
+      "checkoutSha256": "c356f3ca5626789511dd9e16c4c10d36ceb9dd3671fa0c1cfa7a1a3ac2e641ab",
+      "private": false
+    },
+    {
+      "file": "docs/seguimiento/Consolidacion_Local_20261229_Candidatos.json",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "d5f417bad8afc7172515f029d3932bc8e6b1c393",
+      "checkoutSha256": "bde6b19cebe27fb82166909c401c4c12503c08bf8803e913f03dd28476be9461",
+      "private": false
+    },
+    {
+      "file": "docs/seguimiento/Consolidacion_Local_20261229_Decisiones.csv",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "c62d80bcd10d74e72e9e3b8613211e143995057f",
+      "checkoutSha256": "f1ef03f3e9c0cde7aaec49f6380906349781d8dc219a0def70dacd58427be2fd",
+      "private": false
+    },
+    {
+      "file": "docs/seguimiento/Consolidacion_Local_20261229_Decisiones.json",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "60dae3141558c933c8940d22a7195c944433ad19",
+      "checkoutSha256": "193fb7db5514e89f743f08b917579be1c41035f4372baecd3f40b9e56ee1ca2b",
+      "private": false
+    },
+    {
+      "file": "docs/seguimiento/Inventario_Consolidacion_20261229.csv",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "06387251b3b622a702046a13823f3546bc3ee283",
+      "checkoutSha256": "b475657fd576af390089b7368d6bf488057b3521a34de777697291c5c1a10b78",
+      "private": false
+    },
+    {
+      "file": "docs/seguimiento/Inventario_Consolidacion_20261229.json",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "e19b1dc1fa3c533a833d2f2e9167e9ee1111341a",
+      "checkoutSha256": "4c32c37fc7c36d5c3c5139294c60616cc801db0ac036a8241b4a7dc1cbee74a8",
+      "private": false
+    },
+    {
+      "file": "docs/seguimiento/PAI_Digital_Continuidad_Tecnica.md",
+      "category": "Final documentation",
+      "codeRevisionObject": "204cc8e816cac49ff7b079b044d226878b1c39fd",
+      "checkoutSha256": "fa7ecaabd52fda0fc2d620523d27e39cf18084bbfccd045db481449b90ddabe7",
+      "private": false
+    },
+    {
+      "file": "referencias/PAI_ciclo_completo.html",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "13ed95abd1cbf60e5dd1303e40361bc5d89873cd",
+      "checkoutSha256": "d4711035ab6776e78623b9a2c9fe6bf113c345ac8c39bd1f9eafb36d14e0bbaa",
+      "private": false
+    },
+    {
+      "file": "src/api/contracts.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "345e565177e3f3fcbc2598bbffcb36ee5d84e55a",
+      "checkoutSha256": "804622bebff4b4409c32f49c494f2f64150d4637136a7dd6a761215af1481cca",
+      "private": false
+    },
+    {
+      "file": "src/api/formulationAutonomy.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "fb4d75a1a92f2d39896a6f9ed9fae115c461a73c",
+      "checkoutSha256": "665dca8a90a6dcfd9bcb63ec5d7ab3201f867c22c7a60e8be452e6ef8c60f029",
+      "private": false
+    },
+    {
+      "file": "src/api/institutionalPilot.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "6e68d58f08e0ea8ba6c54face2b70a9a781f73e5",
+      "checkoutSha256": "b46fc4d52abcdd6f11a280bccfaa7f32e2fa5a84ba38cf982d898ff1d30fc796",
+      "private": false
+    },
+    {
+      "file": "src/api/planningContracts.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "ba600d6b4fa77fd983e953fdabc72326a0b570c3",
+      "checkoutSha256": "596aff2aa27f591728607680b5b22fa70b790fd4ce4e40dba8dd4f673bfbad3a",
+      "private": false
+    },
+    {
+      "file": "src/features/institutional/AutonomyAssignments.tsx",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "e6dabc98a41e54a00a1b59adec123dca79a5442d",
+      "checkoutSha256": "925991fc61dc380564d640bec76b21c8aff6196ded170954674906fd709257b9",
+      "private": false
+    },
+    {
+      "file": "src/features/institutional/AutonomyFichaPanel.tsx",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "ea304396f7df99ddcf9815502eeded913b5d1bbd",
+      "checkoutSha256": "fc68bcdc22d6d7f782bcc828b7e927c70680867ac2dd6bfb975ae65bf6eae586",
+      "private": false
+    },
+    {
+      "file": "src/features/institutional/InstitutionalDocumentUpload.tsx",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "05142745823d0800e2531b76f43dfa279eae6000",
+      "checkoutSha256": "e66c8c3f28a4e921d79c7c43934b84465a77c5079b659855f12f8335cc83aedd",
+      "private": false
+    },
+    {
+      "file": "src/features/institutional/InstitutionalDocumentVerification.tsx",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "a18744fa75fac30bebdaa960364e955bf1e744c8",
+      "checkoutSha256": "11e1d77180c657913a70a9ad1ceb6959463a46a6071bbbd92c2460f5fac127da",
+      "private": false
+    },
+    {
+      "file": "src/features/institutional/InstitutionalWorkspace.tsx",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "1923359b957b1b9dfa627307d9a637b1c6623629",
+      "checkoutSha256": "bc041bde83e38c84efe0fa93d972e712762384825f5c99f2e554f019cb5cb5ee",
+      "private": false
+    },
+    {
+      "file": "src/features/planning-workspace/AssignmentPanel.tsx",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "bcedd9b0cb48ec53cefff6ef2348e04cf300a357",
+      "checkoutSha256": "f269c4c0c5374995c73d1c82ea5d1448c88ae4de1a8b381d7fdc4f57d35258de",
+      "private": false
+    },
+    {
+      "file": "src/features/planning-workspace/CompliancePanel.tsx",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "cd6e0e12e0cc7cab2444beacc34a82eecaf85bc7",
+      "checkoutSha256": "faa20cb91f8b667989de408ae5b0352409cb35ac6a8542b71a65a600871083c5",
+      "private": false
+    },
+    {
+      "file": "src/features/planning-workspace/DashboardPanel.tsx",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "59637b543f1fd76e768d33249c7348c3f6bd717e",
+      "checkoutSha256": "67d444ee1a13d94d420b0c5af7032a34c90984505b36ef5371c5aea3f66bcee3",
+      "private": false
+    },
+    {
+      "file": "src/features/planning-workspace/FormulationPanel.tsx",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "83f7cab6d076edfee19e484d2ee3725170fcc034",
+      "checkoutSha256": "19a41423b08f82dee4a1c96a5ca6db7b86f81dec7b11bd1271fc9e76af74c94d",
+      "private": false
+    },
+    {
+      "file": "src/features/planning-workspace/PlanningMetrics.tsx",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "2f41f8d38848257d39798a959ffe3545f7dbc5db",
+      "checkoutSha256": "4ee590595e00a936692bd8d617fcf83eaede2d27188304f486eb4c22073b5098",
+      "private": false
+    },
+    {
+      "file": "src/features/planning-workspace/PlanningWorkspace.tsx",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "6ec91935f20f6c1a3d10b5a8d1ece178500127df",
+      "checkoutSha256": "d4d6c1a630715472f525f3d3b53753486625b76aca74654d0e8fdec1a4f17697",
+      "private": false
+    },
+    {
+      "file": "src/features/planning-workspace/ReportSheet.tsx",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "aa48e82c091c998884da61ae27a826fcef45a42c",
+      "checkoutSha256": "3a48c03e064c1fb3a00383793eb556e8c85827facc134a62a35b5cf112403722",
+      "private": false
+    },
+    {
+      "file": "src/features/planning-workspace/compliance.css",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "064f365c47e11204211866ac6e9f4eb42959aa1f",
+      "checkoutSha256": "ed71d5b955a23360aad08b8b6f1e702a5b1757bf9c924c27ec2aac4f99bc210e",
+      "private": false
+    },
+    {
+      "file": "src/features/planning-workspace/workflowMessages.ts",
+      "category": "Published code or historical documentation",
+      "codeRevisionObject": "4e8cb81b97f6b466ef8b0400f84414edec1e1634",
+      "checkoutSha256": "359e30ded0c178f2b7ffd8e3424dbfc038171a03d7a8b9623024b064a1bad1ce",
+      "private": false
+    }
+  ],
+  "checks": {
+    "materializedRegressionPassed": 1308,
+    "materializedRegressionFailed": 0,
+    "finalLauncherFocusedPassed": 7,
+    "scopeUnchanged": true,
+    "realSqlWrites": 0,
+    "graphWrites": 0,
+    "authenticatedReadOperatorConfirmed": true,
+    "c002BeforeAfterSha256": "b9cc888455d23bd3366f165c98e5b95e4c851131548438a5e57e6fdf07e5feba",
+    "annualPercent": "55",
+    "activeSource": "main",
+    "temporalHardeningActive": true
+  },
+  "exclusions": [
+    "private configuration and identity matrix",
+    "tokens and credentials",
+    "Word documents",
+    "dependencies/build/cache/log artifacts"
+  ],
+  "historyRewritten": false
+}
