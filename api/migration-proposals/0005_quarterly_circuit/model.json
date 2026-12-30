@@ -1,0 +1,46 @@
+{
+  "proposalOnly": true,
+  "applied": false,
+  "targetForbidden": "pai_poc_dev",
+  "schema": "pai_circuit",
+  "tables": [
+    "PolicyVersions",
+    "FunctionalAssignments",
+    "Reports",
+    "DeliveryVersions",
+    "DeliveryActivities",
+    "DeliveryEvidenceProofs",
+    "ReviewEntries",
+    "CorrectionAuthorizations",
+    "CorrectionFields",
+    "WorkingChanges",
+    "Socializations",
+    "ReopeningAuthorizations",
+    "ReopeningUses",
+    "Transitions",
+    "Commands"
+  ],
+  "baselineReused": [
+    "pai.InstitutionalUsers",
+    "pai.Fichas",
+    "pai.Activities",
+    "pai.Reports",
+    "pai.ReportEvidence",
+    "pai.PlanningCatalogs"
+  ],
+  "immutable": [
+    "PolicyVersions",
+    "DeliveryVersions",
+    "DeliveryActivities",
+    "DeliveryEvidenceProofs",
+    "ReviewEntries",
+    "CorrectionAuthorizations",
+    "CorrectionFields",
+    "WorkingChanges",
+    "Socializations",
+    "ReopeningAuthorizations",
+    "ReopeningUses",
+    "Transitions",
+    "Commands"
+  ]
+}

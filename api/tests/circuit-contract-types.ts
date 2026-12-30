@@ -1,0 +1,10 @@
+import type {QuarterlyCircuitService} from '../src/application/planning/quarterlyCircuit.js';
+import type {CircuitViewDTO,CircuitListDTO,CircuitPolicyDTO} from '../../src/api/circuitContracts.js';
+import type {CircuitPolicy} from '../src/domain/quarterlyCircuit.js';
+declare const view:Awaited<ReturnType<QuarterlyCircuitService['view']>>;
+declare const list:Awaited<ReturnType<QuarterlyCircuitService['list']>>;
+declare const policy:CircuitPolicy;
+const uiView:CircuitViewDTO=view;
+const uiList:CircuitListDTO[]=list;
+const uiPolicy:CircuitPolicyDTO=policy;
+void [uiView,uiList,uiPolicy];

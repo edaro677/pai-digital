@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": ".simulation-build"
+  },
+  "include": [
+    "src/domain/quarterlyCircuit.ts",
+    "src/domain/compliance.ts",
+    "src/application/ports/circuit.ts",
+    "src/application/planning/quarterlyCircuit.ts",
+    "src/http/quarterlyCircuit.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".local-build",
+    ".simulation-build",
+    "tests"
+  ]
+}

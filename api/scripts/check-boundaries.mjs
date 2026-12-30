@@ -5,6 +5,7 @@ import ts from 'typescript';
 
 const apiRoot = fileURLToPath(new URL('../', import.meta.url));
 const allowedSources = new Set([
+  'http/quarterlyCircuit.ts','domain/quarterlyCircuit.ts','application/ports/circuit.ts','application/planning/quarterlyCircuit.ts',
   'domain/autonomy.ts','application/ports/autonomy.ts','application/planning/autonomy.ts','composition/formulationAutonomy.ts','infrastructure/sql/repositories/autonomy.ts',
   'functions/health.ts', 'http/health.ts', 'infrastructure/localOnly.ts',
   'domain/types.ts', 'domain/entities.ts', 'domain/errors.ts', 'domain/planning.ts', 'domain/evidence.ts',

@@ -1,0 +1,83 @@
+{
+  "simulationOnly": true,
+  "baseline": "8650f924ae67d077e163b35761f868c530c720c9",
+  "backend": {
+    "tests": 1405,
+    "pass": 1405,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "name": "boundaries",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 426
+    },
+    {
+      "name": "contracts",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 510
+    },
+    {
+      "name": "backend",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 1384
+    },
+    {
+      "name": "circuit-contracts",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 484
+    },
+    {
+      "name": "circuit-build",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 821
+    },
+    {
+      "name": "circuit-ui-types",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 1211
+    },
+    {
+      "name": "circuit-ui-build",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 1712
+    },
+    {
+      "name": "frontend-types",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 2629
+    },
+    {
+      "name": "frontend-build",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 2223
+    },
+    {
+      "name": "regression",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 44358
+    }
+  ],
+  "circuitBrowserChecks": 78,
+  "baselineBrowserChecks": 36,
+  "baselineBrowserErrors": 0,
+  "baselineExternalRequests": 0,
+  "syntheticScreenshots": 28,
+  "actualSqlConnections": 0,
+  "actualGraphRequests": 0,
+  "realInstitutionalTransitionsEnabled": false,
+  "sqlProposalApplied": false,
+  "sqlProposalEngineRehearsed": false,
+  "formulasChanged": false,
+  "actualInstitutionalWindowExtended": false
+}

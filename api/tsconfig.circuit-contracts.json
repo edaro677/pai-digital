@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.contracts.json",
+  "compilerOptions": {
+    "rootDir": ".."
+  },
+  "include": [
+    "tests/circuit-contract-types.ts"
+  ]
+}
