@@ -1,207 +1,176 @@
--- PROPOSAL 0005 ONLY. NOT APPLIED, NOT REGISTERED IN THE EXISTING MIGRATION CHAIN.
--- This draft refuses pai_poc_dev. Ratification, SQL adapter and controlled sandbox rehearsal are prerequisites.
-SET NOCOUNT ON; SET XACT_ABORT ON;
-IF DB_NAME()=N'pai_poc_dev' OR DB_NAME() NOT LIKE N'pai[_]circuit[_]sandbox[_]%'
- OR @@TRANCOUNT<>0 OR ISNULL(IS_MEMBER('db_owner'),0)<>1
+-- PROPOSED 0005 v2. NOT APPLIED. No runtime activation or permissions.
+SET NOCOUNT ON; SET XACT_ABORT ON; SET ANSI_NULLS ON; SET QUOTED_IDENTIFIER ON;
+IF DB_NAME()=N'pai_poc_dev' OR DB_NAME() NOT LIKE N'pai[_]circuit[_]sandbox[_]%' OR CONVERT(nvarchar(128),SERVERPROPERTY('InstanceName'))=N'PAIPOC' OR @@TRANCOUNT<>0
  OR ISNULL(CONVERT(nvarchar(128),SESSION_CONTEXT(N'pai.circuit.proposal.approval')),N'')<>N'DISPOSABLE_CIRCUIT_SCHEMA_REVIEW'
- THROW 54100,'Disposable-only proposal; institutional database is prohibited.',1;
-IF OBJECT_ID(N'pai.Reports') IS NULL OR OBJECT_ID(N'pai.ReportEvidence') IS NULL OR OBJECT_ID(N'pai.PlanningFichaScopes') IS NULL OR SCHEMA_ID(N'pai_circuit') IS NOT NULL
- THROW 54101,'Reviewed 0001-0004 baseline and empty new schema required.',1;
+ THROW 54100,'Disposable-only reviewed sandbox required.',1;
+IF NOT EXISTS(SELECT 1 FROM pai_meta.SchemaMigrations WHERE MigrationId='0004_formulation_autonomy')
+ THROW 54101,'Reviewed 0001-0004 baseline required.',1;
+IF SCHEMA_ID(N'pai_circuit') IS NOT NULL
+BEGIN
+ IF (SELECT COUNT(*) FROM sys.tables WHERE schema_id=SCHEMA_ID(N'pai_circuit'))<>8 OR OBJECT_ID(N'pai_circuit.SchemaMetadata') IS NULL
+  THROW 54102,'Partial or incompatible circuit schema; preserve and recover.',1;
+ IF NOT EXISTS(SELECT 1 FROM pai_circuit.SchemaMetadata WHERE Id=1 AND SchemaVersion='0005-circuit-v2' AND DefinitionHash='66910d8656a4e69a8bef3ebd26ca54e913dee3f446476795f9deba07d4afb690')
+  THROW 54103,'Circuit definition differs.',1;
+ IF (SELECT COUNT(*) FROM sys.triggers t JOIN sys.objects o ON o.object_id=t.object_id WHERE o.schema_id=SCHEMA_ID(N'pai_circuit') AND t.is_disabled=0)<>9
+  THROW 54104,'Missing circuit immutability or scope guards.',1;
+ IF (SELECT COUNT(*) FROM sys.foreign_keys WHERE schema_id=SCHEMA_ID(N'pai_circuit') AND is_disabled=0 AND is_not_trusted=0)<>12 OR (SELECT COUNT(*) FROM sys.check_constraints WHERE schema_id=SCHEMA_ID(N'pai_circuit') AND is_disabled=0 AND is_not_trusted=0)<>26 OR (SELECT COUNT(*) FROM sys.indexes i JOIN sys.tables t ON t.object_id=i.object_id WHERE t.schema_id=SCHEMA_ID(N'pai_circuit') AND i.index_id>0 AND i.is_disabled=0)<>14
+  THROW 54105,'Circuit constraints or indexes differ.',1;
+ SELECT 'ALREADY_APPLIED' AS Status; RETURN;
+END;
 BEGIN TRY
  BEGIN TRANSACTION;
  EXEC(N'CREATE SCHEMA pai_circuit AUTHORIZATION dbo;');
- CREATE TABLE pai_circuit.PolicyVersions (
-  Id varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL PRIMARY KEY,
-  FichaId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.Fichas(Id),
-  PlanYear smallint NOT NULL CHECK(PlanYear BETWEEN 2027 AND 2036),
-  PolicyVersion int NOT NULL CHECK(PolicyVersion>0),
-  PolicyJson nvarchar(max) COLLATE Latin1_General_100_BIN2 NOT NULL CHECK(ISJSON(PolicyJson,OBJECT)=1),
-  CreatedBy varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.InstitutionalUsers(Id),
-  CreatedAt datetime2(3) NOT NULL,
-  UNIQUE(FichaId,PlanYear,PolicyVersion)
+ CREATE TABLE pai_circuit.SchemaMetadata (
+  Id tinyint NOT NULL PRIMARY KEY CHECK(Id=1),
+  SchemaVersion varchar(40) NOT NULL,
+  DefinitionHash char(64) NOT NULL,
+  InstalledAt datetime2(3) NOT NULL DEFAULT SYSUTCDATETIME()
  );
  CREATE TABLE pai_circuit.FunctionalAssignments (
   Id varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL PRIMARY KEY,
   UserId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.InstitutionalUsers(Id),
   FichaId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.Fichas(Id),
   PlanYear smallint NOT NULL CHECK(PlanYear BETWEEN 2027 AND 2036),
-  Quarter tinyint NOT NULL CHECK(Quarter BETWEEN 1 AND 4),
-  Profile varchar(32) NOT NULL CHECK(Profile IN('gestor','planeacion','lider-linea','vicerrectoria','rectoria','consulta-abierta','consulta-restringida','sistemas')),
-  Capability varchar(40) NOT NULL CHECK(Capability IN('read','edit','submit','review','observe','return','validate-item','validate','socialize','close','policy','request-exception','approve-exception','authorize-reopening','reopen')),
-  ActivityScopeJson nvarchar(max) COLLATE Latin1_General_100_BIN2 NULL CHECK(ActivityScopeJson IS NULL OR ISJSON(ActivityScopeJson,ARRAY)=1),
+  BindingJson nvarchar(max) NOT NULL CHECK(ISJSON(BindingJson)=1),
+  Enabled bit NOT NULL,
+  SequenceNumber bigint IDENTITY NOT NULL,
   ValidFrom datetime2(3) NOT NULL,
   ValidUntil datetime2(3) NOT NULL,
-  ApprovedBy varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.InstitutionalUsers(Id),
-  ApprovalReference nvarchar(256) NOT NULL,
-  CHECK(ValidFrom<ValidUntil),
-  UNIQUE(UserId,FichaId,PlanYear,Quarter,Capability)
+  CHECK(ValidFrom<ValidUntil)
+ );
+ CREATE TABLE pai_circuit.PolicyVersions (
+  FichaId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.Fichas(Id),
+  PlanYear smallint NOT NULL CHECK(PlanYear BETWEEN 2027 AND 2036),
+  PolicyVersion int NOT NULL CHECK(PolicyVersion>0),
+  PolicyJson nvarchar(max) NOT NULL CHECK(ISJSON(PolicyJson)=1),
+  PRIMARY KEY(FichaId,
+  PlanYear,
+  PolicyVersion),
+  CHECK(COALESCE(TRY_CONVERT(int,
+  JSON_VALUE(PolicyJson,
+  '$.version')),
+  -1)=PolicyVersion)
  );
  CREATE TABLE pai_circuit.Reports (
   Id varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL PRIMARY KEY,
   FichaId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.Fichas(Id),
-  PlanYear smallint NOT NULL CHECK(PlanYear BETWEEN 2027 AND 2036),
-  Quarter tinyint NOT NULL CHECK(Quarter BETWEEN 1 AND 4),
-  State nvarchar(40) NOT NULL CHECK(State IN(N'Abierto',N'Enviado',N'En revisión',N'Devuelto con observación',N'Validado',N'Socializado',N'Cierre del informe')),
-  Revision bigint NOT NULL CHECK(Revision BETWEEN 1 AND 9007199254740991),
-  CreatedBy varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.InstitutionalUsers(Id),
-  CreatedAt datetime2(3) NOT NULL,
+  PeriodKey nvarchar(128) COLLATE Latin1_General_100_BIN2 NOT NULL,
+  State nvarchar(40) NOT NULL CHECK(State IN(N'Abierto',
+  N'Enviado',
+  N'En revisión',
+  N'Devuelto con observación',
+  N'Validado',
+  N'Socializado',
+  N'Cierre del informe')),
+  Revision bigint NOT NULL CHECK(Revision>0),
+  WorkingJson nvarchar(max) NOT NULL CHECK(ISJSON(WorkingJson)=1 AND DATALENGTH(WorkingJson)<=8388608),
   RV rowversion NOT NULL,
-  UNIQUE(FichaId,PlanYear,Quarter)
+  UNIQUE(FichaId,
+  PeriodKey),
+  CHECK(PeriodKey LIKE N'20[2-3][0-9]-Q[1-4]' AND TRY_CONVERT(int,
+  LEFT(PeriodKey,
+  4)) BETWEEN 2027 AND 2036),
+  CHECK(COALESCE(JSON_VALUE(WorkingJson,
+  '$.report.id'),
+  N'')=Id AND COALESCE(JSON_VALUE(WorkingJson,
+  '$.report.fichaId'),
+  N'')=FichaId AND COALESCE(JSON_VALUE(WorkingJson,
+  '$.report.period'),
+  N'')=PeriodKey AND COALESCE(JSON_VALUE(WorkingJson,
+  '$.report.state'),
+  N'')=State AND COALESCE(TRY_CONVERT(bigint,
+  JSON_VALUE(WorkingJson,
+  '$.report.version')),
+  -1)=Revision)
  );
  CREATE TABLE pai_circuit.DeliveryVersions (
   ReportId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai_circuit.Reports(Id),
-  DeliveryNumber int NOT NULL CHECK(DeliveryNumber>0),
-  PolicyId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai_circuit.PolicyVersions(Id),
-  CatalogVersion varchar(128) NOT NULL,
-  SnapshotJson nvarchar(max) COLLATE Latin1_General_100_BIN2 NOT NULL CHECK(ISJSON(SnapshotJson,OBJECT)=1),
+  FichaId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL,
+ PlanYear smallint NOT NULL,
+ PolicyVersion int NOT NULL,
+ DeliveryNumber int NOT NULL CHECK(DeliveryNumber>0),
   Fingerprint char(64) COLLATE Latin1_General_100_BIN2 NOT NULL CHECK(Fingerprint NOT LIKE '%[^0-9a-f]%'),
+  SnapshotJson nvarchar(max) NOT NULL CHECK(ISJSON(SnapshotJson)=1 AND DATALENGTH(SnapshotJson)<=8388608),
   SubmittedBy varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.InstitutionalUsers(Id),
   SubmittedAt datetime2(3) NOT NULL,
-  PRIMARY KEY(ReportId,DeliveryNumber)
- );
- CREATE TABLE pai_circuit.DeliveryActivities (
-  ReportId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL,
-  DeliveryNumber int NOT NULL,
-  ActivityId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.Activities(Id),
-  GoalId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL,
-  SourceReportId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL,
-  SourceVersion varchar(128) NOT NULL,
-  SnapshotJson nvarchar(max) COLLATE Latin1_General_100_BIN2 NOT NULL CHECK(ISJSON(SnapshotJson,OBJECT)=1),
-  PRIMARY KEY(ReportId,DeliveryNumber,ActivityId),
-  UNIQUE(ReportId,DeliveryNumber,ActivityId,SourceReportId),
-  FOREIGN KEY(ReportId,DeliveryNumber) REFERENCES pai_circuit.DeliveryVersions(ReportId,DeliveryNumber),
-  FOREIGN KEY(SourceReportId,ActivityId) REFERENCES pai.Reports(Id,ActivityId),
-  FOREIGN KEY(ActivityId,GoalId) REFERENCES pai.ActivityGoals(ActivityId,GoalId)
- );
- CREATE TABLE pai_circuit.DeliveryEvidenceProofs (
-  ReportId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL,
-  DeliveryNumber int NOT NULL,
-  ActivityId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL,
-  SourceReportId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL,
-  EvidenceId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL,
-  StorageVersion varchar(128) NOT NULL,
-  Sha256 char(64) COLLATE Latin1_General_100_BIN2 NOT NULL CHECK(Sha256 NOT LIKE '%[^0-9a-f]%'),
-  SizeBytes bigint NOT NULL CHECK(SizeBytes>=0),
-  MediaType varchar(128) NOT NULL,
-  VerifiedAt datetime2(3) NOT NULL,
-  PRIMARY KEY(ReportId,DeliveryNumber,ActivityId,EvidenceId),
-  FOREIGN KEY(ReportId,DeliveryNumber,ActivityId,SourceReportId) REFERENCES pai_circuit.DeliveryActivities(ReportId,DeliveryNumber,ActivityId,SourceReportId),
-  FOREIGN KEY(SourceReportId,EvidenceId) REFERENCES pai.ReportEvidence(ReportId,Id)
- );
- CREATE TABLE pai_circuit.ReviewEntries (
-  Id varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL PRIMARY KEY,
-  ReportId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai_circuit.Reports(Id),
-  DeliveryNumber int NULL CHECK(DeliveryNumber IS NULL OR DeliveryNumber>0),
-  ActivityId varchar(64) COLLATE Latin1_General_100_BIN2 NULL REFERENCES pai.Activities(Id),
-  Kind varchar(32) NOT NULL CHECK(Kind IN('observation','response','resolution','item-validation','exception-request','exception-approval')),
-  RelatedEntryId varchar(64) COLLATE Latin1_General_100_BIN2 NULL,
-  PayloadJson nvarchar(max) COLLATE Latin1_General_100_BIN2 NOT NULL CHECK(ISJSON(PayloadJson,OBJECT)=1),
-  ActorId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.InstitutionalUsers(Id),
-  At datetime2(3) NOT NULL,
-  UNIQUE(Id,ReportId),
-  FOREIGN KEY(RelatedEntryId,ReportId) REFERENCES pai_circuit.ReviewEntries(Id,ReportId),
-  FOREIGN KEY(ReportId,DeliveryNumber) REFERENCES pai_circuit.DeliveryVersions(ReportId,DeliveryNumber)
- );
- CREATE TABLE pai_circuit.CorrectionAuthorizations (
-  Id varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL PRIMARY KEY,
-  ReportId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai_circuit.Reports(Id),
-  DeliveryNumber int NOT NULL,
-  Reason nvarchar(2000) NOT NULL CHECK(LEN(Reason)>0),
-  AuthorizedBy varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.InstitutionalUsers(Id),
-  FromAt datetime2(3) NOT NULL,
-  UntilAt datetime2(3) NOT NULL,
-  CHECK(FromAt<UntilAt),
-  FOREIGN KEY(ReportId,DeliveryNumber) REFERENCES pai_circuit.DeliveryVersions(ReportId,DeliveryNumber)
- );
- CREATE TABLE pai_circuit.CorrectionFields (
-  AuthorizationId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai_circuit.CorrectionAuthorizations(Id),
-  ActivityId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.Activities(Id),
-  FieldName varchar(32) NOT NULL CHECK(FieldName IN('quantity','narrative','difficulties','evidence')),
-  PRIMARY KEY(AuthorizationId,ActivityId,FieldName)
- );
- CREATE TABLE pai_circuit.WorkingChanges (
-  Id varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL PRIMARY KEY,
-  ReportId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai_circuit.Reports(Id),
-  SourceReportId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.Reports(Id),
-  AuthorizationId varchar(64) COLLATE Latin1_General_100_BIN2 NULL REFERENCES pai_circuit.CorrectionAuthorizations(Id),
-  BeforeJson nvarchar(max) COLLATE Latin1_General_100_BIN2 NULL CHECK(BeforeJson IS NULL OR ISJSON(BeforeJson,OBJECT)=1),
-  AfterJson nvarchar(max) COLLATE Latin1_General_100_BIN2 NOT NULL CHECK(ISJSON(AfterJson,OBJECT)=1),
-  ActorId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.InstitutionalUsers(Id),
-  At datetime2(3) NOT NULL
- );
- CREATE TABLE pai_circuit.Socializations (
-  ReportId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL,
-  DeliveryNumber int NOT NULL,
-  OccurredAt datetime2(3) NOT NULL,
-  RecordedAt datetime2(3) NOT NULL,
-  RecordedBy varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.InstitutionalUsers(Id),
-  Responsible nvarchar(256) NOT NULL,
-  Note nvarchar(2000) NOT NULL,
-  SupportProofJson nvarchar(max) COLLATE Latin1_General_100_BIN2 NULL CHECK(SupportProofJson IS NULL OR ISJSON(SupportProofJson,OBJECT)=1),
-  PRIMARY KEY(ReportId,DeliveryNumber),
-  FOREIGN KEY(ReportId,DeliveryNumber) REFERENCES pai_circuit.DeliveryVersions(ReportId,DeliveryNumber)
- );
- CREATE TABLE pai_circuit.ReopeningAuthorizations (
-  Id varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL PRIMARY KEY,
-  ReportId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai_circuit.Reports(Id),
-  Reference nvarchar(256) NOT NULL,
-  Reason nvarchar(2000) NOT NULL,
-  FromAt datetime2(3) NOT NULL,
-  UntilAt datetime2(3) NOT NULL,
-  AuthorizedBy varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.InstitutionalUsers(Id),
-  AuthorizedAt datetime2(3) NOT NULL,
-  ScopeJson nvarchar(max) COLLATE Latin1_General_100_BIN2 NOT NULL CHECK(ISJSON(ScopeJson,ARRAY)=1),
-  CHECK(FromAt<UntilAt)
- );
- CREATE TABLE pai_circuit.ReopeningUses (
-  AuthorizationId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL PRIMARY KEY REFERENCES pai_circuit.ReopeningAuthorizations(Id),
-  UsedBy varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.InstitutionalUsers(Id),
-  UsedAt datetime2(3) NOT NULL
+  FOREIGN KEY(FichaId,PlanYear,PolicyVersion) REFERENCES pai_circuit.PolicyVersions(FichaId,PlanYear,PolicyVersion),
+ PRIMARY KEY(ReportId,
+  DeliveryNumber),
+  CHECK(COALESCE(TRY_CONVERT(int,
+  JSON_VALUE(SnapshotJson,
+  '$.number')),
+  -1)=DeliveryNumber AND COALESCE(JSON_VALUE(SnapshotJson,
+  '$.fingerprint'),
+  '')=Fingerprint)
  );
  CREATE TABLE pai_circuit.Transitions (
   Id varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL PRIMARY KEY,
   ReportId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai_circuit.Reports(Id),
-  Operation varchar(40) NOT NULL,
-  FromState nvarchar(40) NOT NULL,
-  ToState nvarchar(40) NOT NULL,
-  BeforeRevision bigint NOT NULL,
-  AfterRevision bigint NOT NULL,
-  DeliveryNumber int NOT NULL CHECK(DeliveryNumber>=0),
+  AfterRevision bigint NOT NULL CHECK(AfterRevision>0),
   ActorId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.InstitutionalUsers(Id),
-  Profile varchar(32) NOT NULL,
   At datetime2(3) NOT NULL,
-  Note nvarchar(2000) NOT NULL,
-  CHECK(AfterRevision=BeforeRevision+1)
+  EventJson nvarchar(max) NOT NULL CHECK(ISJSON(EventJson)=1),
+  UNIQUE(ReportId,
+  AfterRevision),
+  UNIQUE(ReportId,
+  Id),
+  CHECK(COALESCE(JSON_VALUE(EventJson,
+  '$.reportId'),
+  '')=ReportId AND COALESCE(TRY_CONVERT(bigint,
+  JSON_VALUE(EventJson,
+  '$.afterVersion')),
+  -1)=AfterRevision AND COALESCE(JSON_VALUE(EventJson,
+  '$.actor'),
+  '')=ActorId)
  );
  CREATE TABLE pai_circuit.Commands (
-  ActorId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.InstitutionalUsers(Id),
-  ReportId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai_circuit.Reports(Id),
-  OperationKey varchar(128) COLLATE Latin1_General_100_BIN2 NOT NULL,
+  CommandKey nvarchar(384) COLLATE Latin1_General_100_BIN2 NOT NULL PRIMARY KEY,
+  ReportId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL,
+  EventId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL,
   Fingerprint char(64) COLLATE Latin1_General_100_BIN2 NOT NULL CHECK(Fingerprint NOT LIKE '%[^0-9a-f]%'),
-  TransitionId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai_circuit.Transitions(Id),
-  ReceiptJson nvarchar(max) COLLATE Latin1_General_100_BIN2 NOT NULL CHECK(ISJSON(ReceiptJson,OBJECT)=1),
-  PRIMARY KEY(ActorId,ReportId,OperationKey)
+  ReceiptJson nvarchar(max) NOT NULL CHECK(ISJSON(ReceiptJson)=1),
+  SequenceNumber bigint IDENTITY NOT NULL,
+  FOREIGN KEY(ReportId,
+  EventId) REFERENCES pai_circuit.Transitions(ReportId,
+  Id),
+  CHECK(COALESCE(JSON_VALUE(ReceiptJson,
+  '$.reportId'),
+  '')=ReportId AND COALESCE(JSON_VALUE(ReceiptJson,
+  '$.eventId'),
+  '')=EventId)
  );
- EXEC(N'CREATE TRIGGER pai_circuit.NoRewrite_PolicyVersions ON pai_circuit.PolicyVersions AFTER UPDATE,DELETE AS BEGIN SET NOCOUNT ON; THROW 54110,''Append-only circuit history.'',1; END;');
- EXEC(N'CREATE TRIGGER pai_circuit.NoRewrite_DeliveryVersions ON pai_circuit.DeliveryVersions AFTER UPDATE,DELETE AS BEGIN SET NOCOUNT ON; THROW 54110,''Append-only circuit history.'',1; END;');
- EXEC(N'CREATE TRIGGER pai_circuit.NoRewrite_DeliveryActivities ON pai_circuit.DeliveryActivities AFTER UPDATE,DELETE AS BEGIN SET NOCOUNT ON; THROW 54110,''Append-only circuit history.'',1; END;');
- EXEC(N'CREATE TRIGGER pai_circuit.NoRewrite_DeliveryEvidenceProofs ON pai_circuit.DeliveryEvidenceProofs AFTER UPDATE,DELETE AS BEGIN SET NOCOUNT ON; THROW 54110,''Append-only circuit history.'',1; END;');
- EXEC(N'CREATE TRIGGER pai_circuit.NoRewrite_ReviewEntries ON pai_circuit.ReviewEntries AFTER UPDATE,DELETE AS BEGIN SET NOCOUNT ON; THROW 54110,''Append-only circuit history.'',1; END;');
- EXEC(N'CREATE TRIGGER pai_circuit.NoRewrite_CorrectionAuthorizations ON pai_circuit.CorrectionAuthorizations AFTER UPDATE,DELETE AS BEGIN SET NOCOUNT ON; THROW 54110,''Append-only circuit history.'',1; END;');
- EXEC(N'CREATE TRIGGER pai_circuit.NoRewrite_CorrectionFields ON pai_circuit.CorrectionFields AFTER UPDATE,DELETE AS BEGIN SET NOCOUNT ON; THROW 54110,''Append-only circuit history.'',1; END;');
- EXEC(N'CREATE TRIGGER pai_circuit.NoRewrite_WorkingChanges ON pai_circuit.WorkingChanges AFTER UPDATE,DELETE AS BEGIN SET NOCOUNT ON; THROW 54110,''Append-only circuit history.'',1; END;');
- EXEC(N'CREATE TRIGGER pai_circuit.NoRewrite_Socializations ON pai_circuit.Socializations AFTER UPDATE,DELETE AS BEGIN SET NOCOUNT ON; THROW 54110,''Append-only circuit history.'',1; END;');
- EXEC(N'CREATE TRIGGER pai_circuit.NoRewrite_ReopeningAuthorizations ON pai_circuit.ReopeningAuthorizations AFTER UPDATE,DELETE AS BEGIN SET NOCOUNT ON; THROW 54110,''Append-only circuit history.'',1; END;');
- EXEC(N'CREATE TRIGGER pai_circuit.NoRewrite_ReopeningUses ON pai_circuit.ReopeningUses AFTER UPDATE,DELETE AS BEGIN SET NOCOUNT ON; THROW 54110,''Append-only circuit history.'',1; END;');
- EXEC(N'CREATE TRIGGER pai_circuit.NoRewrite_Transitions ON pai_circuit.Transitions AFTER UPDATE,DELETE AS BEGIN SET NOCOUNT ON; THROW 54110,''Append-only circuit history.'',1; END;');
- EXEC(N'CREATE TRIGGER pai_circuit.NoRewrite_Commands ON pai_circuit.Commands AFTER UPDATE,DELETE AS BEGIN SET NOCOUNT ON; THROW 54110,''Append-only circuit history.'',1; END;');
- EXEC(N'CREATE TRIGGER pai_circuit.DeliveryPolicyScope ON pai_circuit.DeliveryVersions AFTER INSERT AS BEGIN SET NOCOUNT ON; IF EXISTS(SELECT 1 FROM inserted i JOIN pai_circuit.Reports h ON h.Id=i.ReportId JOIN pai_circuit.PolicyVersions p ON p.Id=i.PolicyId WHERE p.FichaId<>h.FichaId OR p.PlanYear<>h.PlanYear) THROW 54111,''Policy outside report scope.'',1; END;');
- EXEC(N'CREATE TRIGGER pai_circuit.DeliveryActivityScope ON pai_circuit.DeliveryActivities AFTER INSERT AS BEGIN SET NOCOUNT ON; IF EXISTS(SELECT 1 FROM inserted i JOIN pai_circuit.Reports h ON h.Id=i.ReportId JOIN pai.Activities a ON a.Id=i.ActivityId JOIN pai.Reports r ON r.Id=i.SourceReportId WHERE a.FichaId<>h.FichaId OR r.PeriodKey<>CONCAT(h.PlanYear,''-Q'',h.Quarter)) THROW 54112,''Activity or report outside quarterly scope.'',1; END;');
- CREATE INDEX IX_CircuitInbox ON pai_circuit.Reports(FichaId,PlanYear,Quarter,State);
- CREATE INDEX IX_CircuitTransitions ON pai_circuit.Transitions(ReportId,At,AfterRevision);
+ CREATE TABLE pai_circuit.ActivationApprovals (
+  Id varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL PRIMARY KEY,
+  FichaId varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.Fichas(Id),
+  PlanYear smallint NOT NULL CHECK(PlanYear BETWEEN 2027 AND 2036),
+  ApprovedBy varchar(64) COLLATE Latin1_General_100_BIN2 NOT NULL REFERENCES pai.InstitutionalUsers(Id),
+ ApprovedAt datetime2(3) NOT NULL DEFAULT SYSUTCDATETIME(),
+ Reference nvarchar(256) NOT NULL,
+  ScopeFingerprint char(64) NOT NULL,
+  PolicyFingerprint char(64) NOT NULL,
+  ScopeJson nvarchar(max) NOT NULL CHECK(ISJSON(ScopeJson)=1),
+  Enabled bit NOT NULL,
+  ValidFrom datetime2(3) NOT NULL,
+  ValidUntil datetime2(3) NOT NULL,
+  SequenceNumber bigint IDENTITY NOT NULL,
+  CHECK(ValidFrom<ValidUntil)
+ );
+ EXEC(N'CREATE TRIGGER pai_circuit.NoRewrite_SchemaMetadata ON pai_circuit.SchemaMetadata AFTER UPDATE, DELETE AS BEGIN SET NOCOUNT ON; THROW 54110,''Append-only circuit history.'',1; END;');
+ EXEC(N'CREATE TRIGGER pai_circuit.NoRewrite_FunctionalAssignments ON pai_circuit.FunctionalAssignments AFTER UPDATE, DELETE AS BEGIN SET NOCOUNT ON; THROW 54110,''Append-only circuit history.'',1; END;');
+ EXEC(N'CREATE TRIGGER pai_circuit.NoRewrite_PolicyVersions ON pai_circuit.PolicyVersions AFTER UPDATE, DELETE AS BEGIN SET NOCOUNT ON; THROW 54110,''Append-only circuit history.'',1; END;');
+ EXEC(N'CREATE TRIGGER pai_circuit.NoRewrite_DeliveryVersions ON pai_circuit.DeliveryVersions AFTER UPDATE, DELETE AS BEGIN SET NOCOUNT ON; THROW 54110,''Append-only circuit history.'',1; END;');
+ EXEC(N'CREATE TRIGGER pai_circuit.NoRewrite_Transitions ON pai_circuit.Transitions AFTER UPDATE, DELETE AS BEGIN SET NOCOUNT ON; THROW 54110,''Append-only circuit history.'',1; END;');
+ EXEC(N'CREATE TRIGGER pai_circuit.NoRewrite_Commands ON pai_circuit.Commands AFTER UPDATE, DELETE AS BEGIN SET NOCOUNT ON; THROW 54110,''Append-only circuit history.'',1; END;');
+ EXEC(N'CREATE TRIGGER pai_circuit.NoRewrite_ActivationApprovals ON pai_circuit.ActivationApprovals AFTER UPDATE, DELETE AS BEGIN SET NOCOUNT ON; THROW 54110,''Append-only circuit history.'',1; END;');
+ EXEC(N'CREATE TRIGGER pai_circuit.ReportRevision ON pai_circuit.Reports AFTER UPDATE AS BEGIN SET NOCOUNT ON; IF EXISTS(SELECT 1 FROM inserted i JOIN deleted d ON i.Id=d.Id WHERE i.FichaId<>d.FichaId OR i.PeriodKey<>d.PeriodKey OR i.Revision<>d.Revision+1) THROW 54111,''Invalid aggregate revision or identity.'',1; END;');
+ EXEC(N'CREATE TRIGGER pai_circuit.DeliveryScope ON pai_circuit.DeliveryVersions AFTER INSERT AS BEGIN SET NOCOUNT ON; IF EXISTS(SELECT 1 FROM inserted i JOIN pai_circuit.Reports h ON h.Id=i.ReportId WHERE i.FichaId<>h.FichaId OR i.PlanYear<>TRY_CONVERT(smallint,LEFT(h.PeriodKey,4)) OR i.PolicyVersion<>ISNULL(TRY_CONVERT(int,JSON_VALUE(i.SnapshotJson,''$.policy.version'')),-1) OR COALESCE(JSON_VALUE(i.SnapshotJson,''$.source.fichaId''),'''')<>h.FichaId OR COALESCE(JSON_VALUE(i.SnapshotJson,''$.source.period''),'''')<>h.PeriodKey) THROW 54112,''Delivery outside scope.'',1; IF EXISTS(SELECT 1 FROM inserted i JOIN pai_circuit.Reports h ON h.Id=i.ReportId CROSS APPLY OPENJSON(i.SnapshotJson,''$.source.advances'') WITH(reportId varchar(64),activityId varchar(64)) v LEFT JOIN pai.Reports r ON r.Id=v.reportId AND r.ActivityId=v.activityId AND r.PeriodKey=h.PeriodKey LEFT JOIN pai.Activities a ON a.Id=r.ActivityId AND a.FichaId=h.FichaId WHERE r.Id IS NULL OR a.Id IS NULL) THROW 54113,''Historical source relation missing.'',1; END;');
+ CREATE INDEX IX_CircuitInbox ON pai_circuit.Reports(FichaId,PeriodKey,State) INCLUDE(Revision);
+ CREATE INDEX IX_CircuitCommands_Report ON pai_circuit.Commands(ReportId,SequenceNumber) INCLUDE(Fingerprint,EventId);
+ CREATE INDEX IX_CircuitApproval ON pai_circuit.ActivationApprovals(FichaId,PlanYear,SequenceNumber DESC);
+ INSERT pai_circuit.SchemaMetadata(Id,SchemaVersion,DefinitionHash) VALUES(1,'0005-circuit-v2','66910d8656a4e69a8bef3ebd26ca54e913dee3f446476795f9deba07d4afb690');
  COMMIT;
 END TRY
 BEGIN CATCH
  IF XACT_STATE()<>0 ROLLBACK; THROW;
 END CATCH;
--- No GRANT, no old-table changes, no SchemaMigrations registration.
+-- No old-table changes, permissions, history registration or activation rows.

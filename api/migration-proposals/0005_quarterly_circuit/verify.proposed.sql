@@ -1,0 +1,6 @@
+SET NOCOUNT ON;
+IF DB_NAME()=N'pai_poc_dev' OR DB_NAME() NOT LIKE N'pai[_]circuit[_]sandbox[_]%' THROW 54202,'Sandbox only.',1;
+IF NOT EXISTS(SELECT 1 FROM pai_circuit.SchemaMetadata WHERE Id=1 AND SchemaVersion='0005-circuit-v2' AND DefinitionHash='66910d8656a4e69a8bef3ebd26ca54e913dee3f446476795f9deba07d4afb690') THROW 54203,'Definition mismatch.',1;
+IF (SELECT COUNT(*) FROM sys.tables WHERE schema_id=SCHEMA_ID(N'pai_circuit'))<>8 OR (SELECT COUNT(*) FROM sys.foreign_keys WHERE schema_id=SCHEMA_ID(N'pai_circuit') AND is_disabled=0 AND is_not_trusted=0)<>12 OR (SELECT COUNT(*) FROM sys.check_constraints WHERE schema_id=SCHEMA_ID(N'pai_circuit') AND is_disabled=0 AND is_not_trusted=0)<>26 OR (SELECT COUNT(*) FROM sys.triggers t JOIN sys.objects o ON o.object_id=t.object_id WHERE o.schema_id=SCHEMA_ID(N'pai_circuit') AND t.is_disabled=0)<>9 OR (SELECT COUNT(*) FROM sys.indexes i JOIN sys.tables t ON t.object_id=i.object_id WHERE t.schema_id=SCHEMA_ID(N'pai_circuit') AND i.index_id>0 AND i.is_disabled=0)<>14 THROW 54204,'Catalog integrity mismatch.',1;
+SELECT SchemaVersion,DefinitionHash,CAST(0 AS int) AS Writes FROM pai_circuit.SchemaMetadata;
+SELECT name AS ObjectName FROM sys.tables WHERE schema_id=SCHEMA_ID(N'pai_circuit') ORDER BY name;

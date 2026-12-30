@@ -7,6 +7,7 @@ import type {FormulationRepository} from './formulation.js';
 
 /** Repositorios ligados al mismo contexto; no retenerlos después del callback. */
 export interface TransactionContext {
+  readonly circuitWriteGuard?:import('./circuitEnterprise.js').CircuitLegacyWriteGuard;
   readonly autonomy?:import('./autonomy.js').AutonomyRepository;
   readonly formulation?:FormulationRepository;
   readonly users: UserRepository;

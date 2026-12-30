@@ -1,0 +1,115 @@
+{
+  "proposalOnly": true,
+  "executed": false,
+  "existingPermissionsConsulted": false,
+  "requiredNewSchema": [
+    {
+      "table": "SchemaMetadata",
+      "permission": "SELECT",
+      "column": null,
+      "reason": "Lectura de esquema, ámbito, estado e historia"
+    },
+    {
+      "table": "FunctionalAssignments",
+      "permission": "SELECT",
+      "column": null,
+      "reason": "Lectura de esquema, ámbito, estado e historia"
+    },
+    {
+      "table": "PolicyVersions",
+      "permission": "SELECT",
+      "column": null,
+      "reason": "Lectura de esquema, ámbito, estado e historia"
+    },
+    {
+      "table": "Reports",
+      "permission": "SELECT",
+      "column": null,
+      "reason": "Lectura de esquema, ámbito, estado e historia"
+    },
+    {
+      "table": "DeliveryVersions",
+      "permission": "SELECT",
+      "column": null,
+      "reason": "Lectura de esquema, ámbito, estado e historia"
+    },
+    {
+      "table": "Transitions",
+      "permission": "SELECT",
+      "column": null,
+      "reason": "Lectura de esquema, ámbito, estado e historia"
+    },
+    {
+      "table": "Commands",
+      "permission": "SELECT",
+      "column": null,
+      "reason": "Lectura de esquema, ámbito, estado e historia"
+    },
+    {
+      "table": "ActivationApprovals",
+      "permission": "SELECT",
+      "column": null,
+      "reason": "Lectura de esquema, ámbito, estado e historia"
+    },
+    {
+      "table": "Reports",
+      "permission": "INSERT",
+      "column": null,
+      "reason": "Nueva cabecera o historia atómica; sin reescribir entregas"
+    },
+    {
+      "table": "PolicyVersions",
+      "permission": "INSERT",
+      "column": null,
+      "reason": "Nueva cabecera o historia atómica; sin reescribir entregas"
+    },
+    {
+      "table": "DeliveryVersions",
+      "permission": "INSERT",
+      "column": null,
+      "reason": "Nueva cabecera o historia atómica; sin reescribir entregas"
+    },
+    {
+      "table": "Transitions",
+      "permission": "INSERT",
+      "column": null,
+      "reason": "Nueva cabecera o historia atómica; sin reescribir entregas"
+    },
+    {
+      "table": "Commands",
+      "permission": "INSERT",
+      "column": null,
+      "reason": "Nueva cabecera o historia atómica; sin reescribir entregas"
+    },
+    {
+      "table": "Reports",
+      "permission": "UPDATE",
+      "column": "State",
+      "reason": "Cambio optimista del agregado"
+    },
+    {
+      "table": "Reports",
+      "permission": "UPDATE",
+      "column": "Revision",
+      "reason": "Cambio optimista del agregado"
+    },
+    {
+      "table": "Reports",
+      "permission": "UPDATE",
+      "column": "WorkingJson",
+      "reason": "Cambio optimista del agregado"
+    }
+  ],
+  "legacyReused": [
+    "SELECT usuarios/asignaciones/fichas/actividades/catálogo/avances/evidencias/recibos",
+    "INSERT/UPDATE de avances y detalles y INSERT de declaraciones/recibos según permisos históricos aprobados"
+  ],
+  "forbidden": [
+    "DDL",
+    "DELETE",
+    "CONTROL",
+    "db_owner",
+    "db_securityadmin",
+    "Graph/Entra adicionales"
+  ]
+}

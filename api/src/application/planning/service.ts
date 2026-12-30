@@ -15,6 +15,7 @@ import {canonicalQuarter,requireReportWindow,text,validateCatalog,weightFindings
 import type {CatalogInput,PlanningActor,PlanningDuty,PlanningEvent,PlanningResult,ReviewAction} from '../../domain/formulation.js';
 
 export async function assertPlannedWrite(context:TransactionContext,activityId:Parameters<typeof requireReportWindow>[1],period:string,at:Parameters<typeof requireReportWindow>[3],reportId?:ReportId,window?:ReportWindowPolicy){
+  await context.circuitWriteGuard?.assertActivity(activityId,period);
   if(!context.formulation)return;
   const plan=await context.formulation.forActivity(activityId,period);if(!plan)return;
   if(window?.permits(plan,activityId,period,at)!==true)requireReportWindow(plan,activityId,period,at);if(weightFindings(plan).length)throw new IncompatibleStateError();

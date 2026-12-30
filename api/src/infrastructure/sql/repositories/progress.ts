@@ -135,3 +135,5 @@ export class SqlProgressRepository implements ProgressRepository {
     }
   }
 }
+
+export {decode as decodeSqlEvidence};

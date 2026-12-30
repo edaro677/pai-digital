@@ -37,6 +37,7 @@ export class ReportDocumentAccess implements DocumentAccess {
     if(!links?.some(link=>link.activityId===activity.id&&link.goalId===goalId))throw new AccessDeniedError();
    }
    if(capability==='poc:edit-report'){
+    await context.circuitWriteGuard?.assertActivity(report.activityId,report.period);
     if(report.state!=='poc-draft'||!context.progress||await context.progress.findSubmission(report.id))throw new IncompatibleStateError();
     await assertPlannedWrite(context,activity.id,report.period,this.clock.now(),report.id,this.reportWindow);
    }

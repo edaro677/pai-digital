@@ -5,6 +5,18 @@ import ts from 'typescript';
 
 const apiRoot = fileURLToPath(new URL('../', import.meta.url));
 const allowedSources = new Set([
+ 'infrastructure/circuit/sqlOutcome.ts',
+ 'infrastructure/circuit/documentRegistry.ts',
+  'infrastructure/circuit/inbox.ts',
+  "application/ports/circuitEnterprise.ts",
+  "application/planning/circuitActivation.ts",
+  "composition/institutionalCircuit.ts",
+  "infrastructure/circuit/authority.ts",
+  "infrastructure/circuit/documents.ts",
+  "infrastructure/circuit/legacyGuard.ts",
+  "infrastructure/circuit/schema.ts",
+  "infrastructure/circuit/source.ts",
+  "infrastructure/circuit/sqlUnitOfWork.ts",
   'http/quarterlyCircuit.ts','domain/quarterlyCircuit.ts','application/ports/circuit.ts','application/planning/quarterlyCircuit.ts',
   'domain/autonomy.ts','application/ports/autonomy.ts','application/planning/autonomy.ts','composition/formulationAutonomy.ts','infrastructure/sql/repositories/autonomy.ts',
   'functions/health.ts', 'http/health.ts', 'infrastructure/localOnly.ts',
@@ -93,7 +105,7 @@ export async function checkBoundaries(root = apiRoot) {
             const readTrialComposition = relative === 'composition/localReadTrial.ts';
             const draftTrialComposition = relative === 'composition/localDraftTrial.ts';
             const trialComposition = relative === 'composition/localDurableTrial.ts' || readTrialComposition || draftTrialComposition;
-            const composition = relative === 'composition/queries.ts' || relative==='composition/planning.ts' || relative==='composition/institutionalPilot.ts' || relative==='composition/formulationAutonomy.ts' || trialComposition;
+            const composition = relative === 'composition/institutionalCircuit.ts' || relative === 'composition/queries.ts' || relative==='composition/planning.ts' || relative==='composition/institutionalPilot.ts' || relative==='composition/formulationAutonomy.ts' || trialComposition;
             if (trialComposition && name === '@azure/functions'
               && (!ts.isImportDeclaration(node) || !node.importClause?.isTypeOnly)) {
               throw new Error('El ensayo local solo puede importar tipos HTTP, no registrar funciones.');
@@ -107,7 +119,8 @@ export async function checkBoundaries(root = apiRoot) {
                   && !(relative === 'infrastructure/documents/graphStore.ts' && name === 'node:crypto')
                   && !(relative === 'composition/sql.ts' && name === 'node:module')
                   && !(relative === 'composition/localDurableTrial.ts' && ['node:child_process', 'node:url'].includes(name))
-                  && !(relative === 'infrastructure/sql/session.ts' && name === 'node:async_hooks')) {
+                  && !(relative === 'infrastructure/sql/session.ts' && name === 'node:async_hooks')
+                  && !(['infrastructure/circuit/sqlUnitOfWork.ts','infrastructure/circuit/source.ts'].includes(relative) && name === 'node:crypto')) {
                 throw new Error(`Módulo Node fuera del alcance: ${name}`);
               }
             } else if (name === 'jose') {
@@ -129,11 +142,11 @@ export async function checkBoundaries(root = apiRoot) {
               }
               const sqlFactoryImport = relative === 'composition/sql.ts'
                 && ['infrastructure/sql/odbc.ts', 'infrastructure/sql/session.ts', 'infrastructure/sql/unitOfWork.ts'].includes(target);
-              if (target.startsWith('infrastructure/sql/') && !sql && !sqlFactoryImport) {
+              if (target.startsWith('infrastructure/sql/') && !sql && !sqlFactoryImport && !relative.startsWith('infrastructure/circuit/') && relative!=='composition/institutionalCircuit.ts') {
                 throw new Error('La infraestructura SQL L8-C1 no puede activarse desde HTTP, composicion u otros adaptadores.');
               }
               if (sql && !target.startsWith('domain/') && !target.startsWith('application/ports/')
-                  && !target.startsWith('infrastructure/sql/')) {
+                  && !target.startsWith('infrastructure/sql/') && !(relative==='infrastructure/sql/unitOfWork.ts'&&target==='infrastructure/circuit/legacyGuard.ts')) {
                 throw new Error('La infraestructura SQL L8-C1 debe permanecer aislada.');
               }
               if ((relative.startsWith('domain/') && !target.startsWith('domain/'))

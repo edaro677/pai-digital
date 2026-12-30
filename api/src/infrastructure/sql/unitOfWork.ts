@@ -1,3 +1,4 @@
+import {SqlCircuitLegacyGuard} from '../circuit/legacyGuard.js';
 import type { TransactionContext, UnitOfWork } from '../../application/ports/unitOfWork.js';
 import { IncompatibleStateError } from '../../domain/errors.js';
 import { SqlInfrastructureError, sanitizeWorkError } from './errors.js';
@@ -58,7 +59,7 @@ class RepositoryScope {
   }
 }
 
-function context(session: SqlSession, scope: RepositoryScope, enableProgress: boolean, writesAllowed=true, enableFormulation=false,enableAutonomy=false): TransactionContext {
+function context(session: SqlSession, scope: RepositoryScope, enableProgress: boolean, writesAllowed=true, enableFormulation=false,enableAutonomy=false,circuitProtected=false): TransactionContext {
   const write=<T>(operation:()=>Promise<T>)=>scope.invoke(async()=>{
     if(!writesAllowed)throw new SqlInfrastructureError('SQL_PROGRESS_ACCESS_DENIED');
     return operation();
@@ -69,6 +70,8 @@ function context(session: SqlSession, scope: RepositoryScope, enableProgress: bo
   const idempotency = new SqlIdempotencyRepository(session, enableProgress);
   const progress = new SqlProgressRepository(session);
   const formulation=new SqlFormulationRepository(session);
+  const guard=circuitProtected?new SqlCircuitLegacyGuard(session):undefined;
+  const guardReport=async(id:Parameters<typeof reports.findById>[0])=>{if(!guard)return;const r=await reports.findById(id);if(!r)throw new IncompatibleStateError();await guard.assertActivity(r.activityId,r.period);};
   // Only the port methods escape. No session, raw repository or lifecycle controls.
   return Object.freeze({
     ...(enableAutonomy?{autonomy:(()=>{const repo=new SqlAutonomyRepository(session);return Object.freeze({
@@ -78,14 +81,14 @@ function context(session: SqlSession, scope: RepositoryScope, enableProgress: bo
     } satisfies NonNullable<TransactionContext['autonomy']>);})()}:{}),
     ...(enableFormulation?{formulation:Object.freeze({
       getPortfolio:(year,id)=>scope.invoke(()=>{if(id&&!enableAutonomy)throw new SqlInfrastructureError('SQL_PROGRESS_ACCESS_DENIED');return formulation.getPortfolio(year,id);}),
-      savePortfolio:(value,expected,id)=>write(()=>{if(id&&!enableAutonomy)throw new SqlInfrastructureError('SQL_PROGRESS_ACCESS_DENIED');return formulation.savePortfolio(value,expected,id);}),
+      savePortfolio:(value,expected,id)=>write(async()=>{if(guard){if(!id)throw new IncompatibleStateError();await guard.assertFicha(id,value.year);}if(id&&!enableAutonomy)throw new SqlInfrastructureError('SQL_PROGRESS_ACCESS_DENIED');return formulation.savePortfolio(value,expected,id);}),
       getReportDetail:id=>scope.invoke(()=>formulation.getReportDetail(id)),
-      saveReportDetail:(value,expected)=>write(()=>formulation.saveReportDetail(value,expected)),
+      saveReportDetail:(value,expected)=>write(async()=>{await guardReport(value.reportId);return formulation.saveReportDetail(value,expected);}),
       getCatalog:(id,year)=>scope.invoke(()=>formulation.getCatalog(id,year)),
       forActivity:(id,period)=>scope.invoke(()=>formulation.forActivity(id,period)),
-      saveCatalog:(value,expected)=>write(()=>formulation.saveCatalog(value,expected)),
+      saveCatalog:(value,expected)=>write(async()=>{await guard?.assertFicha(value.fichaId,value.year);return formulation.saveCatalog(value,expected);}),
       getReview:id=>scope.invoke(()=>formulation.getReview(id)),
-      saveReview:(value,expected)=>write(()=>formulation.saveReview(value,expected)),
+      saveReview:(value,expected)=>write(async()=>{await guardReport(value.reportId);return formulation.saveReview(value,expected);}),
       findCommand:scopeKey=>scope.invoke(()=>formulation.findCommand(scopeKey)),
       listAssignmentProposals:id=>scope.invoke(()=>formulation.listAssignmentProposals(id)),
       completeCommand:(scopeKey,fingerprint,result)=>write(()=>formulation.completeCommand(scopeKey,fingerprint,result)),
@@ -94,8 +97,8 @@ function context(session: SqlSession, scope: RepositoryScope, enableProgress: bo
       listGoals: (id) => scope.invoke(() => progress.listGoals(id)),
       listEvidence: (id) => scope.invoke(() => progress.listEvidence(id)),
       findSubmission: (id) => scope.invoke(() => progress.findSubmission(id)),
-      addEvidence: (report, evidence) => write(() => progress.addEvidence(report, evidence)),
-      submit: (submission) => write(() => progress.submit(submission)),
+      addEvidence: (report, evidence) => write(async() => {await guardReport(report.id);return progress.addEvidence(report, evidence);}),
+      submit: (submission) => write(async() => {await guardReport(submission.report.id);return progress.submit(submission);}),
     } satisfies NonNullable<TransactionContext['progress']>) } : {}),
     users: Object.freeze({
       findById: (id) => scope.invoke(() => users.findById(id)),
@@ -113,16 +116,16 @@ function context(session: SqlSession, scope: RepositoryScope, enableProgress: bo
       findByIds: (ids) => scope.invoke(() => fichas.findByIds(ids)),
     } satisfies TransactionContext['fichas']),
     activities: Object.freeze({
-      create:(input)=>write(()=>activities.create(input)),
-      update:(id,expected,description)=>write(()=>activities.update(id,expected,description)),
+      create:(input)=>write(async()=>{await guard?.assertFicha(input.fichaId);return activities.create(input);}),
+      update:(id,expected,description)=>write(async()=>{await guard?.assertActivity(id);return activities.update(id,expected,description);}),
       findById: (id) => scope.invoke(() => activities.findById(id)),
       listByFicha: (id) => scope.invoke(() => activities.listByFicha(id)),
     } satisfies TransactionContext['activities']),
     reports: Object.freeze({
       findById: (id) => scope.invoke(() => reports.findById(id)),
       findByActivityAndPeriod: (id, period) => scope.invoke(() => reports.findByActivityAndPeriod(id, period)),
-      create: (input) => write(() => reports.create(input)),
-      update: (id, expected, changes) => write(() => reports.update(id, expected, changes)),
+      create: (input) => write(async() => {await guard?.assertActivity(input.activityId,input.period);return reports.create(input);}),
+      update: (id, expected, changes) => write(async() => {await guardReport(id);return reports.update(id, expected, changes);}),
     } satisfies TransactionContext['reports']),
     audit: Object.freeze({
       listByReport: (id) => scope.invoke(() => audit.listByReport(id)),
@@ -144,12 +147,13 @@ export class SqlUnitOfWork implements UnitOfWork {
   private readonly verifyProgressPermissions: boolean;
   private readonly enableFormulation:boolean;
   private readonly enableAutonomy:boolean;
-  constructor(private readonly runner: SqlSessionRunner, options: Readonly<{ progress?: boolean|'when-compatible'; verifyProgressPermissions?: boolean; formulation?:boolean; autonomy?:boolean }> = {}) {
+  private readonly circuitProtected:boolean;
+  constructor(private readonly runner: SqlSessionRunner, options: Readonly<{ progress?: boolean|'when-compatible'; verifyProgressPermissions?: boolean; formulation?:boolean; autonomy?:boolean; circuitProtected?:boolean }> = {}) {
     // Trusted composition only; compatibility is evaluated afresh in every transaction.
     this.enableProgress = options.progress === true;
     this.conditionalProgress = options.progress === 'when-compatible';
     this.verifyProgressPermissions = options.verifyProgressPermissions === true;
-    this.enableFormulation=options.formulation===true;this.enableAutonomy=options.autonomy===true;
+    this.circuitProtected=options.circuitProtected===true;this.enableFormulation=options.formulation===true;this.enableAutonomy=options.autonomy===true;
   }
 
   runAtomic<Result>(work: (context: TransactionContext) => Promise<Result>): Promise<Result> {
@@ -173,7 +177,7 @@ export class SqlUnitOfWork implements UnitOfWork {
           await requireFormulationPermissions(session);await requireFormulationSchema(session);
         }
         if(this.enableAutonomy){if(!this.enableFormulation)throw new SqlInfrastructureError('SQL_SCHEMA_INCOMPATIBLE');await requireAutonomyCompatibility(session);}
-        result = await work(context(session, scope, progressEnabled,!this.conditionalProgress||progressEnabled,this.enableFormulation,this.enableAutonomy));
+        result = await work(context(session, scope, progressEnabled,!this.conditionalProgress||progressEnabled,this.enableFormulation,this.enableAutonomy,this.circuitProtected));
       }
       catch (error) { primary = sanitizeWorkError(error); }
       finally {
@@ -185,3 +189,6 @@ export class SqlUnitOfWork implements UnitOfWork {
     });
   }
 }
+
+/** Reuses the exact legacy repositories in an existing circuit transaction. Lifecycle remains with the caller. */
+export function createCircuitSqlContext(session:SqlSession,protectLegacy=false){const scope=new RepositoryScope();return{context:context(session,scope,true,true,true,true,protectLegacy),finish:()=>scope.finish()};}

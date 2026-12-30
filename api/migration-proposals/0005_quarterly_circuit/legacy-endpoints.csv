@@ -1,0 +1,15 @@
+Method,Route,ExistingConsumer,Exposure,ProtectionPoint,FutureEnrolledBehavior,CurrentDisabledBehavior
+POST,/api/poc/actividades/:id/reportes,ReportService.create,Existing institutional route,assertPlannedWrite and context.reports.create,Use aggregate endpoint,Unchanged
+PATCH,/api/poc/reportes/:id,ReportService.update,Existing institutional route,assertPlannedWrite and context.reports.update,Use authorized aggregate correction,Unchanged
+POST,/api/poc/reportes/:id/evidencias,ReportProgressService.associate,Functions registration; institutional composition currently blocks untrusted declarations,load(write) and progress.addEvidence,Use aggregate association,Unchanged
+POST,/api/poc/reportes/:id/enviar,ReportProgressService.submit,Functions registration; institutional composition blocks submission,load(write) and progress.submit,Old single-report submission denied,Remains blocked
+POST,/api/poc/reportes/:id/documentos,ReportDocumentUpload.upload,Existing institutional route,ReportDocumentAccess.requireScope before journal or Graph,Denied before upload; controlled bridge required,Unchanged
+POST,/api/poc/reportes/:id/documentos/recuperar,ReportDocumentUpload.recoverUploaded,Existing institutional route,ReportDocumentAccess.requireScope before preparation,Denied without repeating upload,Unchanged
+POST,/api/poc/planning/catalog/:ficha,PlanningService.saveCatalog or FormulationAutonomyService.saveCatalog,Existing institutional route,formulation.saveCatalog guard,Year-wide source protected,Unchanged
+POST,/api/poc/planning/activity/:ficha,PlanningService.saveActivity,Existing autonomy route,activities.create or update guard,Source protected,Unchanged
+POST,/api/poc/planning/assignments/:ficha,PlanningService.proposeAssignment,Existing proposal route,formulation.saveCatalog guard,Proposal cannot bypass protected source,Unchanged
+POST,/api/poc/autonomy/fichas/:ficha/assignments,FormulationAutonomyService.approveManager,Existing autonomy route,formulation.saveCatalog before assignment commit,Enrolled source mutation denied; authority separately revalidates matrix,Unchanged
+POST,/api/poc/planning/action/:report,PlanningService.act,Generic controller only; not published by institutional host,formulation.saveReview and report guard,Cannot bypass aggregate workflow,Institutional transitions blocked
+NONE,No institutional HTTP route published,PortfolioService.save and PlanningService.syntheticReview,Internal or synthetic-only services,formulation.savePortfolio and saveReview guards,Protected or denied without explicit ficha,No additional route enabled
+GET,/api/poc/fichas/:id/reportes,ReadFichaQueries,Existing institutional route,Existing Entra and ficha authorization,Read only; no widening,Unchanged
+GET,/api/poc/reportes/:id/evidencias,ReadFichaQueries,Existing institutional route,Existing Entra and ficha authorization,Read only; immutable version verification separate,Unchanged

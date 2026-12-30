@@ -72,3 +72,5 @@ export class SqlReportRepository implements ReportRepository {
     return result ?? conflict();
   }
 }
+
+export {decode as decodeSqlReport};

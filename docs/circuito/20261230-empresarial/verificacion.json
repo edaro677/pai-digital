@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-30",
+  "baselineCommit": "5695f119c291c83b53dd551cb1424ffaeacbd8e6",
+  "tests": 1475,
+  "passed": 1475,
+  "failed": 0,
+  "newFocusedTests": 70,
+  "checks": [
+    {
+      "name": "boundaries",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 405
+    },
+    {
+      "name": "contracts",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 519
+    },
+    {
+      "name": "backend",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 1559
+    },
+    {
+      "name": "circuit-contracts",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 465
+    },
+    {
+      "name": "circuit-build",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 842
+    },
+    {
+      "name": "circuit-ui-types",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 953
+    },
+    {
+      "name": "circuit-ui-build",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 1573
+    },
+    {
+      "name": "frontend-types",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 2630
+    },
+    {
+      "name": "frontend-build",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 2025
+    },
+    {
+      "name": "regression",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 47610
+    }
+  ],
+  "browser": {
+    "checks": [
+      "Panel institucional sin selector sintético",
+      "Componente integrado sin main anidado ni título principal duplicado",
+      "Perfil procede del servidor",
+      "Envío confirmado por composición con JWT",
+      "Planeación confirmada por servidor",
+      "Corrección mantiene cantidad bloqueada",
+      "Siete estados completados usando el adaptador SQL con doble",
+      "Historial muestra responsable de socialización",
+      "Entregas históricas conservadas",
+      "Sin desbordamiento 320",
+      "Sin desbordamiento 390",
+      "Sin desbordamiento 768",
+      "Líder no recibe segunda actividad",
+      "Sin botones de devolución o cierre del líder",
+      "Sin excepciones ni destinos externos"
+    ],
+    "screens": [
+      "enterprise-01-resumen-integrado",
+      "enterprise-02-devolucion-limitada",
+      "enterprise-03-cierre-integrado",
+      "enterprise-07-historial",
+      "enterprise-04-comparacion",
+      "enterprise-05-movil",
+      "enterprise-06-alcance-lider"
+    ],
+    "errors": [],
+    "blocked": [],
+    "actualSql": false,
+    "actualMicrosoft": false,
+    "actualGraph": false
+  },
+  "mobileCapture": {
+    "width": 390,
+    "overflow": false
+  },
+  "engineSqlTested": false,
+  "actualMicrosoft": false,
+  "actualGraph": false,
+  "institutionalActivation": false,
+  "institutionalServicesRestarted": false,
+  "realDataWrites": 0,
+  "sqlPermissionsGranted": 0
+}

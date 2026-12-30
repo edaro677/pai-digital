@@ -43,6 +43,7 @@ export class ReportProgressService {
     const activity=await context.activities.findById(report.activityId);
     if(!activity || activity.id!==report.activityId) throw new AccessDeniedError();
     const access=await this.authorization.requireAllowed(context,identity,activity.fichaId,write?'poc:edit-report':'poc:read');
+    if(write)await context.circuitWriteGuard?.assertActivity(report.activityId,report.period);
     return {report,progress,access};
   }
   private async plan(report: Report, actor: Report['updatedBy']): Promise<SubmissionPlan> {

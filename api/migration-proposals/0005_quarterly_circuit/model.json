@@ -1,25 +1,31 @@
 {
   "proposalOnly": true,
   "applied": false,
+  "engineRehearsed": false,
+  "version": "0005-circuit-v2",
+  "definitionHash": "66910d8656a4e69a8bef3ebd26ca54e913dee3f446476795f9deba07d4afb690",
   "targetForbidden": "pai_poc_dev",
   "schema": "pai_circuit",
   "tables": [
-    "PolicyVersions",
+    "SchemaMetadata",
     "FunctionalAssignments",
+    "PolicyVersions",
     "Reports",
     "DeliveryVersions",
-    "DeliveryActivities",
-    "DeliveryEvidenceProofs",
-    "ReviewEntries",
-    "CorrectionAuthorizations",
-    "CorrectionFields",
-    "WorkingChanges",
-    "Socializations",
-    "ReopeningAuthorizations",
-    "ReopeningUses",
     "Transitions",
-    "Commands"
+    "Commands",
+    "ActivationApprovals"
   ],
+  "immutable": [
+    "SchemaMetadata",
+    "FunctionalAssignments",
+    "PolicyVersions",
+    "DeliveryVersions",
+    "Transitions",
+    "Commands",
+    "ActivationApprovals"
+  ],
+  "supersedesProposalTables": 15,
   "baselineReused": [
     "pai.InstitutionalUsers",
     "pai.Fichas",
@@ -28,19 +34,11 @@
     "pai.ReportEvidence",
     "pai.PlanningCatalogs"
   ],
-  "immutable": [
-    "PolicyVersions",
-    "DeliveryVersions",
-    "DeliveryActivities",
-    "DeliveryEvidenceProofs",
-    "ReviewEntries",
-    "CorrectionAuthorizations",
-    "CorrectionFields",
-    "WorkingChanges",
-    "Socializations",
-    "ReopeningAuthorizations",
-    "ReopeningUses",
-    "Transitions",
-    "Commands"
-  ]
+  "catalogExpected": {
+    "tables": 8,
+    "foreignKeys": 12,
+    "checks": 26,
+    "triggers": 9,
+    "indexes": 14
+  }
 }

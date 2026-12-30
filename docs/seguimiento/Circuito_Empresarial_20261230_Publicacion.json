@@ -1,0 +1,387 @@
+{
+  "version": 1,
+  "baselineCommit": "5695f119c291c83b53dd551cb1424ffaeacbd8e6",
+  "branch": "feature/arquitectura-persistencia-pai",
+  "isolatedValidation": {
+    "tests": 1475,
+    "passed": 1475,
+    "browserChecks": 15,
+    "actualSql": false,
+    "actualGraph": false,
+    "institutionalActivation": false
+  },
+  "excluded": [
+    ".env*",
+    "node_modules",
+    ".local-build",
+    ".test-tmp",
+    "validation-artifacts",
+    "visual-artifacts",
+    "private profiles",
+    "Word documents",
+    "tokens",
+    "credentials"
+  ],
+  "files": [
+    {
+      "path": "api/Circuito_Empresarial_Activacion_y_Reversion.md",
+      "before": null,
+      "after": "8b4d0c9df0cdf6daeda69692eaf2fd779889cae538e82dee9757da8047aa093b"
+    },
+    {
+      "path": "api/Circuito_Empresarial_Integracion_20261230.md",
+      "before": null,
+      "after": "6b0ebec57640bffa1f4da0d45d059cbf10c3f6f68d0ab2b9975ffd30ce0977b0"
+    },
+    {
+      "path": "api/migration-proposals/0005_quarterly_circuit/Permisos_Propuestos.md",
+      "before": null,
+      "after": "9bb3bac8c0ed59731eb828204d66b068a3f8aaf33375a665b6fdcceb96e53821"
+    },
+    {
+      "path": "api/migration-proposals/0005_quarterly_circuit/README.md",
+      "before": "baafb303d23750571145b8741e61aac6070e6023dd14f95400d91fab2eca4e7f",
+      "after": "a4b7ed200442c0b749619ede7f4dbe7384db310656be951478e533e773eb5870"
+    },
+    {
+      "path": "api/migration-proposals/0005_quarterly_circuit/backup-rehearsal.proposed.sql",
+      "before": null,
+      "after": "86421bcc6bc447f211f47f779e50d5c9eeec22543f47aa53617990d1335119d2"
+    },
+    {
+      "path": "api/migration-proposals/0005_quarterly_circuit/grant-missing.proposed.sql",
+      "before": null,
+      "after": "7fd42f312f72c621ea0e24b84a47c7f10b18952a55b013c923282f8c875c2680"
+    },
+    {
+      "path": "api/migration-proposals/0005_quarterly_circuit/legacy-endpoints.csv",
+      "before": null,
+      "after": "5427f4811557964edf2dcb918b2f198867c58f3af1aaa814a9493edf23c28897"
+    },
+    {
+      "path": "api/migration-proposals/0005_quarterly_circuit/model.json",
+      "before": "b24f12e31e60e3a35cd9f2692c9c4d2d3d396def36d03c9628f4ecabba84caac",
+      "after": "c4deb874e25e0f862d59e46663ba8cf012e4754332295b207628cbbd5a5b438b"
+    },
+    {
+      "path": "api/migration-proposals/0005_quarterly_circuit/permissions.json",
+      "before": null,
+      "after": "422b307d1b607514219cf19e7e03f2fd7fca2d5706dee289cc545a1fb9304aae"
+    },
+    {
+      "path": "api/migration-proposals/0005_quarterly_circuit/revoke-receipt.proposed.sql",
+      "before": null,
+      "after": "f477abe2a7b4dc16098107bc0b96d78b42bc17a9d3e0867b8f6a6e584006ba99"
+    },
+    {
+      "path": "api/migration-proposals/0005_quarterly_circuit/up.proposed.sql",
+      "before": "74633d3e97b1a49352185a3d7986e3606aced35c6cbb4efd19588148e6417f0f",
+      "after": "6fb39040ad627585def29ebdcce6eb9101cd7aa2a5fc08b478f3da3451929a16"
+    },
+    {
+      "path": "api/migration-proposals/0005_quarterly_circuit/verify-permissions.proposed.sql",
+      "before": null,
+      "after": "cb28338a6eae358ba9e76b9b52c847ded9d8395c85d510e3fad1fda92d718e03"
+    },
+    {
+      "path": "api/migration-proposals/0005_quarterly_circuit/verify.proposed.sql",
+      "before": null,
+      "after": "2db426347c9d039279688fde65c20028205e072bfc1cb25d99ced12161195249"
+    },
+    {
+      "path": "api/scripts/check-boundaries.mjs",
+      "before": "d95172ffa25861dadf28baa9f16ca5aea358b63941851a5b64f16e1873d3bca5",
+      "after": "08d842cebd04b1135a91b63f904a558992763ebf9bbcf8e87055449954c07444"
+    },
+    {
+      "path": "api/scripts/circuit-enterprise/Invoke-CircuitSandboxRelease.ps1",
+      "before": null,
+      "after": "f7d27ad8f0c750d2a64ccbc22a2871e99d5836ddb5774de7a5e84ab1d64b513e"
+    },
+    {
+      "path": "api/scripts/circuit-enterprise/prepare-release.mjs",
+      "before": null,
+      "after": "3f0026a1326b5c90be4310c92095842e8bcd531ac1c1492cef160f42e836d02f"
+    },
+    {
+      "path": "api/simulation/circuit/ui/main.tsx",
+      "before": "edd1c6c5532fcf4dbcb4dbadbd0d00259a5a4c768ac720d2bfe0f2f3a5ffaada",
+      "after": "0613208f6a4862f42a18a46edd40899b81c9cc99299a2b18415044330ab7f4a8"
+    },
+    {
+      "path": "api/simulation/circuit/ui/style.css",
+      "before": "6ef8948cb51999266f52cbe66216e573f6195928418bf6121839f07b5eec4ac0",
+      "after": "4f6de88e05586917537aa695c76da4c9e520a24a1fdf08a8be98e25089307594"
+    },
+    {
+      "path": "api/src/application/planning/circuitActivation.ts",
+      "before": null,
+      "after": "b96fa2432f3f81dbc45e30caa68ce02d6bf8ee519d0e0b7ed904e2306fdd9e0c"
+    },
+    {
+      "path": "api/src/application/planning/quarterlyCircuit.ts",
+      "before": "6fcb1c923d980b37eec46a8f941ba8aaeec3e37e99442ab15415a353f9caf651",
+      "after": "f16787d60b3e05eca1b68f1572f6e36a904c8bc67c7e1983ec1a48f82a2075d7"
+    },
+    {
+      "path": "api/src/application/planning/service.ts",
+      "before": "298c6bfe0c2b2c49fe8b3fc83ca47e51d05c6d7dec25652b0b95cb7f16ce0925",
+      "after": "819cd9e83120f7ce9b7fce1a4417d2ec81149400f831ecf0d1b5a1cbf5fb0e3f"
+    },
+    {
+      "path": "api/src/application/ports/circuitEnterprise.ts",
+      "before": null,
+      "after": "b6cec993cdb4a6574f5d5403e8c765a9651cd89965dc521c875e4d96834be924"
+    },
+    {
+      "path": "api/src/application/ports/unitOfWork.ts",
+      "before": "d75984389bb09af6228d98827f8cfe17d38b1e52d2766b7cafa1eb92b00f1d24",
+      "after": "168e5bdd0d2b85f52eccb1e437931b06a9494004e4201628a0ba6399f75a4fd5"
+    },
+    {
+      "path": "api/src/application/reports/documents.ts",
+      "before": "dc2a3da1d5a977265c4decf41bdc3e615de275c9aa03d235eb2c130cb45c0b7e",
+      "after": "ebbcd955ea553eaa74e84329795f807a787eb40a1534205af136ab7a2908fc32"
+    },
+    {
+      "path": "api/src/application/reports/progress.ts",
+      "before": "985ec5569532f9acb075cd0838467e3af49ba06aeea7e8248110c043390218fe",
+      "after": "26f6bd96acf57032fdf4549efdc17f80f7de63e5ba501a9c05235e80d7d403c4"
+    },
+    {
+      "path": "api/src/composition/institutionalCircuit.ts",
+      "before": null,
+      "after": "f8a4334a5e668595def8dfa634154c4cab15852d2aed1380b8c82a8eac2fe4c5"
+    },
+    {
+      "path": "api/src/composition/sql.ts",
+      "before": "0dec535beb6b4ef216cc5ba274f882a0bf2d31f24ff7d1dcc858458516e71ba8",
+      "after": "67ece5931e622a9f9ff5ae2b490c7e3b7aea74adb8351e2201914169f9d5a07c"
+    },
+    {
+      "path": "api/src/domain/formulation.ts",
+      "before": "f0985d25469435008af271b3d906d2014d994b1c91b9c74b6aa39679fabeeb11",
+      "after": "ef28d2296f453d7553d8226a9d4cb0788370de6fb891912396101eb36d09a727"
+    },
+    {
+      "path": "api/src/domain/quarterlyCircuit.ts",
+      "before": "a6e3c18b3a11cc1c6520b51ed9161525b607e692c931edf67f5a71fb31631811",
+      "after": "462704e0a2c242d388953765a6ac40f990e9efb912f72015fb37bc61ed19f8e5"
+    },
+    {
+      "path": "api/src/http/quarterlyCircuit.ts",
+      "before": "eaa1419b315e4450136df6f8d9cfcf4339899ba72cabd43c39bdf3993e8e6c92",
+      "after": "fbf919d11704e935700a2bf86cb7f0a3668f42253b60104928aac780ef1bc786"
+    },
+    {
+      "path": "api/src/infrastructure/circuit/authority.ts",
+      "before": null,
+      "after": "bf4d8003cd71b5f8432efeb2baba04e5e61e1ff93c2f45fa71af8585a2fcfd4a"
+    },
+    {
+      "path": "api/src/infrastructure/circuit/documentRegistry.ts",
+      "before": null,
+      "after": "426381c49a9d078cf835e4b333a74394bc74733cd927a94a23e49eb3adf3d3c1"
+    },
+    {
+      "path": "api/src/infrastructure/circuit/documents.ts",
+      "before": null,
+      "after": "86c445184cbdacb38cefd1bbc022ce00b2ac1a688a6befb15997af284b53331f"
+    },
+    {
+      "path": "api/src/infrastructure/circuit/inbox.ts",
+      "before": null,
+      "after": "722f76c8cfb6499ce2561098aa47822ea3b15099bfd1a56a900eb51b379108c4"
+    },
+    {
+      "path": "api/src/infrastructure/circuit/legacyGuard.ts",
+      "before": null,
+      "after": "b476738fcac57769535f5f27962583f87fd16c4752ccc3b9d323cd0991c8d3bf"
+    },
+    {
+      "path": "api/src/infrastructure/circuit/schema.ts",
+      "before": null,
+      "after": "f6673e7e57a04f376eaa63bda47f4e68993de08342dce172101eefb6a8b59e80"
+    },
+    {
+      "path": "api/src/infrastructure/circuit/source.ts",
+      "before": null,
+      "after": "46c76e716792b9eedcdb5064d75c7b88b56a5c60af9ad936f40e1b36cafccc14"
+    },
+    {
+      "path": "api/src/infrastructure/circuit/sqlOutcome.ts",
+      "before": null,
+      "after": "c3f91411294a5c5233f4ef72776f76d8876c31fe2ec171be886d1228c9d581fe"
+    },
+    {
+      "path": "api/src/infrastructure/circuit/sqlUnitOfWork.ts",
+      "before": null,
+      "after": "b6f94c1ce407f639b91a1d0bc79195634eac7347df1187697a4c30b418ba7ec8"
+    },
+    {
+      "path": "api/src/infrastructure/sql/repositories/progress.ts",
+      "before": "437bbdcff7b1f5d32e3035d2f389e3a14469658ccb70a66ef3dd18ea14f4f424",
+      "after": "ecd5ac5c4c161619ff1392205bb1a02840fa17d4177513016deb2f69accd5e0e"
+    },
+    {
+      "path": "api/src/infrastructure/sql/repositories/report.ts",
+      "before": "e9d17cd828b2ebddbc768bef6e73413a085d261bbe97be62ec88a0ec516e1148",
+      "after": "411f75dad23e45dfb4aebd9c029d80f5fe03194a3e0006659406c771a2f83eb5"
+    },
+    {
+      "path": "api/src/infrastructure/sql/unitOfWork.ts",
+      "before": "86f27a459d9dc321ef614ad4dfa628bba54f007057655e33e2739897122a09e9",
+      "after": "0bbb360bcc054b14ba28091d9954d0e04b8c2cd6b6c7b88c558f605d43b22776"
+    },
+    {
+      "path": "api/tests/circuit-enterprise-adapters.test.mjs",
+      "before": null,
+      "after": "dca7cd1e882287b23746adff72034cdd7a156bf10453254512bab509a49163eb"
+    },
+    {
+      "path": "api/tests/circuit-enterprise-authority.test.mjs",
+      "before": null,
+      "after": "c8eb052538a11e62e9acb6de58e36b4bc0448d08d2659a8e0c5683f847c6a32e"
+    },
+    {
+      "path": "api/tests/circuit-enterprise-browser.mjs",
+      "before": null,
+      "after": "266243e0c007065c800e8b6823124b0317e5c9d984ee3066775fdf0f5b9ca8d8"
+    },
+    {
+      "path": "api/tests/circuit-enterprise-http.test.mjs",
+      "before": null,
+      "after": "ecbfb251d9dc24ba06a44e20855ffcce78b7bbc2350c9971d19d64149afbecb8"
+    },
+    {
+      "path": "api/tests/circuit-enterprise-schema.test.mjs",
+      "before": null,
+      "after": "2956d74d741e96b4b2f2d865db94baa76d7c92cc17fca8e55015dbc670b34b9a"
+    },
+    {
+      "path": "api/tests/circuit-enterprise.test.mjs",
+      "before": null,
+      "after": "5e29f71c291b851f902d562c8355227095a802622c160895ea40fca84d9de741"
+    },
+    {
+      "path": "api/tests/enterprise-ui/index.html",
+      "before": null,
+      "after": "1351c64f152fcf70b3c37899e3694da5a17ab49aa035187133bc8ed01ba55dcc"
+    },
+    {
+      "path": "api/tests/enterprise-ui/main.tsx",
+      "before": null,
+      "after": "f1c2ca218f7a33b470c6c93d691203735e78bdd0c227a09eeed01823466043cd"
+    },
+    {
+      "path": "api/tests/fixtures/circuitEnterprise.mjs",
+      "before": null,
+      "after": "7eecd86c9f8bec20d0a88f0dfd2bd31d3733914265de0d8905815b42bfc74668"
+    },
+    {
+      "path": "api/tests/fixtures/circuitEnterpriseHttp.mjs",
+      "before": null,
+      "after": "35376ff3d3780c243dd6937eb0ccb233df519035cb84ac14dace628ebd7895e2"
+    },
+    {
+      "path": "api/tests/quarterly-circuit-proposal.test.mjs",
+      "before": "a6271487ae7ff6c14d0f9cd5c46bbf2e85ae57715550fedbc8c19b5c2c7781a7",
+      "after": "0328caee535f55aea9d2b921aa53a170c8f6277106641db1c4ac452900f7819b"
+    },
+    {
+      "path": "api/tests/start-enterprise-ui.mjs",
+      "before": null,
+      "after": "7cdae3069913493ec2a707a14dc4d58df47a7e4f2b888978d14244991b518f85"
+    },
+    {
+      "path": "docs/circuito/20261230-empresarial/enterprise-01-resumen-integrado.png",
+      "before": null,
+      "after": "3184a2be5542b8396dd85357b978ed33ece8e35cef7cecaaac11e7d87ef4c8d0"
+    },
+    {
+      "path": "docs/circuito/20261230-empresarial/enterprise-02-devolucion-limitada.png",
+      "before": null,
+      "after": "4ca3590d4b7c04c2394f9945fd7551f340e53ebb3e70c89cc353bf5bc25b6567"
+    },
+    {
+      "path": "docs/circuito/20261230-empresarial/enterprise-03-cierre-integrado.png",
+      "before": null,
+      "after": "d1d8a2c60420555913529f685df7f4348c6445e87378baa3d034cc4e0d32af7a"
+    },
+    {
+      "path": "docs/circuito/20261230-empresarial/enterprise-04-comparacion.png",
+      "before": null,
+      "after": "382fd9c7af3b81dd419680947445112fb449c9e1939835052a53532f6636b912"
+    },
+    {
+      "path": "docs/circuito/20261230-empresarial/enterprise-05-movil.png",
+      "before": null,
+      "after": "8ebf39f710db290175c4b33a444e8e26b386b8609a5fe9fddea0812ab87516f1"
+    },
+    {
+      "path": "docs/circuito/20261230-empresarial/enterprise-06-alcance-lider.png",
+      "before": null,
+      "after": "5f8534a4146f8a8acb6d7749e9915aa28504b6ea067f8095891562a435d4ef42"
+    },
+    {
+      "path": "docs/circuito/20261230-empresarial/enterprise-07-historial.png",
+      "before": null,
+      "after": "c081a9151f43bab6fd1035d2f018ba587eb69ee0603495f255a85b2c473f1c81"
+    },
+    {
+      "path": "docs/circuito/20261230-empresarial/galeria.html",
+      "before": null,
+      "after": "ad4db805e627631e6e709dc7f4641c69104c8ff9d57c4ed1c94f0199b3363c44"
+    },
+    {
+      "path": "docs/circuito/20261230-empresarial/verificacion.json",
+      "before": null,
+      "after": "1d4233ae0045ea0048cbb10c9df5337953e6ae70087f6254a96afd644a7f67c3"
+    },
+    {
+      "path": "docs/seguimiento/PAI_Digital_Continuidad_Tecnica.md",
+      "before": "3dfe62bd529a56743359cf04c21af579f30e75d54e9929e11810cee86c863b53",
+      "after": "a6081eb30112df5c43bcb4e54116c5ec1a53e689406f5fe98281f03719111041"
+    },
+    {
+      "path": "src/api/circuitContracts.ts",
+      "before": "d63edadbf9667090699501b15bfcb860439d7da668c1b307ef08df3a55ee1a0d",
+      "after": "8ea6772a4d8acf1dcf7027409da46d147a26ed012d0ceacb3d03c7172b904c76"
+    },
+    {
+      "path": "src/api/contracts.ts",
+      "before": "804622bebff4b4409c32f49c494f2f64150d4637136a7dd6a761215af1481cca",
+      "after": "5ff43308ef50e712d48e4636ea762b35db0217e45496ece990ae794872588a90"
+    },
+    {
+      "path": "src/api/formulationAutonomy.ts",
+      "before": "665dca8a90a6dcfd9bcb63ec5d7ab3201f867c22c7a60e8be452e6ef8c60f029",
+      "after": "30bcba00ea69962752d296eeeb3ad1fc71714862c58e83d7d87f42beb48b9679"
+    },
+    {
+      "path": "src/api/institutionalCircuit.ts",
+      "before": null,
+      "after": "332389d15471034cea7dd3dd41ea03cd2334df7f3f2a4f43e93f314494c4e552"
+    },
+    {
+      "path": "src/features/circuit/QuarterlyCircuitWorkspace.tsx",
+      "before": null,
+      "after": "b6768f061ac6d1dc3e3e0472044165df656483c05cdd93b46feb458a5b4bb954"
+    },
+    {
+      "path": "src/features/circuit/circuit.css",
+      "before": null,
+      "after": "77a192a0e1abdaf6f26f13521f8f2c0761d8f4335e43d36a1cb2cce8873f9551"
+    },
+    {
+      "path": "src/features/institutional/InstitutionalCircuitPanel.tsx",
+      "before": null,
+      "after": "b00e8fd965bdc20b61481960b52aef81edc0d9c20022bd7cc31f55e5ae4f90fa"
+    },
+    {
+      "path": "src/features/planning-workspace/PlanningWorkspace.tsx",
+      "before": "55f701969cbfeb16170a2a8e062952c1afdcf633cec68b5373bdc2e201cff456",
+      "after": "f9da08480703b63e7e494ca1788e4a6d6c52d3127d4964533aa3f63b2a263011"
+    }
+  ]
+}

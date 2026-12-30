@@ -1,5 +1,15 @@
 # PAI Digital — Documento maestro de continuidad técnica
 
+## Integración técnica empresarial preparada — 30/12/2026
+
+[Informe consolidado](../../api/Circuito_Empresarial_Integracion_20261230.md), [activación y reversión futura](../../api/Circuito_Empresarial_Activacion_y_Reversion.md), [propuesta SQL v2](../../api/migration-proposals/0005_quarterly_circuit/README.md). Se implementaron SqlCircuitUnitOfWork, puente a repositorios existentes, autoridad Entra/SQL, registro/verificador documental, protección temprana y transaccional de rutas históricas y panel compartido integrado en Seguimiento. No hay segundo motor ni cambios de fórmulas. Auditoría enriquecida conserva socialización y revisiones tras reenvío/reapertura; un perfil parcial no recibe esos detalles.
+
+**Circuito real deshabilitado. Cero conexiones SQL/Graph/Microsoft reales en esta fase.** No se aplicaron migraciones, permisos, cambios de servidor, extensiones de vigencia ni reinicios institucionales. C002-M01 real, once reportes, evidencia y 55 % preservados por no intervención. Continúa el vencimiento del 30/12/2026 a las 18:00 Colombia.
+
+0005 se mantiene propuesta, no aplicada ni ensayada en motor: ocho tablas en lugar de quince, doce FK, 26 checks, nueve triggers y catorce índices previstos. Se propone matriz mínima de dieciséis permisos del esquema nuevo, sin concesión. Solo se identificó localmente MSSQL$PAIPOC; no se usa como sandbox. Ratificación, nueva matriz privada/ventana, ensayo SQL/restauración/permisos y enlace de transporte documental del host siguen como precondiciones expresas de activación. No se publica carga/vista de bytes empresarial como disponible sin ese enlace. La fábrica independiente permanece deshabilitada; el futuro host debe usar la composición integrada con guardas, incluso al revertir a solo lectura.
+
+Pruebas finales y publicación: ver informe, galería empresarial y manifiesto de versionamiento de esta entrega. Los resultados SQL con dobles no son aceptación del motor. Los apartados posteriores son antecedentes conservados.
+
 ## Circuito trimestral implementado en simulación aislada — 30/12/2026
 
 [Informe de cierre](../../api/Circuito_Institucional_Implementacion_20261230.md), [guía demostrable](../../api/Circuito_Trimestral_Guia_Demostracion.md), [arquitectura y matrices](../../api/Circuito_Trimestral_Arquitectura_y_Contratos.md), [capturas sintéticas](../circuito/20261230/galeria.html). Siete estados, elegibilidad, excepciones documentales, revisión, devolución por campos, corrección, reenvíos con entregas inmutables, validación individual/consolidada, socialización, cierre y reapertura excepcional explícita. Políticas tipadas, concurrencia, idempotencia y auditoría; 55 % anual conservado con cálculo existente.

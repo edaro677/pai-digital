@@ -8,7 +8,8 @@ export async function createFormulationAutonomyRuntime(config:InstitutionalConfi
  if(!['http://localhost:7072','http://127.0.0.1:7072'].includes(config.origin))throw new ApiError(403,'ISOLATED_API_REQUIRED');
  let session:Session&{autonomy:true;planningWrites:boolean;documentUploadsAvailable:boolean};
  const send:ApiRequest=async<T,>(path:string,options:RequestOptions={}):Promise<T>=>{
-  if(!/^\/api\/poc\/(session|autonomy|fichas|actividades|reportes|planning)(?:[/?]|$)/.test(path)||/[\\#\r\n]/.test(path)||/%(?:2e|2f|5c)/i.test(path)||path.includes('..')||/\/(enviar|envio|action|seed-review|document-trial)(?:[/?]|$)/.test(path))throw new ApiError(403,'PATH_NOT_AVAILABLE');
+  if(!/^\/api\/poc\/(session|autonomy|fichas|actividades|reportes|planning|circuit)(?:[/?]|$)/.test(path)||/[\\#\r\n]/.test(path)||/%(?:2e|2f|5c)/i.test(path)||path.includes('..')||/\/(enviar|envio|action|seed-review|document-trial)(?:[/?]|$)/.test(path))throw new ApiError(403,'PATH_NOT_AVAILABLE');
+  if(path.startsWith('/api/poc/circuit/')&&session?.circuitAvailable!==true)throw new ApiError(403,'CIRCUIT_NOT_AVAILABLE');
   const method=options.method??'GET';if(!['GET','POST','PATCH'].includes(method)||method==='GET'&&(options.body!==undefined||options.key!==undefined)||method!=='GET'&&(!options.key||!options.body))throw new ApiError(400,'INVALID_REQUEST');
   const url=new URL(path,config.origin);if(url.origin!==config.origin)throw new ApiError(403,'PATH_NOT_AVAILABLE');
   let bearer='',response:Response;
