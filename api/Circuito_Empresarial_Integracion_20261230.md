@@ -118,7 +118,11 @@ Windows llegó a unos 521 MiB libres durante la revisión. Se cerró exclusivame
 
 ## Publicación y recuperación de código
 
-Se publica únicamente en la rama autorizada después de la regresión, revisión del índice y de privacidad. Se conserva respaldo selectivo fuera del repositorio, con manifiesto de antes/después y SHA-256; los detalles y hashes finales se registran al cerrar la publicación.
+Implementación publicada exclusivamente en `feature/arquitectura-persistencia-pai`: [`7686ce1de67d3dcf030c8cdc6e5b4fcb35ae32a8`](https://github.com/edaro677/pai-digital/commit/7686ce1de67d3dcf030c8cdc6e5b4fcb35ae32a8). Hash remoto comprobado con `git ls-remote`; coincide con el commit local. Son 73 archivos revisados: código, pruebas, propuesta de migración, documentación y capturas sintéticas. No hubo merge, force push ni despliegue. Una nota documental posterior registra este hash sin cambiar el código probado.
+
+Respaldo recuperable y protegido: `D:/PAI/backups/pai-consolidation-20261229T182637Z-2f0434bf/enterprise-circuit-20261230`. `manifest.json` contiene rutas relativas y SHA-256 de antes/después, con carpetas `before` y `after`; su integridad se comprobó antes de transferir. La subcarpeta `publication` conserva las notas de cierre. [Manifiesto público de código](../docs/seguimiento/Circuito_Empresarial_20261230_Publicacion.json), sin configuración privada. No se incluyeron secretos, tokens, matrices, archivos Word, perfiles de navegador, logs o compilados.
+
+`git diff --check` y la comprobación de que el índice coincide con las fuentes validadas pasaron. Se verificaron los mismos procesos 5173/7072 y 5195/7086; no se copiaron compilados a los hosts activos.
 
 No hay datos, permisos o esquema institucionales que revertir por esta intervención. Para retirar código publicado se prepararía un commit de reversión revisado, sin reset/force push y sin retirar guardas de un ámbito ya incorporado. No se borran respaldos ni artefactos históricos.
 

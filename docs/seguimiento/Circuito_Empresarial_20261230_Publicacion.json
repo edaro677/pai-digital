@@ -383,5 +383,9 @@
       "before": "55f701969cbfeb16170a2a8e062952c1afdcf633cec68b5373bdc2e201cff456",
       "after": "f9da08480703b63e7e494ca1788e4a6d6c52d3127d4964533aa3f63b2a263011"
     }
-  ]
+  ],
+  "implementationCommit": "7686ce1de67d3dcf030c8cdc6e5b4fcb35ae32a8",
+  "remoteBranch": "origin/feature/arquitectura-persistencia-pai",
+  "remoteHashVerified": "7686ce1de67d3dcf030c8cdc6e5b4fcb35ae32a8",
+  "hashScope": "Raw source bytes of the reviewed implementation payload at implementationCommit; subsequent publication notes are documentation-only. Manifest excludes its own hash."
 }

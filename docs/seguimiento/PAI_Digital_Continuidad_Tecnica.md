@@ -8,7 +8,7 @@
 
 0005 se mantiene propuesta, no aplicada ni ensayada en motor: ocho tablas en lugar de quince, doce FK, 26 checks, nueve triggers y catorce índices previstos. Se propone matriz mínima de dieciséis permisos del esquema nuevo, sin concesión. Solo se identificó localmente MSSQL$PAIPOC; no se usa como sandbox. Ratificación, nueva matriz privada/ventana, ensayo SQL/restauración/permisos y enlace de transporte documental del host siguen como precondiciones expresas de activación. No se publica carga/vista de bytes empresarial como disponible sin ese enlace. La fábrica independiente permanece deshabilitada; el futuro host debe usar la composición integrada con guardas, incluso al revertir a solo lectura.
 
-Pruebas finales y publicación: ver informe, galería empresarial y manifiesto de versionamiento de esta entrega. Los resultados SQL con dobles no son aceptación del motor. Los apartados posteriores son antecedentes conservados.
+Pruebas finales: **1.475/1.475**, 70 focalizadas nuevas; diez controles de tipos/contratos/fronteras/compilación/regresión y quince comprobaciones de navegador aprobados, con siete capturas sintéticas. Código publicado en [`7686ce1`](https://github.com/edaro677/pai-digital/commit/7686ce1de67d3dcf030c8cdc6e5b4fcb35ae32a8), exclusivamente en la rama autorizada; hash remoto coincidente. Respaldo protegido y manifiesto de publicación: ver informe y galería empresarial. Los resultados SQL con dobles no son aceptación del motor. Los apartados posteriores son antecedentes conservados.
 
 ## Circuito trimestral implementado en simulación aislada — 30/12/2026
 
