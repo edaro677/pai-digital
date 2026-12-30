@@ -1,5 +1,16 @@
 # PAI Digital — Documento maestro de continuidad técnica
 
+## Evolución de producto e interfaz — 30/12/2026
+
+[Informe consolidado](../../api/Evolucion_Producto_UIUX_20261230.md) y [capturas comparativas sintéticas](../uiux/20261230/comparativa.html). Navegación unificada, formularios por secciones, meta/programación junto al avance, documentos y consulta de contenido diferenciados de envío, Dashboard trimestral/anual e historial legible. Se retiran del recorrido habitual API, SQL, huellas, UUID y versiones internas; se conservan en contratos y diagnóstico deliberado.
+
+Código publicado y remoto verificado: `ee67bcfe7004a4f43d6a1ff70007e18cc77ee3ed`. [Inventario de publicación](UIUX_20261230_Publicacion.json). Regresión aislada 1.326/1.326; 36 comprobaciones de navegador, 13 auditorías de etiquetas/ancho y 322 textos revisados por contraste. Capturas con componentes reales, cuentas sintéticas y doble de pruebas; ninguna escritura ni nueva aceptación en SQL o SharePoint. La materialización final del índice aprobó también 1.326/1.326, contratos, fronteras y compilaciones.
+
+Relevo exclusivo de React en la principal; la API 7072 conserva su proceso y compilado. No cambios de fórmulas, permisos, migraciones, ámbito ni circuito institucional. C002-M01, once reportes, evidencia y 55 % se preservan por no intervención; la aceptación real 8/8 del 29/12 no se repite. Acceso en localhost:5173, menú Fichas → Acceder a mis fichas. Ámbito sin extensión: vence **hoy 30/12/2026 a las 18:00 Colombia**. Después, solo desarrollo y pruebas aisladas.
+
+Continúa el riesgo histórico de memoria SQL. En una regresión intermedia falló el arranque de dos auxiliares coincidiendo con procesos residuales de los navegadores aislados; se corrigió su cierre, se retiraron únicamente esos procesos y volvió a pasar la suite. No se reinició ni reconfiguró el motor SQL. Planeación debe ratificar unidad de informe, roles, evidencias obligatorias, ventanas y transiciones antes de implementar el circuito.
+
+
 ## Cierre integral publicado y relevo activo — 29/12/2026
 
 [Informe final](../../api/Cierre_Tecnico_Integral_20261229.md) e [inventario de publicación](Cierre_Tecnico_20261229_Publicacion.json). Publicados en la rama autorizada: privacidad `2bd605d` y consolidación `30d78de`, con hash remoto verificado. Los inventarios y estados anteriores se conservan como fotografías históricas previas al versionamiento.

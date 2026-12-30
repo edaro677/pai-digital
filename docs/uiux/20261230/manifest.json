@@ -1,0 +1,116 @@
+{
+  "purpose": "Comparación sintética aislada; sin datos institucionales",
+  "baseCommit": "d438634bf9b8cb7bb4a416ceb18081ad83f34f4c",
+  "files": [
+    {
+      "path": "after-avances.png",
+      "sha256": "7b533a641c41dcf0b8a01df8528bd6728417144b92fb883e60dab8d8a143f99c",
+      "bytes": 124161
+    },
+    {
+      "path": "after-dashboard.png",
+      "sha256": "060b905c841bb25d512ba47d4b6a100af07321640bdec58ecbcd659ed74c7b46",
+      "bytes": 234644
+    },
+    {
+      "path": "after-evidencias.png",
+      "sha256": "94a587d983b06aac521a0fad9deb576bd42d8ecafac39b118ffbec21b69972cf",
+      "bytes": 98035
+    },
+    {
+      "path": "after-fichas.png",
+      "sha256": "e52ad7e6903d974068e3e03638554f273c5de14d0ede5d0f16318bb64c948ffc",
+      "bytes": 72483
+    },
+    {
+      "path": "after-formulacion.png",
+      "sha256": "2e9c86d4ea0e7093f12543bb0a30fabe4e572f5332a2cacb0349936382ad51b8",
+      "bytes": 278997
+    },
+    {
+      "path": "after-inicio.png",
+      "sha256": "c509b599e9d550d4332df222239348b0d377e5515843728d44c05a090f658b28",
+      "bytes": 133984
+    },
+    {
+      "path": "after-login.png",
+      "sha256": "9135bb75e2f3c864de2da33111bec797c6ea265ed9b48c0624089e72386ddf25",
+      "bytes": 30489
+    },
+    {
+      "path": "after-mobile-avances.png",
+      "sha256": "ca59e86da20132f0b419dd48f94aaa77e5ea23b3a1e756399576460adf611e40",
+      "bytes": 80723
+    },
+    {
+      "path": "after-reporte.png",
+      "sha256": "7dcabbf3e744ccf189341e0466081be144b488ea94777638aabb457cef68dcd8",
+      "bytes": 145583
+    },
+    {
+      "path": "after-seguimiento.png",
+      "sha256": "3c7e7d0d06fec58bfb02f0a67fb204c272e4847b6375de020c686dfe1784f964",
+      "bytes": 104835
+    },
+    {
+      "path": "before-avances.png",
+      "sha256": "7b65ed13017fa1528e3543243d5a346c5462e059823f7d9e062ce9cf633a154e",
+      "bytes": 225902
+    },
+    {
+      "path": "before-dashboard.png",
+      "sha256": "366188c5fdbbb7b308246712dc9f146359472eed5036f3ef96ae5cb4b92b67be",
+      "bytes": 605293
+    },
+    {
+      "path": "before-evidencias.png",
+      "sha256": "d8ca1a5fd59ff8e44a735fc047c7270bf23cc6c4425690a61a0f02775d4f7299",
+      "bytes": 162836
+    },
+    {
+      "path": "before-fichas.png",
+      "sha256": "9c040f52f0de2118035470251b2d5268a7cfc833b0cf3455b06a7bce2617dc2d",
+      "bytes": 118633
+    },
+    {
+      "path": "before-formulacion.png",
+      "sha256": "a614d1a7df5e0eaf46faaa62bf45c92e239015726e564162f574c493f295471e",
+      "bytes": 881833
+    },
+    {
+      "path": "before-login.png",
+      "sha256": "cb9c3b8047859412e8abcaed51ad9ecefb4bd820c8849af4992e593d500d1836",
+      "bytes": 6489
+    },
+    {
+      "path": "before-reporte.png",
+      "sha256": "409864465d840913b33a346d7de73067e15cd4ef06c080e30d46455528e21380",
+      "bytes": 322309
+    },
+    {
+      "path": "before-seguimiento.png",
+      "sha256": "b37297225d3d7afc1e9af05828aadfb9324000eb7d5dbd137c310d044713554b",
+      "bytes": 151847
+    },
+    {
+      "path": "comparativa.html",
+      "sha256": "a7513ba9da441b458f8d07c9690bb8d6a54902ebe032a8dbde3e47a811f77f20",
+      "bytes": 3132
+    },
+    {
+      "path": "evidencia-comprobada.png",
+      "sha256": "31a2a34ef107c00d5390fc29c34bf666d04fcd0b565642a5b9b5b963c39f87d1",
+      "bytes": 102095
+    },
+    {
+      "path": "formulacion-gestor.png",
+      "sha256": "bf6af52c7f2d672b6c44e4d405a7304e38eee755f2cf1bebabc8f54e914ce977",
+      "bytes": 273307
+    },
+    {
+      "path": "menu-movil.png",
+      "sha256": "dab586d79a23a2a9eaf0fbee5423a1efe6602fc67a345ff6cdf7a6b01117bab6",
+      "bytes": 77818
+    }
+  ]
+}

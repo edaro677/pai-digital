@@ -1,0 +1,426 @@
+{
+  "baseCommit": "d438634bf9b8cb7bb4a416ceb18081ad83f34f4c",
+  "codeCommit": "ee67bcfe7004a4f43d6a1ff70007e18cc77ee3ed",
+  "branch": "feature/arquitectura-persistencia-pai",
+  "sourceFiles": [
+    {
+      "path": ".gitignore",
+      "kind": "modified",
+      "before": "0ba3455549115750c9695348892618f9fdcc19e5fba3d4dbe99707b616b5f1e6",
+      "after": "eed277432044b013cb0d3951f7b671eb08079d84119b402d6799f6fe92a9dbc6",
+      "gitBlob": "932ae8cf8751f32afb3d68597f11c2bbb381053f"
+    },
+    {
+      "path": "api/tests/autonomy-sql-client.test.mjs",
+      "kind": "modified",
+      "before": "346659a5767fffd296df4ad22f190e1dd6ce2e446ece18c1131fc5b23488c465",
+      "after": "5a7e3d7295bd0032570fd035a49e148ae7bb4504258a2406591d4f8c48f54819",
+      "gitBlob": "2915ae597b950d149b72caad07310c566af69479"
+    },
+    {
+      "path": "api/tests/dashboard.test.mjs",
+      "kind": "modified",
+      "before": "d029e60fb205d9475dbc76c196e29a57a3dc6485b751f1d1d3a13002719a572f",
+      "after": "0f4d7464e7e8d62ca10c9a06030975b94b023f0617648269c2e3303e3ef0aa07",
+      "gitBlob": "d8a880bae62166508423a49783cb97980729aeff"
+    },
+    {
+      "path": "api/tests/demo-client.test.mjs",
+      "kind": "modified",
+      "before": "bca33ad697cab23f591b2c64ec4c972e828cab83b421ac65b61c2573ffe3badf",
+      "after": "e8eca2d6a41a120d271f341a556b037c38df8b56d65a9d6ff55090cdb0cc8e55",
+      "gitBlob": "65c975d7f8c515256cf52d664e43294e7e4f7b59"
+    },
+    {
+      "path": "api/tests/document-verification-message.test.mjs",
+      "kind": "modified",
+      "before": "77dc8ede843eb412b112a40aac06f14a193d256f1ea54f49ca82dfccfe9fd6d4",
+      "after": "a728e1297162bd12a6640f090c3700fed45f3474509a97e999cc795c5295d7a5",
+      "gitBlob": "2aa71f869fab76734f932ccf43fc1f8c217dcfe7"
+    },
+    {
+      "path": "api/tests/formulation-error-message.test.mjs",
+      "kind": "modified",
+      "before": "796d6a5482e91a76d6f3af10dc3492dd73a7260379bd7d72a7c2c256211ea303",
+      "after": "fa5bc45d1717e7bb0513a3b3f82f12e92f52bfffdff830cc755dbeebced60ecf",
+      "gitBlob": "9959ab21e02b58483e0d2fdc0df11882e8e46ac2"
+    },
+    {
+      "path": "api/tests/report-sheet.test.mjs",
+      "kind": "modified",
+      "before": "4bdd81205a7d68b00f5cc6fbb81244cf188b1177d9b2e29b9cbec103e47fb867",
+      "after": "14ca41f7908e9850907446159678dd9f36d4117485ca7d4a85037374fedc22cf",
+      "gitBlob": "8ca7c6631e5e28f7d21e7e64885047d6c291fb8f"
+    },
+    {
+      "path": "api/tests/workspace-view.test.mjs",
+      "kind": "modified",
+      "before": "5cc1fb4e44a885897863bd0e170172a5d68236c4c6fe894d66658d0fb3607737",
+      "after": "7545ea3651e5455df847ee23d4ae9a2d76fad00b8ed027ffd201170ffba86afb",
+      "gitBlob": "660f071d91d17b7c6e12abb10c5578a555e6d20d"
+    },
+    {
+      "path": "src/App.tsx",
+      "kind": "modified",
+      "before": "b3fc6c9a564914509019f9213a9c82ddaa2c0430a996acda8a3254721cf752e4",
+      "after": "02bcee4cfa088d82ccb964512ff685b4407da43b5f4e1e3a1f5982e07854ec93",
+      "gitBlob": "6d7daf3400a25794992c9ea691fbc56f9330affd"
+    },
+    {
+      "path": "src/api/errors.ts",
+      "kind": "modified",
+      "before": "f24f50fe414c70abbc22f4570034b1359f84075d922151cba9dec51c581d4b33",
+      "after": "40fe6afbdd62cd7b7cdee16a8af48a70af08a2b922d18c9340661383b90f6c53",
+      "gitBlob": "974cbf57dd77ae1ec1207e97105568b37926e7fa"
+    },
+    {
+      "path": "src/app/navigation.ts",
+      "kind": "modified",
+      "before": "c451c140098a74751e85f473ce10d71b1a39861f64f09292768914d7abdb5d56",
+      "after": "798bc6d8de50dca9848e76ad195fc9ee33070f79aa5a6c31514fb599df8aa922",
+      "gitBlob": "a7433af0253655d58c13d3927c1f3e2ba12cb804"
+    },
+    {
+      "path": "src/components/LoginPage.tsx",
+      "kind": "modified",
+      "before": "6ac6dbed8421982c27f8fd564c042d945b1f5d056a9987d7685788589415b24c",
+      "after": "5cccef208b62296e57a7a14dc147663e586cba679776da72cfc185db98e60218",
+      "gitBlob": "2353bd7eb4b96f81bcfde8822d88c558d4970b77"
+    },
+    {
+      "path": "src/components/layout/AppLayout.tsx",
+      "kind": "modified",
+      "before": "97aa02cd7352d69bac86044edbce2c0ae67b64462a2c75bb3a11f0c04c31f29e",
+      "after": "2945f49ce86fb4f8c515419e2efa1cd197e941eefead5408d189c7c431f378f9",
+      "gitBlob": "fb60dd87e0c9dd859fa674794342b0faef80e1ab"
+    },
+    {
+      "path": "src/components/layout/ModuleSearch.tsx",
+      "kind": "modified",
+      "before": "d681b665cedcf9d8f15d5a5a7556cfc2c3aedbb9550a34d1aad3546a9572757b",
+      "after": "836beb484ee75f32fdad4ce161594148b02f8eabfcc9e3dda57e78bc4be478ad",
+      "gitBlob": "cd7209eb9d7350c095c6db5468874f58da1185a4"
+    },
+    {
+      "path": "src/components/layout/PageFooter.tsx",
+      "kind": "modified",
+      "before": "e81e95c71b2c91c5973f74ec78a9520274c4d50d4b2fd6da8c2838bd12c41462",
+      "after": "4d15dec756f6c431fc6028f488a1b8b33c6b352df79eb13670d807d530563ecd",
+      "gitBlob": "649de34362e9f608f44e20e2df8ab1bf8d313634"
+    },
+    {
+      "path": "src/components/layout/Sidebar.tsx",
+      "kind": "modified",
+      "before": "4752cd08c151dd3cdbbd14ef9ac835902c5032ad2194be36bf735e6e8a7eb8f1",
+      "after": "8e4c7b7c3ea7c133b2be6b07ff93f96cec380c7465cd67b99767d9eb54b2c1eb",
+      "gitBlob": "442ad7c425ef59099dda8aba1f1b6a86509af625"
+    },
+    {
+      "path": "src/components/layout/Topbar.tsx",
+      "kind": "modified",
+      "before": "693675c2c7b32621db5c026f4589ff8046df1333fb7305cec1696c284dbaaa55",
+      "after": "3265f6d9bf56a2d926039e2e6daa2ed04f28c604bcf549b099244eef3f2fe971",
+      "gitBlob": "3d3825e2713e54bb4e1ec792cae3e495621bde46"
+    },
+    {
+      "path": "src/components/shared/PageIntro.tsx",
+      "kind": "modified",
+      "before": "6811318c52ce0e9957a52853c95d1dc9d55c655272dad84d5a9e192a884ea063",
+      "after": "c6e8aea9c7a5c08c74c6a48d7b3a6b138abd88dac803ccfac94e509a5561b9c2",
+      "gitBlob": "bf73b59fd43be6053f5c07b9b60ea0b200672bb5"
+    },
+    {
+      "path": "src/features/inicio/InicioPage.tsx",
+      "kind": "modified",
+      "before": "d4cd783323a22d766d9960fd97aa8d751618c4196bb4a07c152025921409d89e",
+      "after": "3a2ee2ab2967949b9f978752d2d318027bbef6ea36b4dfccff86028ffcb28b6b",
+      "gitBlob": "38de004f24905c617786b4cbea4d191954aaffa9"
+    },
+    {
+      "path": "src/features/institutional/AutonomyAssignments.tsx",
+      "kind": "modified",
+      "before": "925991fc61dc380564d640bec76b21c8aff6196ded170954674906fd709257b9",
+      "after": "f9eb8cb1280a7f65009ed7843393e9e9db15c9b4aa79ebcae3a46fa6ab04c71f",
+      "gitBlob": "b2e4ff410c0b2061b69915f1e3dbdddce2e2e3b5"
+    },
+    {
+      "path": "src/features/institutional/AutonomyFichaPanel.tsx",
+      "kind": "modified",
+      "before": "fc68bcdc22d6d7f782bcc828b7e927c70680867ac2dd6bfb975ae65bf6eae586",
+      "after": "371b0ae7ad128b7f388e40e4c7847a02d2b4ad90fcfaf52b24307511b2f3cabb",
+      "gitBlob": "d62edaf2a559ea3486d0e801bfcd9991ef6e8611"
+    },
+    {
+      "path": "src/features/institutional/InstitutionalDocumentUpload.tsx",
+      "kind": "modified",
+      "before": "e66c8c3f28a4e921d79c7c43934b84465a77c5079b659855f12f8335cc83aedd",
+      "after": "0a79b2598e0f25165023e71dc5064d969adf7a7fef941a824f13021315abf549",
+      "gitBlob": "016648c57cc52fc8e7c0b4a6d6922b0d2462b15f"
+    },
+    {
+      "path": "src/features/institutional/InstitutionalDocumentVerification.tsx",
+      "kind": "modified",
+      "before": "11e1d77180c657913a70a9ad1ceb6959463a46a6071bbbd92c2460f5fac127da",
+      "after": "c1eb57b9389a7b155c0d6dffd77bb8cbb05928dab13e8a733c1116096def4927",
+      "gitBlob": "8669a9968c64293da84e9efc7331864912428052"
+    },
+    {
+      "path": "src/features/institutional/InstitutionalWorkspace.tsx",
+      "kind": "modified",
+      "before": "bc041bde83e38c84efe0fa93d972e712762384825f5c99f2e554f019cb5cb5ee",
+      "after": "0f62026149ad7914ea11ea1ea0c7fb452e68a9f6f2d99655932552746c9771be",
+      "gitBlob": "7ce79ab6fbbe90073ce2cc0442d5fabe5bda956a"
+    },
+    {
+      "path": "src/features/planning-workspace/CompliancePanel.tsx",
+      "kind": "modified",
+      "before": "faa20cb91f8b667989de408ae5b0352409cb35ac6a8542b71a65a600871083c5",
+      "after": "47b5d51ac8f34c7c014e225d036e175bbc260130c6c8dda2dba331406351c983",
+      "gitBlob": "68eaebb51a9aeca31da8bfdd11b72a9b1ba9a596"
+    },
+    {
+      "path": "src/features/planning-workspace/DashboardPanel.tsx",
+      "kind": "modified",
+      "before": "67d444ee1a13d94d420b0c5af7032a34c90984505b36ef5371c5aea3f66bcee3",
+      "after": "c79c5c6154b62bc2b82b0401fa6b70bd51f949eb00799c126cd01ec611f6a51a",
+      "gitBlob": "5b1a19a44d232dfd5069400dd460854103bf7b35"
+    },
+    {
+      "path": "src/features/planning-workspace/FormulationPanel.tsx",
+      "kind": "modified",
+      "before": "19a41423b08f82dee4a1c96a5ca6db7b86f81dec7b11bd1271fc9e76af74c94d",
+      "after": "397eca28ce184979f495db0e4a6acf9f1dbfd1433adf944995a71245688f2910",
+      "gitBlob": "ca16ae8b3d2377d40a4a3baa9261dfcadf0b8413"
+    },
+    {
+      "path": "src/features/planning-workspace/PlanningMetrics.tsx",
+      "kind": "modified",
+      "before": "4ee590595e00a936692bd8d617fcf83eaede2d27188304f486eb4c22073b5098",
+      "after": "acd79bc3a9295f4969eeec746d5e792234d6b33db0dfbf13aaa9a659eb118e3a",
+      "gitBlob": "010dd77a6baa770e5b55f75d912232794bb8f7e9"
+    },
+    {
+      "path": "src/features/planning-workspace/PlanningWorkspace.tsx",
+      "kind": "modified",
+      "before": "d4d6c1a630715472f525f3d3b53753486625b76aca74654d0e8fdec1a4f17697",
+      "after": "55f701969cbfeb16170a2a8e062952c1afdcf633cec68b5373bdc2e201cff456",
+      "gitBlob": "cfc54f220f9ceddfcaca7e480342e0923d81a2b1"
+    },
+    {
+      "path": "src/features/planning-workspace/ReportSheet.tsx",
+      "kind": "modified",
+      "before": "3a48c03e064c1fb3a00383793eb556e8c85827facc134a62a35b5cf112403722",
+      "after": "3e5df7bd03f614f1330edf913e956fc06b3d03b44a6c09056c73b724ae88b161",
+      "gitBlob": "156b93a7d3f7afa95ee217277f57497f6b38bef0"
+    },
+    {
+      "path": "src/features/planning-workspace/WorkspaceParts.tsx",
+      "kind": "modified",
+      "before": "cd540617987afc620400107411c16618963b1fdae4c236e09c9de28322213abf",
+      "after": "fa39a5a5781ad46e8a46822dc39f20ee25832ff47f293522f971c5be2a523f73",
+      "gitBlob": "7db245fa11ef249b57ca8d38592901d6373cc57d"
+    },
+    {
+      "path": "src/features/planning-workspace/viewModel.ts",
+      "kind": "modified",
+      "before": "a9567e8d5bfc3c0f263644f14164ddf7fcf1c2f3f3edf0f29aa123f65d7ad655",
+      "after": "303ead548a359c863069db20a612ab6356fa93e70e24788754ccd7b76ce6b4de",
+      "gitBlob": "75af543dffa2e9491dd76ef879fc74dc148719f7"
+    },
+    {
+      "path": "src/styles.css",
+      "kind": "modified",
+      "before": "27c7d0d75df381a74b50c99a34385b99350f48aa9a3198ebf9432eccfaf30b2a",
+      "after": "89f4dd6fd38d9b3b2884b42a216e81bab4f69190bc732b7b32f708229b0acbe2",
+      "gitBlob": "98feba86d0656864f21fc2e893500ac820261f1f"
+    },
+    {
+      "path": "vite.config.ts",
+      "kind": "modified",
+      "before": "b73b3cc9fea06071ddcec0a682ed90ac53a2397ae04a4f0bd80793aac317a8a5",
+      "after": "34b7bbae921521df4265c402c7db7606ea01439688c465cfeceefc3375d6405f",
+      "gitBlob": "31a6b517f4d868343b8ab3f7aa6733c6a7e10e89"
+    },
+    {
+      "path": "src/styles/base.css",
+      "kind": "new",
+      "before": null,
+      "after": "cbdc131aef96db584e6180c67f85fc2048ea6b292119a4713e3dcbbd3985a177",
+      "gitBlob": "55579f8eb853cfc6a37875a9fcc7767f138fcd06"
+    },
+    {
+      "path": "src/styles/institutional.css",
+      "kind": "new",
+      "before": null,
+      "after": "97c529b96cb322e232bf4c77c092e52df3401cdaafd5e7bc18bce5d3566b0759",
+      "gitBlob": "43bcbf5e8384b2d5be2ebc15def79eeb33bb0e20"
+    },
+    {
+      "path": "src/app/workspaceNavigation.ts",
+      "kind": "new",
+      "before": null,
+      "after": "c7dc3b811ad3fa178e03f3e0a0c5053b124778195acd52bd8e9993ac0c15046a",
+      "gitBlob": "33830e3138ab482dd11675e062245be9ed828963"
+    },
+    {
+      "path": "src/api/sessionLifecycle.ts",
+      "kind": "new",
+      "before": null,
+      "after": "a25e867d269b3d4c2a926024b81fbdde9f8ec3ff1fe2c4a6623172b8d95ffa7b",
+      "gitBlob": "d8e03c344e0b6debd73bf9bdc7b2fc1a5160aeec"
+    },
+    {
+      "path": "src/features/planning-workspace/presentation.ts",
+      "kind": "new",
+      "before": null,
+      "after": "8c6abb392bd9b9c304d8520fc381ce597825250bacea8d55e2aebf16e1d9d2cd",
+      "gitBlob": "cc80e25ff5a49c3cd3cf925dbfbc03aec0cece4a"
+    },
+    {
+      "path": "src/features/planning-workspace/ActivityContext.tsx",
+      "kind": "new",
+      "before": null,
+      "after": "11dd5b3ef45d4989b7a4de4612fbf3731455c6c1840aa8cd1b8195cf9db799d6",
+      "gitBlob": "f49f140195c54550f47a4fb1dd70e55665fe4ac1"
+    },
+    {
+      "path": "api/tests/session-lifecycle.test.mjs",
+      "kind": "new",
+      "before": null,
+      "after": "155950ff17f7b66f0200d208446227e6aefb10fdb384a086e5f18781fa322b82",
+      "gitBlob": "884d04d1c40b96e16cc1a65c9787f2c36c3158a6"
+    },
+    {
+      "path": "api/tests/institutional-presentation.test.mjs",
+      "kind": "new",
+      "before": null,
+      "after": "9ee8f5fb0717635fe1aa455fdc1c0a215e544a700bef02b1ff1e85186298131b",
+      "gitBlob": "16ff83c7f6df91cb19b324e344e5918912c4d33d"
+    },
+    {
+      "path": "api/tests/visual/README.md",
+      "kind": "new",
+      "before": null,
+      "after": "617d3793edad6a569c71047088e5baf1f7607ee2baafe3ec7f5ab4933f7af940",
+      "gitBlob": "386499693e8d97df305e97afd7ecd773978e86f2"
+    },
+    {
+      "path": "api/tests/visual/fixture.mjs",
+      "kind": "new",
+      "before": null,
+      "after": "761a6fcc92df5ba0a31d406624d0de8bda146a71e0832ac273094947cd80b600",
+      "gitBlob": "1a82f280e65de8689cfb50fdfdc22fafa7a3b67c"
+    },
+    {
+      "path": "api/tests/visual/browser.mjs",
+      "kind": "new",
+      "before": null,
+      "after": "eac8a3d8398483c7cbc1406ce48ba53e79f0bd302a986574f4c6d3455df63231",
+      "gitBlob": "e7301e6561a87c5dc8313308eccd2143c3797d01"
+    },
+    {
+      "path": "api/tests/visual/capture.mjs",
+      "kind": "new",
+      "before": null,
+      "after": "7b3431ecbc0e769466882b8875ca0c2730b152875df2abcdf7b7e19162402b39",
+      "gitBlob": "00c30b17d5f3eacf0a995e8265f1a33b6c3293e9"
+    },
+    {
+      "path": "api/tests/visual/checks.mjs",
+      "kind": "new",
+      "before": null,
+      "after": "aa276be9fe4d31f857961577f17be0c9a1b5dcdb92d8789306c0c1078c043d5d",
+      "gitBlob": "527d242f8867f56ec2d57fe01e3ada84b4ec2026"
+    },
+    {
+      "path": "api/tests/visual/contrast.mjs",
+      "kind": "new",
+      "before": null,
+      "after": "91f1548be71ee086e2de21c4f9c28b273f004900b73e39ab0c34f1e6aa02f120",
+      "gitBlob": "8a87268b9f1ceb97cec367ccdf32dbb9724f4782"
+    },
+    {
+      "path": "api/tests/visual/prepare.mjs",
+      "kind": "new",
+      "before": null,
+      "after": "9dec9607887e0fb675db0a4598c7522631a1b55832fdd8524975085a1a92dd39",
+      "gitBlob": "de84430e54a8d835de6ef5cb298ccdd876218041"
+    },
+    {
+      "path": "api/tests/visual/templates/app.tsx.txt",
+      "kind": "new",
+      "before": null,
+      "after": "1ee712f946a916c30c82db9c259b2476f55de64f8f6f371e2979907e4fbd56c8",
+      "gitBlob": "73a7ee1da807535a3984d0a619d511130e086a5e"
+    },
+    {
+      "path": "api/tests/visual/templates/index.html.txt",
+      "kind": "new",
+      "before": null,
+      "after": "8891a48f04644d81b04e16bf21cffedce2d5480452444045b4ec1962ae55d195",
+      "gitBlob": "a537b32d01d3b88c95d89ac5e457e18f27cab1e2"
+    },
+    {
+      "path": "api/tests/visual/templates/config.mjs.txt",
+      "kind": "new",
+      "before": null,
+      "after": "56a3e476eabd59df33e9b435d76b64f024baafcd9b93deeaf57e1fd42a69ab14",
+      "gitBlob": "190cfebd816e9d175b3f63ee196855308cbd699a"
+    }
+  ],
+  "checks": [
+    {
+      "name": "boundaries",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 1153
+    },
+    {
+      "name": "contracts",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 602
+    },
+    {
+      "name": "backend",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 1473
+    },
+    {
+      "name": "frontend-types",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 3039
+    },
+    {
+      "name": "frontend-build",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 2442
+    },
+    {
+      "name": "regression",
+      "exitCode": 0,
+      "error": null,
+      "durationMs": 49038
+    }
+  ],
+  "browserChecks": 36,
+  "contrastTexts": 322,
+  "realSqlConnections": 0,
+  "realGraphRequests": 0,
+  "scopeExpires": "2026-12-30T23:00:00.000Z",
+  "backup": {
+    "path": "D:/PAI/backups/pai-consolidation-20261229T182637Z-2f0434bf/uiux-20261230",
+    "manifestSha256": "2c4efc31b92a2956881906d95a970bcbc4e90da72e76c59453d3523e79ff9e3a"
+  },
+  "documentationFiles": [
+    "api/Evolucion_Producto_UIUX_20261230.md",
+    "api/Cierre_Tecnico_Integral_20261229.md",
+    "docs/seguimiento/PAI_Digital_Continuidad_Tecnica.md",
+    "docs/seguimiento/UIUX_20261230_Publicacion.json",
+    "docs/uiux/20261230/"
+  ],
+  "notes": "El inventario omite huellas recursivas de sí mismo. El manifiesto de capturas contiene SHA-256 de los PNG y la galería; solo datos sintéticos."
+}
