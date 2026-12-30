@@ -1,19 +1,6 @@
-import { Sparkles, ArrowUpRight, Layers3, ArrowRight, Info, Clock3 } from 'lucide-react';
-import type { Section } from '../../types/navigation';
-import { steps } from './inicio.data';
-
-type InicioPageProps = {
-  sections: Section[];
-  navigate: (name: string) => void;
-};
-
-export default function InicioPage({ sections, navigate }: InicioPageProps) {
-  return (
-    <>
-        <section className="hero"><div className="hero-content"><span className="hero-kicker"><Sparkles size={15}/> TRANSFORMACIÓN DIGITAL</span><h2>Una nueva forma de planear, hacer seguimiento y avanzar.</h2><p>Estamos construyendo un espacio centralizado para gestionar el Plan de Acción Institucional, con información organizada y procesos más claros.</p><button className="hero-cta" onClick={()=>navigate('Gestionar PAI')}>Explorar módulos <ArrowUpRight size={17}/></button></div><div className="hero-art" aria-hidden="true"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit orbit-three"/><div className="hero-art-card"><Layers3 size={32}/><span>PAI</span><small>2026</small></div></div></section>
-        <div className="section-head"><div><span className="overline">EXPLORA EL PORTAL</span><h2>Módulos de trabajo</h2><p>Accede a las funciones previstas para cada etapa del proceso.</p></div></div>
-        <div className="module-grid">{sections.filter(s=>s.name!=='Inicio').map((s,i)=><button className="module-card" key={s.name} onClick={()=>navigate(s.name)}><span className={`module-icon shade-${i}`}><s.icon size={22}/></span><span className="module-arrow"><ArrowUpRight size={19}/></span><strong>{s.name}</strong><span className="module-desc">{s.description}</span><span className="module-link">Explorar módulo <ArrowRight size={15}/></span></button>)}</div>
-        <div className="lower-grid"><section className="surface project-status"><div className="surface-heading"><div><span className="overline">HOJA DE RUTA</span><h2>Estado del proyecto</h2></div><span className="small-pill">Fase inicial</span></div><div className="step-list">{steps.map((s,i)=><div className="step" key={s.name}><span className={`step-icon ${i<2?'done':''}`}><s.icon size={17}/></span><div><strong>{s.name}</strong><span>{s.state}</span></div></div>)}</div></section><section className="surface info-surface"><span className="info-icon"><Info size={22}/></span><span className="overline">IMPORTANTE</span><h2>Construcción por etapas</h2><p>Esta versión presenta la estructura visual y la navegación. La autenticación institucional, el almacenamiento de información, los permisos y los flujos de aprobación aún no están implementados.</p><div className="info-divider"/><div className="info-note"><Clock3 size={17}/><span>En espera de la validación de requisitos por parte de Planeación.</span></div></section></div>
-    </>
-  );
-}
+import {ArrowRight,CalendarDays,ClipboardList,FolderOpen,Info} from 'lucide-react';import type {Section} from '../../types/navigation';
+export default function InicioPage({sections,navigate}:{sections:Section[];navigate:(name:string)=>void}){return <>
+ <section className="home-welcome"><div><span className="eyebrow">PLANEACIÓN Y SEGUIMIENTO</span><h2>Del plan a los resultados.</h2><p>Consulta tus fichas, organiza las actividades y registra los avances de cada trimestre en un mismo lugar.</p><button className="home-primary" onClick={()=>navigate('Fichas')}>Ir a mis fichas <ArrowRight size={18}/></button></div><div className="home-guide"><strong>¿Por dónde empezar?</strong><ol><li>Selecciona una ficha autorizada.</li><li>Consulta sus metas y programación.</li><li>Registra avances y adjunta evidencias.</li></ol></div></section>
+ <section aria-labelledby="home-modules"><div className="section-head"><div><span className="overline">ACCESOS DIRECTOS</span><h2 id="home-modules">Continúa tu trabajo</h2><p>Las acciones disponibles dependen de tu perfil y de las fichas asignadas.</p></div></div><div className="module-grid">{sections.filter(s=>s.name!=='Inicio').map(s=><button className="module-card" key={s.name} onClick={()=>navigate(s.name)}><span className="module-icon"><s.icon size={23} aria-hidden="true"/></span><strong>{s.name}</strong><span className="module-desc">{s.description}</span><span className="module-link">Abrir <ArrowRight size={16}/></span></button>)}</div></section>
+ <section className="home-responsibilities" aria-labelledby="home-roles"><h2 id="home-roles">Un recorrido para cada responsabilidad</h2><div><article><FolderOpen size={21}/><h3>Planeación</h3><p>Formula metas y actividades, programa los trimestres y gestiona las asignaciones autorizadas.</p></article><article><ClipboardList size={21}/><h3>Gestores</h3><p>Consulta tu ficha, registra logros y dificultades, y adjunta los soportes del avance.</p></article><article><CalendarDays size={21}/><h3>Consulta y seguimiento</h3><p>Revisa los resultados guardados y el historial dentro de tu alcance de acceso.</p></article></div></section><p className="institutional-restriction" role="note"><Info size={18}/> El envío y la revisión institucional todavía no están habilitados.</p>
+ </>;}

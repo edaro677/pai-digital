@@ -29,10 +29,10 @@ test('evidence aggregation reads every scoped report, preserves zero and rejects
 });
 test('Dashboard exposes pending institutional indicators and accessible record signals, without simulated percentages',()=>{
   const html=renderToStaticMarkup(createElement(Dashboard,{fichas:[ficha],selected:ficha,activities,reports:[report],period:'2026-Q4',busy:false,onQuery(){}}));
-  for(const text of ['Avance institucional','Avance por líneas estratégicas','Seguimiento por dependencia','Referencias declaradas','Pendiente de fórmula aprobada','Sin reporte','Borrador registrado','DATOS SINTÉTICOS'])assert.ok(html.includes(text),text);
+  for(const text of ['Actividades con reporte','Borradores del periodo','Documentos asociados','Avances del periodo','Sin reporte','Borrador'])assert.ok(html.includes(text),text);
   assert.ok(!html.includes('PRIVATE'));assert.doesNotMatch(html,/64%|62%|71%|58%|Ficha de reporte/);
-  for(const filter of ['Dependencia del Dashboard','Vigencia del Dashboard','Trimestre del Dashboard','Línea estratégica del Dashboard'])assert.ok(html.includes(filter));
-  assert.ok(html.includes('disabled="" aria-label="Línea estratégica'));
+  for(const filter of ['Ficha del Dashboard','Vigencia del Dashboard','Trimestre del Dashboard'])assert.ok(html.includes(filter));
+  assert.doesNotMatch(html,/Avance institucional|Pendiente de fórmula aprobada|Línea estratégica del Dashboard/);
 });
 test('Dashboard menu and existing composition stay available without a standalone report module',async()=>{
   const navigation=await readFile(new URL('../../src/app/navigation.ts',import.meta.url),'utf8');

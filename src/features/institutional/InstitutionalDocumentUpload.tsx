@@ -1,3 +1,4 @@
+import {diagnosticsEnabled} from '../planning-workspace/presentation';
 import {useEffect,useRef,useState} from 'react';
 import type {ApiRequest,Report} from '../../api/contracts';
 import {ApiError,resource} from '../../api/errors';
@@ -25,14 +26,14 @@ export default function InstitutionalDocumentUpload({report,request,enabled,onSa
    attempt.current=await prepareAttempt();
   }
   if(!attempt.current)throw Error();await request(attempt.current.path,{method:'POST',key:attempt.current.key,body:attempt.current.body});
-  setConfirmed(true);await onSaved();setMessage(replay?'Replay confirmado por la API sin otra carga.':'Archivo y referencia confirmados por la API. La integridad documental no habilita envío.');
+  setConfirmed(true);await onSaved();setMessage(replay?'El guardado anterior está confirmado. No se cargó otro archivo.':'Archivo adjuntado y comprobado. Ya puedes consultarlo entre las evidencias del avance.');
  }catch(error){const uncertain=!(error instanceof ApiError)||error.status===0||error.status>=500||error.status===409;
-  if(uncertain)setBlocked(true);setMessage(uncertain?'Resultado no confirmado. No vuelvas a cargar: el servidor conserva el intento para revisión selectiva.':'No se admitió la operación. Revisa el archivo y las capacidades vigentes.');
+  if(uncertain)setBlocked(true);setMessage(uncertain?'No se confirmó la carga. No adjuntes el archivo de nuevo; utiliza la recuperación para comprobar el intento anterior.':'No se pudo adjuntar. Revisa el formato, el tamaño del archivo y tu autorización.');
  }finally{setBusy(false);}}
- return <section className="demo-card" aria-label="Documento institucional SharePoint"><h2>Carga y asociación documental</h2><p>Archivo nuevo en la biblioteca autorizada; máximo 4 MiB y un intento por reporte durante el piloto. No se modifican documentos existentes.</p>
+ return <section className="demo-card" aria-label="Documento institucional SharePoint"><h2>Adjuntar evidencia</h2><p>Selecciona un PDF, una imagen PNG o JPG, o un archivo TXT de hasta 4 MiB. Cada reporte admite un intento de carga.</p>
  <input aria-label="Archivo de evidencia" type="file" accept=".pdf,.png,.jpg,.jpeg,.txt" disabled={!enabled||busy||confirmed||attempt.current?.recoveryAttempted} onChange={e=>setFile(e.target.files?.[0]??null)}/>
- <button className="demo-primary" disabled={!enabled||busy||blocked||confirmed||!file} onClick={()=>void send()}>Cargar, verificar y asociar</button>
- {!confirmed&&<button className="demo-secondary" disabled={!enabled||busy||attempt.current?.recoveryAttempted||!attempt.current&&!file} onClick={()=>void recover()}>Recuperar archivo ya cargado · sin nueva carga</button>}
- {confirmed&&<button className="demo-secondary" disabled={!enabled||busy||blocked} onClick={()=>void send(true)}>Comprobar idempotencia documental</button>}
+ <button className="demo-primary" disabled={!enabled||busy||blocked||confirmed||!file} onClick={()=>void send()}>Adjuntar archivo</button>
+ {!confirmed&&<details className="upload-recovery" open={blocked||undefined}><summary>¿Se interrumpió una carga anterior?</summary><p>Selecciona el mismo archivo para comprobar el intento anterior sin volver a cargarlo.</p><button className="demo-secondary" disabled={!enabled||busy||attempt.current?.recoveryAttempted||!attempt.current&&!file} onClick={()=>void recover()}>Comprobar carga anterior</button></details>}
+ {diagnosticsEnabled()&&confirmed&&<button className="demo-secondary" disabled={!enabled||busy||blocked} onClick={()=>void send(true)}>Comprobar idempotencia documental</button>}
  {!enabled&&<p>La cuenta o la ventana vigente no permiten cargar documentos.</p>}{message&&<p role="status">{message}</p>}</section>;
 }

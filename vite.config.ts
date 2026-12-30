@@ -15,7 +15,7 @@ const demoLoopback:Plugin={name:'pai-demo-loopback',apply:'serve',configureServe
     next();
   });
 }};
-export default defineConfig({ plugins: [react(),demoLoopback,...(institutional?[institutional.plugin]:[])], server: {
+export default defineConfig({ build:{rollupOptions:{output:{manualChunks(id){if(id.includes('/node_modules/@azure/'))return 'identity';if(/[/]node_modules[/](?:react|react-dom|scheduler)[/]/.test(id))return 'react-vendor';}}}}, plugins: [react(),demoLoopback,...(institutional?[institutional.plugin]:[])], server: {
   watch: {ignored:['**/api/.test-tmp/**','**/api/.local-build/**']},
   proxy: {'/demo-api': {target:'http://127.0.0.1:7072',changeOrigin:true},...(institutional?.proxy??{})},
 } });

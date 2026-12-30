@@ -1,3 +1,4 @@
+import {diagnosticsEnabled,periodLabel} from './presentation';
 import {useEffect,useState} from 'react';
 import type {ApiRequest} from '../../api/contracts';
 import './compliance.css';
@@ -12,19 +13,19 @@ function Light({signal}:{signal:Signal}){
  const label=labels[signal.signal]??'Pendiente';
  return <span className={'compliance-signal '+signal.signal+(colored?' compliance-signal-dot':'')} role={colored?'img':undefined} aria-label={colored?'Semáforo de cumplimiento: '+label:undefined}>{colored?null:label}</span>;
 }
-export default function CompliancePanel({fichaId,read,institutional=false}:{fichaId:string;read:ApiRequest;institutional?:boolean}){
- const [period,setPeriod]=useState('2027-Q1'),[data,setData]=useState<Result|null>(null),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[line,setLine]=useState('all');
- useEffect(()=>{setData(null);setMessage('');setLine('all');},[fichaId]);
+export default function CompliancePanel({fichaId,read,institutional=false,period:contextPeriod='2027-Q1'}:{fichaId:string;read:ApiRequest;institutional?:boolean;period?:string}){
+ const [period,setPeriod]=useState(contextPeriod),[data,setData]=useState<Result|null>(null),[message,setMessage]=useState(''),[busy,setBusy]=useState(false),[line,setLine]=useState('all');
+ useEffect(()=>{setData(null);setMessage('');setLine('all');setPeriod(contextPeriod);},[fichaId,contextPeriod]);
  return <section className="demo-card compliance-panel" aria-label="Cumplimiento y metas compartidas">
-  <header className="compliance-heading"><h2>Cumplimiento ponderado y metas compartidas</h2><p>{institutional?'Resultados de las fuentes SQL autorizadas.':'Solo laboratorio.'} Consulta el aporte del trimestre y el cumplimiento anual ponderado de las actividades.</p></header>
+  <header className="compliance-heading"><h2>Cumplimiento trimestral y anual</h2><p>{institutional?'Resultados de la ficha seleccionada.':'Solo laboratorio.'} Consulta el aporte del trimestre y el resultado anual de las actividades.</p></header>
   <form className="compliance-query" onSubmit={e=>{e.preventDefault();setBusy(true);setMessage('');setData(null);void read<Result|null>((institutional?'/api/poc/planning/compliance/':'/portfolio-lab/compliance/')+fichaId+'?period='+encodeURIComponent(period)).then(v=>{setData(v);if(!v)setMessage('Configura primero la jerarquía y las metas compartidas en Actividades y metas.');}).catch(()=>setMessage('No se confirmó el cálculo. Comprueba periodo, fuentes y autorización de todas las fichas vinculadas.')).finally(()=>setBusy(false));}}>
    <label>Periodo del cálculo<input required value={period} onChange={e=>setPeriod(e.target.value)} placeholder="2027-Q1"/></label>
    <label>Línea estratégica<select value={line} onChange={e=>setLine(e.target.value)}><option value="all">Todas las líneas autorizadas</option>{data?.lines.map(l=><option key={l.id} value={l.id}>{l.title}</option>)}</select></label>
-   <button className="demo-secondary" disabled={busy}>{busy?'Consultando…':'Consultar cumplimiento y metas compartidas'}</button>
+   <button className="demo-secondary" disabled={busy}>{busy?'Consultando…':'Consultar cumplimiento'}</button>
   </form>
   {message&&<p role="status">{message}</p>}
   {data&&<>
-   <div className="compliance-context"><span className="compliance-period">{data.period}</span><span><strong>{data.uniqueGoalCount}</strong> {data.uniqueGoalCount===1?'meta institucional única':'metas institucionales únicas'}</span><span>Las metas compartidas se cuentan una sola vez.</span></div>
+   <div className="compliance-context"><span className="compliance-period">{periodLabel(data.period)}</span><span><strong>{data.uniqueGoalCount}</strong> {data.uniqueGoalCount===1?'meta institucional única':'metas institucionales únicas'}</span><span>Las metas compartidas se cuentan una sola vez.</span></div>
    <div className="compliance-lines">{data.lines.filter(l=>line==='all'||l.id===line).map(l=><article className={'line-identity '+(l.visualIdentity??'none')} key={l.id}><h3>{l.title}</h3><p>{l.goalCount} {l.goalCount===1?'meta única':'metas únicas'} · Consolidación porcentual de línea pendiente.</p>{l.visualIdentity==='fucsia'&&<small>Tono hexadecimal oficial pendiente.</small>}</article>)}</div>
    {data.goals.filter(g=>line==='all'||g.lineId===line).map(g=><article key={g.id} className="compliance-goal">
     <header className="compliance-goal-heading"><span className="compliance-goal-code">{g.code}</span><h3>{g.title}</h3><p>{g.mode==='source-only'?'Fuente única seleccionada':'Consolidación de múltiples fuentes pendiente de fórmula'}</p></header>
@@ -43,17 +44,17 @@ export default function CompliancePanel({fichaId,read,institutional=false}:{fich
        <th scope="row"><span className="compliance-activity-name">{a.description}</span><small>{a.unit}</small></th>
        <td>{a.programmed??'Sin programación'}</td><td>{a.attained??'Sin reporte cuantitativo'}</td><td>{a.weight} %</td>
        <td><span className="compliance-cell-signal">{value(a.quarter.ratio)} <Light signal={a.quarterSignal}/></span><small>Con tope del 100 %: {value(a.quarter.excel)}</small></td>
-       <td>{value(a.quarter.general)}{a.quarter.issues.length>0&&<details className="compliance-cell-details"><summary>Detalle del cálculo</summary><small>{a.quarter.issues.join(' · ')}</small></details>}</td>
+       <td>{value(a.quarter.general)}{a.quarter.issues.length>0&&<details className="compliance-cell-details"><summary>Detalle del cálculo</summary><small>{a.quarter.issues.map(issue=>({SIN_REPORTE:'Sin cantidad reportada',SIN_PROGRAMACION:'Sin programación',DIVISION_CERO_EXCEL_IFERROR_CERO:'La cantidad programada es cero',PESOS_META_DISTINTOS_100:'Los pesos no suman 100 %'} as Record<string,string>)[issue]??'Información insuficiente para este cálculo').join(' · ')}</small></details>}</td>
        <td className="compliance-annual-column"><strong>{value(a.annual.value)}</strong></td>
        <td className="compliance-evidence">{a.evidenceStates.length?a.evidenceStates.map((e,i)=><span key={i}>{e.declared} {e.declared===1?'referencia':'referencias'}</span>):'Resumen no disponible'}</td>
       </tr>)}</tbody>
      </table></div>
      <p className="compliance-table-note">El aporte anual promedia solo trimestres programados, incluidos los futuros, y limita cada razón trimestral al 100 %. {institutional?'Consulta la verificación individual de archivos en Evidencias.':'Las referencias declaradas no acreditan archivos verificados.'}</p>
-     <details className="compliance-trace"><summary>Ver identificadores de la fuente</summary><dl><div><dt>Ficha</dt><dd><code>{s.fichaId}</code></dd></div><div><dt>Meta de origen</dt><dd><code>{s.goalId}</code></dd></div></dl></details>
+     {diagnosticsEnabled()&&<details className="compliance-trace"><summary>Ver identificadores de la fuente</summary><dl><div><dt>Ficha</dt><dd><code>{s.fichaId}</code></dd></div><div><dt>Meta de origen</dt><dd><code>{s.goalId}</code></dd></div></dl></details>}
     </section>)}
-    <details className="compliance-trace"><summary>Trazabilidad de la meta</summary><dl><div><dt>Identificador</dt><dd><code>{g.id}</code></dd></div><div><dt>Fuente seleccionada</dt><dd>{g.measurementSource?<><code>{g.measurementSource.fichaId}</code><br/><code>{g.measurementSource.goalId}</code></>:'No seleccionada'}</dd></div></dl></details>
+    {diagnosticsEnabled()&&<details className="compliance-trace"><summary>Trazabilidad de la meta</summary><dl><div><dt>Identificador</dt><dd><code>{g.id}</code></dd></div><div><dt>Fuente seleccionada</dt><dd>{g.measurementSource?<><code>{g.measurementSource.fichaId}</code><br/><code>{g.measurementSource.goalId}</code></>:'No seleccionada'}</dd></div></dl></details>}
    </article>)}
-   <details className="compliance-method"><summary>Cómo interpretar estos resultados</summary><p>Regla general de Planeación del 11/12: alcanzado / programado × peso. La regla general no limita el sobrecumplimiento. Para el cálculo anual ponderado, cada razón trimestral se limita al 100 %.</p><p>Los límites 20, 70 y 80 pertenecen provisionalmente al intervalo superior. Más de 100 % no recibe color hasta definir su tratamiento.</p><p>El avance institucional y el acumulado oficial al corte permanecen pendientes de una fórmula inequívoca recuperada. No se usan promedios genéricos.</p><p>Versión de configuración: <code>{data.version}</code>.</p></details>
+   <details className="compliance-method"><summary>Cómo interpretar estos resultados</summary><p>El aporte trimestral se obtiene de la ejecución sobre lo programado, multiplicada por el peso. La regla general no limita el sobrecumplimiento. Para el cálculo anual ponderado, cada razón trimestral se limita al 100 %.</p><p>Los límites 20, 70 y 80 pertenecen provisionalmente al intervalo superior. Más de 100 % no recibe color hasta definir su tratamiento.</p><p>El consolidado institucional y el acumulado oficial al corte requieren la regla aprobada por Planeación.</p>{diagnosticsEnabled()&&<p>Versión de configuración: <code>{data.version}</code>.</p>}</details>
   </>}
  </section>;
 }

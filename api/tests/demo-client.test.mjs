@@ -25,5 +25,5 @@ test('demo client: 401/403/404/409 have distinct safe messages and perform exact
   for(const status of [401,403,404,409]){let calls=0;await mocked(async()=>{calls++;return new Response(JSON.stringify({error:{message:'sensitive-original-error'}}),{status});},async()=>{
     await assert.rejects(request('/api/poc/reportes/demo-report'),error=>{messages.push(error.message);return error instanceof ApiError&&error.status===status&&!error.message.includes('sensitive-original-error');});
   });assert.equal(calls,1);}
-  assert.equal(new Set(messages).size,4);assert.match(messages[0],/autenticación válida/);assert.match(messages[1],/restricciones de acceso/);
+  assert.equal(new Set(messages).size,4);assert.match(messages[0],/sesión necesita renovarse/);assert.match(messages[1],/No tienes acceso/);
 });

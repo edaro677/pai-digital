@@ -47,7 +47,9 @@ test('client requires isolated API and institutional SQL session; redirects, lab
  const memory=async()=>new Response(JSON.stringify({data:{...session,sql:false}}));await assert.rejects(createFormulationAutonomyRuntime({origin:'http://127.0.0.1:7072',scope:'scope'},async()=>'token',memory));
 });
 test('React form renders real creation controls only for the autonomous mode without preloading the reference case',async()=>{
+ const {frontendModule}=await import('./helpers/frontend-module.mjs');
  let source=transpile(await readFile(new URL('../../src/features/planning-workspace/FormulationPanel.tsx',import.meta.url),'utf8'));
+ source=source.replaceAll("'./presentation'",JSON.stringify(await frontendModule(new URL('../../src/features/planning-workspace/presentation.ts',import.meta.url))));
  source=source.replaceAll('"react/jsx-runtime"',JSON.stringify(pathToFileURL(require.resolve('react/jsx-runtime')).href)).replaceAll("'react'",JSON.stringify(pathToFileURL(require.resolve('react')).href)).replaceAll("'../../api/errors'",JSON.stringify(errorsUrl));
  const {default:Form,autonomyCatalogIssue}=await import(moduleUrl(source));
  const props={fichaId:'autotest-render',activities:[],read:async()=>null,onPeriod:()=>{},onActivitySaved:async()=>{},institutional:true,canWrite:true,period:'2027-Q1',responsibleId:'admin-user',namespace:'autotest'};

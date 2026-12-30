@@ -15,7 +15,7 @@ export default function LoginPage({
     <main className="login-page" aria-labelledby="login-title">
       <div className="login-card">
         <div className="login-brand">
-          <div className="login-brand-symbol">MC</div>
+
           <div>
             <strong>María Cano</strong>
             <span>Fundación Universitaria</span>
@@ -48,7 +48,7 @@ export default function LoginPage({
         >
           <LogIn size={19} aria-hidden="true" />
           {isAuthenticating
-            ? 'Procesando autenticación...'
+            ? 'Conectando con Microsoft…'
             : 'Iniciar sesión con Microsoft 365'}
         </button>
 
@@ -56,7 +56,7 @@ export default function LoginPage({
           <ShieldCheck size={18} aria-hidden="true" />
           <span>
             Acceso mediante cuenta institucional
-            de Microsoft Entra ID.
+            de Microsoft 365.
           </span>
         </div>
       </div>

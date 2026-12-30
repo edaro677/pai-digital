@@ -27,5 +27,5 @@ export function validateEvidence(input:{reportId:string;name:string;storageRefer
   if(input.bytes.trim()===''||!Number.isSafeInteger(Number(input.bytes))||Number(input.bytes)<0)errors.bytes='Indica un tamaño en bytes entero y no negativo, dentro del rango seguro.';
   return errors;
 }
-export const technicalState=(state:string)=>state==='poc-draft'?'Borrador técnico':state==='poc-blocked'?'Bloqueado técnico':'Estado técnico no reconocido';
+export const technicalState=(state:string)=>state==='poc-draft'?'Borrador':state==='poc-blocked'?'Registro bloqueado':'Estado no disponible';
 export const fichaTitle=(id:string)=>id==='synthetic-ficha-alpha'?'Ficha ALFA · Acompañamiento académico':`Ficha ${id}`;

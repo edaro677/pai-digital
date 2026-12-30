@@ -37,7 +37,7 @@ test('workspace reference: URLs, paths, bad MIME, missing report and unsafe byte
   assert.ok(validateEvidence({...evidence,reportId:''}).reportId);
 });
 test('workspace labels never invent an institutional state or a ficha title for unknown entities',()=>{
-  assert.equal(technicalState('poc-draft'),'Borrador técnico');assert.equal(technicalState('poc-blocked'),'Bloqueado técnico');assert.equal(technicalState('Enviado'),'Estado técnico no reconocido');
+  assert.equal(technicalState('poc-draft'),'Borrador');assert.equal(technicalState('poc-blocked'),'Registro bloqueado');assert.equal(technicalState('Enviado'),'Estado no disponible');
   assert.equal(fichaTitle('synthetic-ficha-other'),'Ficha synthetic-ficha-other');
 });
 test('workspace has one shared implementation; institutional access remains gated and demo activation explicit',async()=>{

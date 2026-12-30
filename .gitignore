@@ -13,3 +13,11 @@ dist
 # Configuración local; solo se publica el ejemplo
 .env.*
 !.env.example
+
+# Revisión visual: arnés generado y perfiles solo en copias aisladas
+/visual-artifacts/
+/visual-dist/
+/visual.html
+/visual.tsx
+/visual.config.mjs
+/.pai-uiux-isolated.json

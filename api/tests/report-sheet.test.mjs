@@ -42,16 +42,16 @@ test('invalid sheet route fails before any HTTP operation',async()=>{
 });
 function render(canEdit=true,overrides={}){return renderToStaticMarkup(createElement(ReportSheet,{ficha,activity,period:'2026-Q4',report,evidence:[],audit:[],session:{goals:[{activityId:activity.id,label:'Meta ilustrativa: 4 jornadas'}]},editor:createElement('div',{'data-editor':'shared'},'Shared form'),evidenceEditor:createElement('div',null,'Shared reference form'),busy:false,canEdit,onBack(){},onRefresh(){},...overrides}));}
 test('sheet renders all required sections and explicitly pending observations/programming without fake fields',()=>{
-  const html=render();for(const text of ['Detalle del avance trimestral','Información de la ficha institucional','Periodo de seguimiento','ACTIVIDAD RELACIONADA','Registro de cumplimiento','Observaciones de Planeación','Evidencias declaradas','Estado e historial disponible','Acciones disponibles'])assert.ok(html.includes(text));assert.match(html,/Campo independiente pendiente de contrato/);assert.match(html,/Meta ilustrativa/);assert.match(html,/data-editor="shared"/);assert.doesNotMatch(html,/<input[^>]*observ/i);
+  const html=render();for(const text of ['Detalle del avance trimestral','Información del avance','Avance registrado','Registro de cumplimiento','Evidencias','Historial de cambios','Continuar trabajando'])assert.ok(html.includes(text));assert.doesNotMatch(html,/Campo independiente pendiente de contrato|Meta ilustrativa|synthetic-report|rv-opaque/);assert.match(html,/data-editor="shared"/);assert.doesNotMatch(html,/<input[^>]*observ/i);
 });
 test('read-only permission removes the editor; exact decimal and Unicode remain visible',()=>{
-  const html=render(false);assert.doesNotMatch(html,/data-editor="shared"/);assert.ok(html.includes(report.quantity));assert.ok(html.includes(report.narrative));assert.match(html,/Edición no disponible/);assert.match(html,/disabled=""[^>]*>Enviar a Planeación/);
+  const html=render(false);assert.doesNotMatch(html,/data-editor="shared"/);assert.ok(html.includes(report.quantity));assert.ok(html.includes(report.narrative));assert.match(html,/Tu perfil permite consultar/);assert.match(html,/El envío y la revisión institucional todavía no están habilitados/);assert.doesNotMatch(html,/>Enviar a Planeación/);
 });
 test('sheet escapes narrative content instead of rendering markup as trusted evidence',()=>{
   const html=render(false,{report:{...report,narrative:'<script>synthetic()</script>'}});assert.doesNotMatch(html,/<script>/);assert.match(html,/&lt;script&gt;/);
 });
 test('internal Seguimiento detail is read-only and delegates edits/evidence to their existing modules',()=>{
-  const html=render(true,{readOnly:true,onEdit(){},onEvidence(){}});assert.doesNotMatch(html,/data-editor="shared"|Shared reference form|Ficha de reporte/);assert.match(html,/Editar en Registro de avances/);assert.match(html,/Consultar o asociar en Evidencias/);assert.ok(html.includes(report.quantity));
+  const html=render(true,{readOnly:true,onEdit(){},onEvidence(){}});assert.doesNotMatch(html,/data-editor="shared"|Shared reference form|Ficha de reporte/);assert.match(html,/Editar avance/);assert.match(html,/Consultar evidencias/);assert.ok(html.includes(report.quantity));
 });
 test('one existing save/associate form is reused by the report sheet instead of duplicated business logic',async()=>{
   const source=await readFile(new URL('PlanningWorkspace.tsx',root),'utf8');assert.equal((source.match(/<form onSubmit=\{save\}/g)??[]).length,1);assert.equal((source.match(/<form onSubmit=\{associate\}/g)??[]).length,1);assert.match(source,/editor=\{advanceEditor\}/);assert.match(source,/evidenceEditor=\{evidenceEditor\}/);assert.match(source,/canEdit=\{canEditSheet\}/);

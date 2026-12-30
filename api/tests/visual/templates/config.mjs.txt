@@ -1,0 +1,2 @@
+import {defineConfig} from 'vite';import react from '@vitejs/plugin-react';import {createVisualFixture} from './api/tests/visual/fixture.mjs';
+const fixture=await createVisualFixture();export default defineConfig({plugins:[react(),{name:'isolated-visual-fixture',configureServer(server){server.middlewares.use(fixture.middleware);}}],server:{host:'127.0.0.1',port:5194,strictPort:true,watch:{ignored:['**/api/.local-build/**','**/visual-artifacts/**']}},build:{outDir:'visual-dist'}});

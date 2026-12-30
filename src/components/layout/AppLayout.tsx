@@ -1,23 +1,7 @@
-import type { ReactNode } from 'react';
-
-type AppLayoutProps = {
-  collapsed: boolean;
-  mobileOpen: boolean;
-  onCloseMobile: () => void;
-  sidebar: ReactNode;
-  topbar: ReactNode;
-  search: ReactNode;
-  children: ReactNode;
-};
-
-export default function AppLayout({ collapsed, mobileOpen, onCloseMobile, sidebar, topbar, search, children }: AppLayoutProps) {
-  return <div className={`app-shell ${collapsed?'is-collapsed':''}`}>
-    {sidebar}
-    {mobileOpen&&<button className="mobile-backdrop" aria-label="Cerrar navegación" onClick={onCloseMobile}/>}
-    <div className="main-area">
-      {topbar}
-      {search}
-      <main className="content">{children}</main>
-    </div>
-  </div>;
+import {useEffect,useRef} from 'react';import type {ReactNode} from 'react';
+type Props={collapsed:boolean;mobileOpen:boolean;onCloseMobile:()=>void;sidebar:ReactNode;topbar:ReactNode;search:ReactNode;children:ReactNode};
+export default function AppLayout({collapsed,mobileOpen,onCloseMobile,sidebar,topbar,search,children}:Props){
+ const close=useRef(onCloseMobile);close.current=onCloseMobile;
+ useEffect(()=>{if(!mobileOpen)return;const overflow=document.body.style.overflow;document.body.style.overflow='hidden';const before=document.activeElement as HTMLElement|null;const panel=document.getElementById('primary-navigation');const buttons=()=>Array.from(panel?.querySelectorAll<HTMLElement>('button:not([disabled]),a[href],input')??[]).filter(n=>n.getClientRects().length);buttons()[0]?.focus();const handle=(e:KeyboardEvent)=>{if(e.key==='Escape'){e.preventDefault();close.current();}if(e.key==='Tab'){const nodes=buttons(),first=nodes[0],last=nodes.at(-1);if(!first)return;if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}};const wide=matchMedia('(min-width: 901px)'),resize=()=>{if(wide.matches)close.current();};wide.addEventListener('change',resize);resize();document.addEventListener('keydown',handle);return()=>{document.body.style.overflow=overflow;wide.removeEventListener('change',resize);document.removeEventListener('keydown',handle);before?.isConnected&&before.focus();};},[mobileOpen]);
+ return <div className={'app-shell '+(collapsed?'is-collapsed':'')}><a className="skip-link" href="#main-content">Ir al contenido principal</a>{sidebar}{mobileOpen&&<button className="mobile-backdrop" aria-label="Cerrar navegación" tabIndex={-1} onClick={onCloseMobile}/>}<div className="main-area" inert={mobileOpen}>{topbar}{search}<main id="main-content" className="content" tabIndex={-1}>{children}</main></div></div>;
 }

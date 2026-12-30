@@ -1,5 +1,1 @@
-export default function PageFooter() {
-  return (
-    <footer className="page-footer"><span>© 2026 Fundación Universitaria María Cano</span><span>PAI Digital · Prototipo de interfaz</span></footer>
-  );
-}
+export default function PageFooter(){return <footer className="page-footer"><span>Fundación Universitaria María Cano</span><span>PAI Digital · Plan de Acción Institucional</span></footer>;}

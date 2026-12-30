@@ -1,16 +1,7 @@
-import {useState} from 'react';
-import type {ApiRequest} from '../../api/contracts';
-import {ApiError,resource} from '../../api/errors';
-export function documentVerificationFailureMessage(failure:unknown):string{
- const status=failure instanceof ApiError&&Number.isInteger(failure.status)&&failure.status>=100&&failure.status<=599?' (HTTP '+failure.status+')':'';
- return 'No se confirmó una nueva verificación de SharePoint'+status+'. Los datos persistidos no se modificaron.';
-}
+import {useState} from 'react';import {CheckCircle2,AlertCircle} from 'lucide-react';import type {ApiRequest} from '../../api/contracts';import {ApiError,resource} from '../../api/errors';import {diagnosticsEnabled} from '../planning-workspace/presentation';
+export function documentVerificationFailureMessage(failure:unknown):string{if(failure instanceof ApiError&&failure.status===401)return 'Renueva tu sesión antes de comprobar el archivo.';if(failure instanceof ApiError&&(failure.status===403||failure.status===404))return 'El archivo no está disponible para tu cuenta en este momento.';return 'No se pudo comprobar el archivo. La referencia guardada se conserva; vuelve a consultar más tarde.';}
 export default function InstitutionalDocumentVerification({reportId,evidenceId,request,enabled}:{reportId:string;evidenceId:string;request:ApiRequest;enabled:boolean}){
- const [busy,setBusy]=useState(false),[message,setMessage]=useState('');
- async function verify(){setBusy(true);setMessage('');try{
-  const result=await request<{status:string;sha256?:string;storageVersion?:string;verifiedAt?:string;submissionEnabled:false}>('/api/poc/reportes/'+resource(reportId)+'/documentos/'+resource(evidenceId)+'/verificacion');
-  if(result.status!=='verified'||result.submissionEnabled!==false||!result.sha256||!/^[a-f0-9]{64}$/.test(result.sha256)||!result.storageVersion||!result.verifiedAt)throw Error();
-  setMessage('Contenido verificado en SharePoint · versión '+result.storageVersion+' · SHA-256 '+result.sha256+'. No habilita envío.');
- }catch(failure){setMessage(documentVerificationFailureMessage(failure));}finally{setBusy(false);}}
- return <div><button className="demo-secondary" disabled={!enabled||busy} onClick={()=>void verify()}>Consultar verificación SharePoint</button>{message&&<p role="status">{message}</p>}</div>;
+ const [busy,setBusy]=useState(false),[message,setMessage]=useState(''),[verified,setVerified]=useState(false),[technical,setTechnical]=useState('');
+ async function verify(){setBusy(true);setMessage('');setVerified(false);setTechnical('');try{const result=await request<{status:string;sha256?:string;storageVersion?:string;verifiedAt?:string;submissionEnabled:false}>('/api/poc/reportes/'+resource(reportId)+'/documentos/'+resource(evidenceId)+'/verificacion');if(result.status!=='verified'||result.submissionEnabled!==false||!result.sha256||!/^[a-f0-9]{64}$/.test(result.sha256)||!result.storageVersion||!result.verifiedAt)throw Error();setVerified(true);setMessage('Archivo verificado. Su contenido coincide con la referencia guardada.');setTechnical('Versión '+result.storageVersion+' · SHA-256 '+result.sha256);}catch(failure){setMessage(documentVerificationFailureMessage(failure));}finally{setBusy(false);}}
+ return <div className="document-verification"><button type="button" className="demo-secondary" disabled={!enabled||busy} onClick={()=>void verify()}>{busy?'Comprobando archivo…':'Comprobar archivo'}</button>{message&&<p className={verified?'document-confirmed':'document-unconfirmed'} role={verified?'status':'alert'}>{verified?<CheckCircle2 size={18} aria-hidden="true"/>:<AlertCircle size={18} aria-hidden="true"/>}{message}</p>}{diagnosticsEnabled()&&technical&&<pre>{technical}</pre>}</div>;
 }
