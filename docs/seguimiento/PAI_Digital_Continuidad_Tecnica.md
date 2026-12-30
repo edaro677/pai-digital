@@ -1,5 +1,15 @@
 # PAI Digital — Documento maestro de continuidad técnica
 
+## Circuito trimestral implementado en simulación aislada — 30/12/2026
+
+[Informe de cierre](../../api/Circuito_Institucional_Implementacion_20261230.md), [guía demostrable](../../api/Circuito_Trimestral_Guia_Demostracion.md), [arquitectura y matrices](../../api/Circuito_Trimestral_Arquitectura_y_Contratos.md), [capturas sintéticas](../circuito/20261230/galeria.html). Siete estados, elegibilidad, excepciones documentales, revisión, devolución por campos, corrección, reenvíos con entregas inmutables, validación individual/consolidada, socialización, cierre y reapertura excepcional explícita. Políticas tipadas, concurrencia, idempotencia y auditoría; 55 % anual conservado con cálculo existente.
+
+**Solo demostración aislada: localhost:5195/7086.** Identidades, fuente y proveedor documental sintéticos; persistencia transaccional desechable. La composición institucional no incorpora el nuevo controlador ni el autenticador de prueba y rechaza sus rutas. No hubo conexiones SQL/Graph/SharePoint, migraciones, permisos, limpieza, extensión temporal ni modificación de los procesos institucionales 5173/7072. C002-M01 real, once reportes y aceptación documental 8/8 conservados por no intervención. La ventana histórica sigue venciendo el 30/12/2026 a las 18:00 Colombia.
+
+Regresión final 1.405/1.405; contratos, tipos, fronteras y compilaciones aprobados. Galería con 28 capturas, recuperación tras reinicio y respuestas perdidas sin repetir escrituras. Propuesta 0005 no aplicada y sin ensayo de motor; antes de activar realmente faltan ratificación de Planeación, adaptador SQL, ensayo controlado, permisos aprobados y protección del agregado en todos los endpoints históricos. No se confunde el estado institucional con el cumplimiento ni se modifica ninguna fórmula. La demostración no sustituye una validación real futura.
+
+Implementación publicada: 1f3409364b766eb592a9e4dcfade00c1c64fb268; remoto verificado en la rama autorizada. Demostración final lista en 5195 con informe Abierto y 55 %. Navegador: 78 comprobaciones del circuito y 36 previas aprobadas, 28 capturas. Publicación e inventario: véase el informe de cierre y Circuito_20261230_Publicacion.json. Los apartados anteriores conservados a continuación son antecedentes; su bloqueo de las transiciones **reales** continúa vigente.
+
 ## Evolución de producto e interfaz — 30/12/2026
 
 [Informe consolidado](../../api/Evolucion_Producto_UIUX_20261230.md) y [capturas comparativas sintéticas](../uiux/20261230/comparativa.html). Navegación unificada, formularios por secciones, meta/programación junto al avance, documentos y consulta de contenido diferenciados de envío, Dashboard trimestral/anual e historial legible. Se retiran del recorrido habitual API, SQL, huellas, UUID y versiones internas; se conservan en contratos y diagnóstico deliberado.

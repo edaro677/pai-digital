@@ -1,0 +1,510 @@
+{
+  "baseline": "8650f924ae67d077e163b35761f868c530c720c9",
+  "branch": "feature/arquitectura-persistencia-pai",
+  "simulationOnly": true,
+  "backupRelativeFolder": "circuit-20261230",
+  "files": [
+    {
+      "path": "api/.gitignore",
+      "kind": "modified",
+      "beforeSha256": "80b3229593d72e886f86e778496d436833395cfa50672d8191cee97673808649",
+      "afterSha256": "890d1fc25ef56e6ed534a123f27d7238ecf3fc114b22a65138c16b2d6dc257eb",
+      "bytes": 132
+    },
+    {
+      "path": "api/Circuito_Institucional_Implementacion_20261230.md",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "4b9fcee6fcac845c82530172b1f31bc87fe7a081c4d091636242607e270d310a",
+      "bytes": 9097
+    },
+    {
+      "path": "api/Circuito_Trimestral_Arquitectura_y_Contratos.md",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "12652e026ba76637dcd8fb0b00c3e35bb1d9d22760ee88b2a7accb6114118498",
+      "bytes": 13743
+    },
+    {
+      "path": "api/Circuito_Trimestral_Guia_Demostracion.md",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "55b3ff12153a925f4b0a194c3b53eae253906a727ad881c3685d291423b3e7d6",
+      "bytes": 7069
+    },
+    {
+      "path": "api/migration-proposals/0005_quarterly_circuit/README.md",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "baafb303d23750571145b8741e61aac6070e6023dd14f95400d91fab2eca4e7f",
+      "bytes": 5305
+    },
+    {
+      "path": "api/migration-proposals/0005_quarterly_circuit/model.json",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "b24f12e31e60e3a35cd9f2692c9c4d2d3d396def36d03c9628f4ecabba84caac",
+      "bytes": 982
+    },
+    {
+      "path": "api/migration-proposals/0005_quarterly_circuit/up.proposed.sql",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "74633d3e97b1a49352185a3d7986e3606aced35c6cbb4efd19588148e6417f0f",
+      "bytes": 15674
+    },
+    {
+      "path": "api/scripts/build-circuit-ui.mjs",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "eb4ff53423ef2cf2108c28e5f69de9202e5a3af18c745c3f1e654ad705c32397",
+      "bytes": 742
+    },
+    {
+      "path": "api/scripts/check-boundaries.mjs",
+      "kind": "modified",
+      "beforeSha256": "491b26ad7a88e739ce61d4c37e9fc9d1915b21b645782c4312f9765f84019ca7",
+      "afterSha256": "d95172ffa25861dadf28baa9f16ca5aea358b63941851a5b64f16e1873d3bca5",
+      "bytes": 15863
+    },
+    {
+      "path": "api/scripts/recover-circuit-simulation.mjs",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "6c6ac3a341368edcc25a0f1b4a95dcf29b8dfc76aa3cbf7bfec91ecefe4dc5bf",
+      "bytes": 1740
+    },
+    {
+      "path": "api/scripts/start-circuit-simulation.mjs",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "9ff492814f72ea44abdce260744b8daeed04e7dfca7892a234dfeb2cbd1cc8f9",
+      "bytes": 3338
+    },
+    {
+      "path": "api/scripts/validate-isolated-circuit.mjs",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "a50ec2396dffa4a9e7a3e032a55753ccc5e9485eabd52b28a0a3996465100e11",
+      "bytes": 2315
+    },
+    {
+      "path": "api/simulation/circuit/fixture.mjs",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "ca843f4c7e437df5314408c56347c3507688503264f5d312056576a2bcf72dd5",
+      "bytes": 6047
+    },
+    {
+      "path": "api/simulation/circuit/server.mjs",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "43290188b768ce724481ad1f262a1c22a1dc2076fc9f6c81dfbf8765040555e4",
+      "bytes": 7684
+    },
+    {
+      "path": "api/simulation/circuit/storage.mjs",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "2b79477ba02c1d5b64a897fe92526219ebfc2784db6f1194ae2022c036f2f3b3",
+      "bytes": 4995
+    },
+    {
+      "path": "api/simulation/circuit/tsconfig.ui.json",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "56db1b323566ce3935e30f489060dd359ba464501f4eea1e0065b144736dd87b",
+      "bytes": 284
+    },
+    {
+      "path": "api/simulation/circuit/ui/index.html",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "6049216d1745bbdd3e9acb01c2a87c6fe26dba6f90989544081d3ec39bca1b19",
+      "bytes": 323
+    },
+    {
+      "path": "api/simulation/circuit/ui/main.tsx",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "edd1c6c5532fcf4dbcb4dbadbd0d00259a5a4c768ac720d2bfe0f2f3a5ffaada",
+      "bytes": 46137
+    },
+    {
+      "path": "api/simulation/circuit/ui/style.css",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "6ef8948cb51999266f52cbe66216e573f6195928418bf6121839f07b5eec4ac0",
+      "bytes": 11456
+    },
+    {
+      "path": "api/src/application/planning/quarterlyCircuit.ts",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "6fcb1c923d980b37eec46a8f941ba8aaeec3e37e99442ab15415a353f9caf651",
+      "bytes": 25776
+    },
+    {
+      "path": "api/src/application/ports/circuit.ts",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "648621983c0f0f92ff2f9ed8f09adfa71884650a6b4ec4f5e66ff6b7f53d0290",
+      "bytes": 551
+    },
+    {
+      "path": "api/src/domain/quarterlyCircuit.ts",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "a6e3c18b3a11cc1c6520b51ed9161525b607e692c931edf67f5a71fb31631811",
+      "bytes": 12707
+    },
+    {
+      "path": "api/src/http/quarterlyCircuit.ts",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "eaa1419b315e4450136df6f8d9cfcf4339899ba72cabd43c39bdf3993e8e6c92",
+      "bytes": 4934
+    },
+    {
+      "path": "api/tests/Circuito_Trimestral_Pruebas.md",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "5359e8dc6f593468c6c13c253766c67b56f4e4e16b7f271a02f434ad39b680c5",
+      "bytes": 3190
+    },
+    {
+      "path": "api/tests/circuit-browser-advanced.mjs",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "a907c201a9d7265ad5fcdb7a38ce6865e1eb08518cdcdc7efc2b657dd24a81ee",
+      "bytes": 6623
+    },
+    {
+      "path": "api/tests/circuit-browser-resilience.mjs",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "60418ceb5e642c8886c4c828e473dc61cdc84763ac69771c6b30c65e653c86a4",
+      "bytes": 4698
+    },
+    {
+      "path": "api/tests/circuit-browser.mjs",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "d9b0d2339faec719568af60fcc541a242eb084e9f4983e6bca66d48d3c64b4c0",
+      "bytes": 8408
+    },
+    {
+      "path": "api/tests/circuit-contract-types.ts",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "0ea0493afd9b85c7eb3d41d4239d3658bc404ec7f689093b6db2100a0181a47e",
+      "bytes": 591
+    },
+    {
+      "path": "api/tests/fixtures/circuit.mjs",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "1a7802d4ed6749c46cc045db8f1ab2202301adfc6ac8813eb66b9af84153d5d0",
+      "bytes": 2040
+    },
+    {
+      "path": "api/tests/helpers/circuit-offline-guard.cjs",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "9ff61589b566f17b22e3533475052ce73982d69ea04b5e4e85e89d755ac92e62",
+      "bytes": 2228
+    },
+    {
+      "path": "api/tests/quarterly-circuit-edge.test.mjs",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "18202184e60b59b98139280ab23b877aeb9fe4825b78085ba1eb91652e7fd0d3",
+      "bytes": 5567
+    },
+    {
+      "path": "api/tests/quarterly-circuit-integration.test.mjs",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "2a073d6bca989c1b38fdbed470454a6a2d8797fe7ef021a28b18a225d11ab51f",
+      "bytes": 15846
+    },
+    {
+      "path": "api/tests/quarterly-circuit-proposal.test.mjs",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "a6271487ae7ff6c14d0f9cd5c46bbf2e85ae57715550fedbc8c19b5c2c7781a7",
+      "bytes": 1716
+    },
+    {
+      "path": "api/tests/quarterly-circuit.test.mjs",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "7cd20cfbb11886f7fe968a023cceb2b375ea58de73f3ecec4f26fcd8df34a7e0",
+      "bytes": 17434
+    },
+    {
+      "path": "api/tests/visual/browser.mjs",
+      "kind": "modified",
+      "beforeSha256": "eac8a3d8398483c7cbc1406ce48ba53e79f0bd302a986574f4c6d3455df63231",
+      "afterSha256": "b3feeef46d3569551aa9a77e1b37ee75df4242ef900714e253c786aec1c8a3e9",
+      "bytes": 5569
+    },
+    {
+      "path": "api/tsconfig.circuit-contracts.json",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "34d78b108d47cd7fc2037a250ba0e3d8497105420a0c093e88ad07e9fa84a858",
+      "bytes": 151
+    },
+    {
+      "path": "api/tsconfig.circuit-simulation.json",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "3e1cdadea5765255f6f3d31e8211da2f09cb902b6c8fdad2574edba6432a2916",
+      "bytes": 411
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/01-informe-abierto.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "bffab93c62722ad161f6612b38ca77c539d58329d231cad19a2463d46792f717",
+      "bytes": 70062
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/02-actividades-con-soportes.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "22cba5cc800f872d3c6db7a8760415333719b8b8dcd79db36e6072693e3a12da",
+      "bytes": 149718
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/03-confirmacion-envio.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "b6d5f33505e834dac2124c5e57d03433037f252d36b5b45c456dcf8dd2c25d5b",
+      "bytes": 82591
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/04-primera-entrega.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "e0453be7a1c58a5d0b78ed073b47fd3246fbc432717bdbdc3a69f912a447b1ce",
+      "bytes": 62937
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/05-revision-por-actividad.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "a975c20b0054d283889a4d3e4e395e43aaf4884fe7469bc297f4e3b92bc904b9",
+      "bytes": 150522
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/06-devolucion-con-alcance.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "9c37b92521115acf22e5e32126bbda4049272554b119f8a96595ea0f0182ec30",
+      "bytes": 88779
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/07-informe-devuelto.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "a6e48d689a570ef6e9e5ca7d980ed6310393a0334b91e825999b60a9ac43856f",
+      "bytes": 79729
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/08-correccion-y-respuesta.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "1208db52f61c4a2fa3a90c239473c8f51813d7ade36ef7d89dd9ea08723348d8",
+      "bytes": 161091
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/09-revision-individual-completa.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "b1b753360e5a3ef47cc84b960761d7542b84e03c7dd26d187990ee809c533a1f",
+      "bytes": 155308
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/10-informe-validado.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "6d5e1de564565f456c5c0c254549fdcbb7764d288625939c0c40da5cefd92c56",
+      "bytes": 67346
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/11-socializacion.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "3508bc00db789a343447b506e89d838a80c4946e7ba75d1cac36cd40068aa0f2",
+      "bytes": 76637
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/12-informe-cerrado.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "82bd97824f4f2299f5c1d883171c12bf5cba5b26823f50713deea4190919bdd5",
+      "bytes": 76917
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/13-comparacion-entregas.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "5cd2e1a512700c01752d3e2feb0e276aa942b5d5dd5c8fdd2e2ef13d03d055fb",
+      "bytes": 122028
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/14-historial-institucional.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "9c2aabc39290f6fb4bfcf379f382d8ecca0c34dd42f055fcc08275044e61ead5",
+      "bytes": 156639
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/15-dashboard-proceso.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "7b028eace4d6b569471f08a6b9956034f7dede64605cfea6b3dfb1d1ef67440b",
+      "bytes": 76714
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/16-resumen-movil.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "a8396eaa8b1b26e5d7d311d17290e402ec93f2b9c04fad88d545ab280ec58e7c",
+      "bytes": 66464
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/17-soporte-sin-acceso.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "3bdbc1d58f00b8a7899896351f2c66bf2cfce8dee3e11f390058f619dd2d2e76",
+      "bytes": 46971
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/18-recuperacion-tras-reinicio.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "4f84edb586816e3b6b01343942c7700ee54eb5ac18fffe067427c449cf6c6cc3",
+      "bytes": 74416
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/19-configuracion-del-escenario.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "8e8759ab1ce4cec1c0129b664e3618e95e5072797fb1ac82fb0d82f4738a9c2c",
+      "bytes": 149438
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/20-plazo-vencido.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "d40b8f31482f4ae85270bb8b205ae8fb14caeeac415efd5f8d4247c7438deaa2",
+      "bytes": 70453
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/21-autorizacion-de-reapertura.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "30875f91694778f1135cb33fe80d77d9dbef7305f4fab99d9a5774a02a9674fa",
+      "bytes": 98719
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/22-reapertura-autorizada.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "acfd9934b162a1365af4be4df38eaa25f11c435608d021822bd16c55f7164bfb",
+      "bytes": 78582
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/23-tercera-entrega-conservada.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "8db31f2d48d8d0cf68e711882768a5d3eb4dc44e0cd6ea0be6e65edb4b8e2601",
+      "bytes": 63075
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/24-alcance-parcial-del-lider.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "51c064c868dfd13c64aa69109da8b2f3f2850f1132ee71b2dab3df29acfbf36b",
+      "bytes": 93027
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/25-consulta-sin-escritura.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "5cb44236fe233f2722908f407b80116ea98f485048c7e41c83881bf2a1b3ab1e",
+      "bytes": 145759
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/26-configuracion-movil.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "26315d6a500feb85234110f543457eef24a92d8383503ab074ced37853e8fb97",
+      "bytes": 135123
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/27-respuesta-interrumpida.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "5bea89f3064024693dbcfda55d9d6f9eb13698619120f370517f246d31e97ee6",
+      "bytes": 163174
+    },
+    {
+      "path": "docs/circuito/20261230/capturas/28-recuperacion-sin-duplicado.png",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "2e796a81be2c509bf9307dbf182f4f711ec7d61ae0a0057c87154a99c4eac0df",
+      "bytes": 136467
+    },
+    {
+      "path": "docs/circuito/20261230/galeria.html",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "3317a06ea8cdfac9527ad7ec06663dbbef837dafb761de01742eec647643b5c3",
+      "bytes": 6207
+    },
+    {
+      "path": "docs/circuito/20261230/navegador.json",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "9a60f5a1e91e77341a0772659b1a3c317708e648cfa9a8260370bd4241ec256a",
+      "bytes": 5068
+    },
+    {
+      "path": "docs/circuito/20261230/verificacion.json",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "1244f90257075abc6b58bdc06ae01ef8a25abe7c0f0895d5bf98f3bac62426b4",
+      "bytes": 1681
+    },
+    {
+      "path": "docs/seguimiento/PAI_Digital_Continuidad_Tecnica.md",
+      "kind": "modified",
+      "beforeSha256": "e04f3e40367a7134ba49d17362114c5bf66faa8d115e2e858344f6b6702da113",
+      "afterSha256": "3dfe62bd529a56743359cf04c21af579f30e75d54e9929e11810cee86c863b53",
+      "bytes": 443218
+    },
+    {
+      "path": "package.json",
+      "kind": "modified",
+      "beforeSha256": "a7095c73ad1a2cc6e5f01bc434226fb476688500658726045aeb397d35e5125b",
+      "afterSha256": "c3a0888c5d2f254881671ebeb6a80a27efa3459004709b56bdec411dfc90be3b",
+      "bytes": 1000
+    },
+    {
+      "path": "src/api/circuitContracts.ts",
+      "kind": "new",
+      "beforeSha256": null,
+      "afterSha256": "d63edadbf9667090699501b15bfcb860439d7da668c1b307ef08df3a55ee1a0d",
+      "bytes": 4000
+    }
+  ],
+  "implementationCommit": "1f3409364b766eb592a9e4dcfade00c1c64fb268",
+  "implementationRemoteVerified": true,
+  "inventoryExcludesItself": true,
+  "totalCandidateFilesIncludingThisInventory": 72,
+  "functionalWritesToRealSystems": 0
+}
